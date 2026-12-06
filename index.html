@@ -2887,7 +2887,7 @@
         const app = initializeApp(cfg, 'support-erp-' + Date.now());
         const auth = getAuth(app);
         const db = getFirestore(app);
-        const refDoc = doc(db, DOC_PATH[0], DOC_PATH[1], DOC_PATH[2], DOC_PATH[3], DOC_PATH[4]);
+        const refDoc = doc(db, DOC_PATH[0], DOC_PATH[1], DOC_PATH[2], DOC_PATH[3], DOC_PATH[4], DOC_PATH[5]);
 
         await signInAnonymously(auth);
 
