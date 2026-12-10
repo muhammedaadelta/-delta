@@ -318,10 +318,11 @@
     let shipmentClassFilter = 'ALL';
     let shipmentDeliveryFilter = 'ALL';
     let shipmentRmaFilter = 'ALL';
-    
+    let cloudSyncInstance = null;
+
     function nowAuditStamp() {
       const roleLabel = (ROLES[currentUserRole]?.label) || 'مستخدم';
-      const cloudTag = (window.cloudSyncInstance && window.cloudSyncInstance.userEmail) ? ` - ${window.cloudSyncInstance.userEmail}` : '';
+      const cloudTag = (cloudSyncInstance && cloudSyncInstance.userEmail) ? ` - ${cloudSyncInstance.userEmail}` : '';
       const ts = new Date().toISOString().replace('T', ' ').slice(0, 16);
       return `${roleLabel}${cloudTag} (${ts})`;
     }
@@ -681,8 +682,8 @@
       } catch (err) {
         console.error('LocalStorage save failed:', err);
       }
-      if (pushCloud && window.cloudSyncInstance && window.cloudSyncInstance.pushState) {
-        window.cloudSyncInstance.pushState(state);
+      if (pushCloud && cloudSyncInstance && cloudSyncInstance.pushState) {
+        cloudSyncInstance.pushState(state);
       }
     }
 
@@ -3583,7 +3584,7 @@
 
     function disableCloudSync() {
       localStorage.removeItem(CLOUD_CFG_KEY);
-      window.cloudSyncInstance = null;
+      cloudSyncInstance = null;
       document.getElementById('syncStatusDot').className = 'w-2 h-2 rounded-full bg-emerald-500 inline-block';
       document.getElementById('syncStatusText').textContent = 'وضع العمل المحلي الفوري';
       document.getElementById('cloudBadge').textContent = 'محلي';
@@ -3616,7 +3617,7 @@
     import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
     const CLOUD_CFG_KEY = 'industrial_erp_firebase_cfg_v1';
-    const DOC_PATH = ['artifacts', 'industrial-support-erp', 'public', 'data', 'shared_workspace_v1', 'main'];
+    const DOC_PATH = ['artifacts', 'industrial-support-erp', 'public', 'data', 'shared_workspace_v1'];
 
     async function connectFirebase(cfg) {
       try {
@@ -3630,7 +3631,7 @@
         const app = initializeApp(cfg, 'support-erp-' + Date.now());
         const auth = getAuth(app);
         const db = getFirestore(app);
-        const refDoc = doc(db, DOC_PATH[0], DOC_PATH[1], DOC_PATH[2], DOC_PATH[3], DOC_PATH[4], DOC_PATH[5]);
+        const refDoc = doc(db, DOC_PATH[0], DOC_PATH[1], DOC_PATH[2], DOC_PATH[3], DOC_PATH[4]);
 
         await signInAnonymously(auth);
 
@@ -3653,12 +3654,10 @@
             const data = snap.data();
             if (data && data.payload) {
               try {
-                const currentPayload = JSON.stringify(state);
-                if (data.payload === currentPayload) return;
                 const remoteState = JSON.parse(data.payload);
                 if (remoteState && Array.isArray(remoteState.customers)) {
                   state = { ...state, ...remoteState };
-                  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+                  localStorage.setItem('delta_erp_support_v2', JSON.stringify(state));
                   render();
                 }
               } catch (_) {}
