@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>مساعد الدعم الفني | منظومة إدارة الصيانة والماكينات والقطع</title>
+  <title>مساعد الدعم الفني | شركة دلتا</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -23,11 +23,11 @@
     }
     @keyframes fadeOutSplash {
       0% { opacity: 1; }
-      75% { opacity: 1; }
+      85% { opacity: 1; }
       100% { opacity: 0; pointer-events: none; visibility: hidden; }
     }
     .splash-animate {
-      animation: fadeOutSplash 2s ease forwards;
+      animation: fadeOutSplash 4s ease forwards;
     }
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-track { background: #F4F6F8; }
@@ -37,22 +37,63 @@
 </head>
 <body class="min-h-screen flex flex-col">
 
-  <!-- Splash Screen (2s) -->
+  <!-- Splash Screen (4s) -->
   <div id="splashScreen" class="splash-animate fixed inset-0 z-50 bg-[#0F172A] text-white flex flex-col items-center justify-center p-6 text-center select-none">
-    <div class="w-20 h-20 rounded-2xl bg-[#1D4ED8] flex items-center justify-center shadow-xl mb-5 border border-blue-400/30">
-      <svg class="w-11 h-11 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+    <div class="w-24 h-24 rounded-3xl bg-[#1D4ED8] flex items-center justify-center shadow-2xl mb-6 border border-blue-400/30">
+      <svg class="w-12 h-12 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
         <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
         <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
       </svg>
     </div>
-    <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight mb-2">منظومة الدعم الفني والماكينات</h1>
-    <p class="text-blue-200 text-base sm:text-lg font-semibold">مساعدك الذكي.. هيا بنا لنبدأ معاً</p>
+    <span class="px-3.5 py-1 rounded-full bg-blue-500/20 border border-blue-400/30 text-blue-200 text-xs font-extrabold tracking-wide mb-3">شركة دلتا الصناعية</span>
+    <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight mb-3 leading-snug">مساعدك الذكي لقسم الدعم الفني في شركة دلتا</h1>
+    <p class="text-slate-300 text-sm sm:text-base font-semibold">إدارة الماكينات • الصيانة الميدانية • قطع الغيار</p>
+  </div>
+
+  <!-- Login Auth Gate (Appears right after Splash) -->
+  <div id="authGate" class="fixed inset-0 z-40 bg-slate-900/95 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl shadow-2xl border border-slate-200 w-full max-w-md p-6 sm:p-8 space-y-6">
+      <div class="text-center space-y-2">
+        <div class="w-14 h-14 rounded-2xl bg-[#1D4ED8] text-white flex items-center justify-center mx-auto shadow-md">
+          <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+          </svg>
+        </div>
+        <h2 class="text-xl font-extrabold text-[#0F172A]">تسجيل الدخول للنظام</h2>
+        <p class="text-xs text-slate-500 font-semibold">مساعدك الذكي لقسم الدعم الفني في شركة دلتا</p>
+      </div>
+
+      <form onsubmit="handleLoginSubmit(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-extrabold text-slate-700 mb-1.5">المستوى الوظيفي</label>
+          <select id="loginRoleSelect" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-bold text-[#0F172A] focus:outline-none focus:border-[#1D4ED8]">
+            <option value="technician">المستوى الأول: فني الصيانة</option>
+            <option value="supervisor">المستوى الثاني: مشرف فني</option>
+            <option value="manager">المستوى الثالث: مسؤول الدعم الفني / المدير العام</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-xs font-extrabold text-slate-700 mb-1.5">كلمة المرور</label>
+          <input type="password" id="loginPasswordInput" required autocomplete="current-password" placeholder="أدخل كلمة المرور الخاصة بمستواك..."
+            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-bold focus:outline-none focus:border-[#1D4ED8]" />
+        </div>
+
+        <div id="loginErrorMsg" class="hidden p-2.5 rounded-xl bg-rose-50 border border-rose-200 text-[#B91C1C] text-xs font-bold text-center">
+          كلمة المرور غير صحيحة للمستوى المختار
+        </div>
+
+        <button type="submit" class="w-full py-3 rounded-xl bg-[#1D4ED8] hover:bg-blue-800 text-white text-sm font-extrabold shadow-md transition">
+          دخول إلى النظام
+        </button>
+      </form>
+    </div>
   </div>
 
   <!-- Top Header -->
   <header class="sticky top-0 z-30 bg-white border-b border-slate-200 px-3 sm:px-6 py-2.5">
     <div class="max-w-[1440px] mx-auto flex flex-wrap items-center justify-between gap-2">
-      <!-- Brand & Role -->
+      <!-- Brand & Active Role Badge -->
       <div class="flex items-center gap-2.5">
         <button type="button" onclick="navigate('dashboard')" class="flex items-center gap-2.5 text-right focus:outline-none">
           <div class="w-10 h-10 rounded-xl bg-[#1D4ED8] text-white flex items-center justify-center font-extrabold shadow-sm shrink-0">
@@ -61,7 +102,7 @@
             </svg>
           </div>
           <div>
-            <div class="text-sm sm:text-base font-extrabold text-[#0F172A] leading-tight">مساعد الدعم الفني</div>
+            <div class="text-sm sm:text-base font-extrabold text-[#0F172A] leading-tight">دعم دلتا الفني</div>
             <div class="flex items-center gap-1.5 text-[11px] text-slate-500 font-semibold">
               <span id="syncStatusDot" class="w-2 h-2 rounded-full bg-emerald-500 inline-block"></span>
               <span id="syncStatusText">وضع العمل المحلي الفوري</span>
@@ -69,34 +110,59 @@
           </div>
         </button>
 
-        <!-- Role Switcher -->
-        <div class="hidden sm:flex items-center mr-2 bg-slate-100 rounded-xl p-1 border border-slate-200">
-          <label for="roleSelect" class="text-[11px] font-bold text-slate-500 px-2">الدور:</label>
-          <select id="roleSelect" onchange="changeRole(this.value)" class="bg-white text-xs font-bold text-[#0F172A] rounded-lg px-2.5 py-1 border border-slate-200 focus:outline-none focus:border-[#1D4ED8]">
-            <option value="manager">مدير الدعم الفني</option>
-            <option value="engineer">مهندس صيانة</option>
-            <option value="support">موظف دعم فني</option>
-          </select>
+        <!-- Current Role Pill + Logout -->
+        <div class="flex items-center gap-1.5 mr-1 sm:mr-2 bg-slate-100 rounded-xl px-2.5 py-1 border border-slate-200">
+          <span id="activeRoleBadge" class="text-[11px] sm:text-xs font-extrabold text-[#1D4ED8]">-</span>
+          <button type="button" onclick="logoutSession()" title="تبديل المستخدم / خروج" class="text-[11px] font-bold text-slate-500 hover:text-[#B91C1C] px-1.5 py-0.5 rounded-lg hover:bg-white transition">
+            خروج
+          </button>
         </div>
       </div>
 
-      <!-- Quick Actions: Smart Solutions + Add New Menu + Monthly Excel -->
-      <div class="flex items-center gap-2 relative">
+      <!-- Quick Actions -->
+      <div class="flex items-center gap-1.5 sm:gap-2 relative flex-wrap">
+        <!-- Technician: Temporary Maintenance Report Icon -->
+        <button type="button" id="techTempReportBtn" onclick="openTempReportModal()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-300 text-xs sm:text-sm font-bold transition min-h-[40px]">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+          </svg>
+          <span>ملف صيانة مؤقت</span>
+        </button>
+
+        <!-- Supervisor & Manager: Pending Notes / Tech Reports Notification Icon -->
+        <button type="button" id="pendingNotesBtn" onclick="navigate('pending_reports')" class="hidden relative inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-[#B91C1C] border border-rose-300 text-xs sm:text-sm font-bold transition min-h-[40px]">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
+          </svg>
+          <span>ملاحظات الفنيين</span>
+          <span id="pendingNotesBadge" class="hidden px-2 py-0.5 text-[11px] font-extrabold rounded-full bg-[#B91C1C] text-white">0</span>
+        </button>
+
+        <!-- Smart Solutions -->
         <button type="button" onclick="openSolutionsModal()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-[#92400E] border border-amber-300 text-xs sm:text-sm font-bold transition min-h-[40px]">
           <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
           </svg>
-          <span>نظام الحلول</span>
+          <span class="hidden sm:inline">نظام الحلول</span>
         </button>
 
-        <button type="button" onclick="openMonthlyReportModal()" class="hidden md:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-[#15803D] border border-emerald-200 text-xs sm:text-sm font-bold transition min-h-[40px]">
+        <!-- Manager Only: Passwords Settings Icon -->
+        <button type="button" id="managerPasswordsBtn" onclick="openPasswordsModal()" title="إدارة كلمات المرور" class="hidden inline-flex items-center justify-center w-10 h-10 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z" />
+          </svg>
+        </button>
+
+        <!-- Monthly Excel (Supervisor & Manager) -->
+        <button type="button" id="headerExcelBtn" onclick="openMonthlyReportModal()" class="hidden md:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-[#15803D] border border-emerald-200 text-xs sm:text-sm font-bold transition min-h-[40px]">
           <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
           </svg>
-          <span>تقارير Excel الشهرية</span>
+          <span>تقارير Excel</span>
         </button>
 
-        <div class="relative">
+        <!-- Quick Add Menu (Supervisor & Manager) -->
+        <div class="relative" id="quickAddWrapper">
           <button type="button" id="quickAddBtn" onclick="toggleQuickAddMenu(event)" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#1D4ED8] hover:bg-blue-800 text-white text-xs sm:text-sm font-bold shadow-sm transition min-h-[40px]">
             <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
@@ -104,7 +170,7 @@
             <span>إضافة جديد</span>
           </button>
 
-          <div id="quickAddMenu" class="hidden absolute left-0 mt-2 w-60 bg-white rounded-2xl shadow-xl border border-slate-200 py-1.5 z-40 text-right">
+          <div id="quickAddMenu" class="hidden absolute left-0 mt-2 w-64 bg-white rounded-2xl shadow-xl border border-slate-200 py-1.5 z-40 text-right">
             <button type="button" onclick="closeQuickAddMenu(); openNewCustomerModal();" class="w-full px-4 py-2.5 text-xs sm:text-sm font-bold text-slate-700 hover:bg-blue-50 hover:text-[#1D4ED8] flex items-center justify-between">
               <span>عميل وماكينة جديدة</span>
               <span class="text-[11px] text-slate-400">CRUD</span>
@@ -123,7 +189,7 @@
             </button>
             <div class="my-1 border-t border-slate-100"></div>
             <button type="button" onclick="closeQuickAddMenu(); openMonthlyReportModal();" class="w-full px-4 py-2.5 text-xs sm:text-sm font-bold text-[#15803D] hover:bg-emerald-50 flex items-center justify-between">
-              <span>تصدير تقارير Excel الشهرية</span>
+              <span>تصدير تقارير Excel</span>
               <span class="text-[11px]">XLSX</span>
             </button>
           </div>
@@ -139,13 +205,13 @@
       <nav class="card-surface rounded-2xl p-2.5 space-y-1 sticky top-20" id="desktopNav"></nav>
 
       <!-- Cloud Sync & Backup Card -->
-      <div class="card-surface rounded-2xl p-4 space-y-3">
+      <div id="sidebarBackupCard" class="card-surface rounded-2xl p-4 space-y-3">
         <div class="flex items-center justify-between">
           <span class="text-xs font-extrabold text-[#0F172A]">المزامنة والنسخ الاحتياطي</span>
           <span id="cloudBadge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">محلي</span>
         </div>
         <p class="text-[11px] text-slate-500 leading-relaxed">
-          يمكنك العمل فوراً بشكل محلي أو ربط قاعدة بيانات Firebase لمزامنة الفريق لحظياً.
+          يعمل محلياً أو عبر Firebase لمزامنة فريق دلتا لحظياً.
         </p>
         <div class="grid grid-cols-2 gap-2">
           <button type="button" onclick="exportJsonBackup()" class="px-2.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold transition">
@@ -156,7 +222,7 @@
           </button>
         </div>
         <input type="file" id="jsonRestoreInput" accept=".json,application/json" class="hidden" onchange="importJsonBackup(event)" />
-        <button type="button" onclick="openCloudSyncModal()" class="w-full px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition">
+        <button type="button" id="sidebarCloudBtn" onclick="openCloudSyncModal()" class="w-full px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition">
           إعداد المزامنة السحابية (Firebase)
         </button>
       </div>
@@ -185,33 +251,55 @@
 
   <script>
     // =========================================================================
-    // 1. CONSTANTS, ROLES & DEFAULT STATE
+    // 1. CONSTANTS, ROLES, PASSWORDS & DEFAULT STATE
     // =========================================================================
-    const STORAGE_KEY = 'industrial_erp_support_complete_v1';
+    const STORAGE_KEY = 'delta_erp_support_v2';
     const CLOUD_CFG_KEY = 'industrial_erp_firebase_cfg_v1';
+    const SESSION_ROLE_KEY = 'delta_erp_active_role_v2';
+    const TEMP_DRAFT_KEY = 'delta_erp_temp_report_draft_v2';
+    const TWO_HOURS_MS = 2 * 60 * 60 * 1000;
+    const FIFTEEN_MINS_MS = 15 * 60 * 1000;
+
+    const DEFAULT_PASSWORDS = {
+      technician: '1',
+      supervisor: '22',
+      manager: '333'
+    };
 
     const ROLES = {
-      manager: {
-        label: 'مدير الدعم الفني',
-        canEditCustomers: true,
-        canUpdateMaintenanceOrParts: true,
-        canDeleteRecords: true
-      },
-      engineer: {
-        label: 'مهندس صيانة',
-        canEditCustomers: true,
-        canUpdateMaintenanceOrParts: true,
-        canDeleteRecords: false
-      },
-      support: {
-        label: 'موظف دعم فني',
+      technician: {
+        label: 'فني الصيانة',
         canEditCustomers: false,
         canUpdateMaintenanceOrParts: false,
+        canReviewPendingReports: false,
+        canExportExcel: false,
+        canManagePasswords: false,
+        canManageCloud: false,
         canDeleteRecords: false
+      },
+      supervisor: {
+        label: 'مشرف فني',
+        canEditCustomers: true,
+        canUpdateMaintenanceOrParts: true,
+        canReviewPendingReports: true,
+        canExportExcel: true,
+        canManagePasswords: false,
+        canManageCloud: false,
+        canDeleteRecords: false
+      },
+      manager: {
+        label: 'مسؤول الدعم الفني / المدير العام',
+        canEditCustomers: true,
+        canUpdateMaintenanceOrParts: true,
+        canReviewPendingReports: true,
+        canExportExcel: true,
+        canManagePasswords: true,
+        canManageCloud: true,
+        canDeleteRecords: true
       }
     };
 
-    const PART_CLASSIFICATIONS = ['ضمن الكفالة', 'سوء استخدام', 'قطع مستهلكة'];
+    const PART_CLASSIFICATIONS = ['ضمن الكفالة', 'خارج الكفالة', 'سوء استخدام', 'قطع مستهلكة'];
     const DELIVERY_METHODS = ['شحن خارجي', 'تسليم باليد'];
     const RMA_STATUSES = ['لا تتطلب إرجاع', 'بانتظار إرجاعها من العميل', 'تم استلام القطعة التالفة'];
     const DURATION_UNITS = ['ساعة', 'دقيقة', 'يوم'];
@@ -219,30 +307,23 @@
     const TICKET_STATUSES = ['مفتوحة', 'قيد المتابعة', 'مغلقة'];
     const TEAM_ENGINEERS = ['م. أحمد الدالاتي', 'م. عمر الشامي', 'م. سامر الحسن', 'م. لينا العلي'];
 
-    const NAV_ITEMS = [
-      { id: 'dashboard', label: 'لوحة المتابعة', shortLabel: 'المتابعة' },
-      { id: 'customers', label: 'العملاء والماكينات', shortLabel: 'العملاء' },
-      { id: 'commissioning', label: 'بانتظار التشغيل', shortLabel: 'التشغيل' },
-      { id: 'tickets', label: 'الصيانة والتواصل', shortLabel: 'الصيانة' },
-      { id: 'shipments', label: 'الشحنات والقطع', shortLabel: 'القطع' }
-    ];
-
     let state = null;
+    let currentUserRole = null; // null until logged in
     let activeRoute = 'dashboard';
     let selectedCustomerId = null;
-    let customerDetailTab = 'machines'; // 'machines' | 'tickets' | 'shipments'
+    let customerDetailTab = 'machines';
     let customerSearchQuery = '';
     let ticketStatusFilter = 'ALL';
     let shipmentStatusFilter = 'ALL';
     let shipmentClassFilter = 'ALL';
     let shipmentDeliveryFilter = 'ALL';
     let shipmentRmaFilter = 'ALL';
-    var cloudSyncInstance = null;
-
+    
     function nowAuditStamp() {
-      const actor = (cloudSyncInstance && cloudSyncInstance.userEmail) || (ROLES[state?.role]?.label) || 'مدير الدعم الفني';
+      const roleLabel = (ROLES[currentUserRole]?.label) || 'مستخدم';
+      const cloudTag = (window.cloudSyncInstance && window.cloudSyncInstance.userEmail) ? ` - ${window.cloudSyncInstance.userEmail}` : '';
       const ts = new Date().toISOString().replace('T', ' ').slice(0, 16);
-      return `${actor} (${ts})`;
+      return `${roleLabel}${cloudTag} (${ts})`;
     }
 
     function getDefaultState() {
@@ -259,17 +340,16 @@
         return iso(d);
       };
 
-      // Commissioning date set so warranty expires in ~18 days (triggers <30 days warning)
-      const expiringCommDate = iso(new Date(daysFromNow(18).replace(/-/g, '/')));
       const comm18DaysAgo = new Date(today);
-      comm18DaysAgo.setDate(comm18DaysAgo.getDate() - 347); // 365 - 347 = 18 days remaining
+      comm18DaysAgo.setDate(comm18DaysAgo.getDate() - 347);
 
       return {
-        role: 'manager',
+        passwords: { ...DEFAULT_PASSWORDS },
         sequenceCounters: {
           ticket: 3,
           shipment: 2,
-          handover: 1
+          handover: 1,
+          tempReport: 1
         },
         catalogs: {
           machineModels: [
@@ -297,7 +377,7 @@
             city: 'حلب - المدينة الصناعية الشيخ نجار',
             registeredDate: daysAgo(352),
             notes: 'خط تعبئة رئيسي - متابعة كفالة وقراءة حساسات.',
-            audit: { createdBy: 'مدير الدعم الفني', updatedBy: `م. أحمد الدالاتي (${daysAgo(2)} 10:30)` }
+            audit: { createdBy: 'المدير العام', updatedBy: `مشرف فني (${daysAgo(2)} 10:30)` }
           },
           {
             id: 'CUST-102',
@@ -307,7 +387,7 @@
             city: 'حمص - حسياء الصناعية',
             registeredDate: daysAgo(120),
             notes: 'ورشة تصنيع أثاث وأبواب بتقنية CNC.',
-            audit: { createdBy: 'مدير الدعم الفني', updatedBy: `م. أحمد الدالاتي (${daysAgo(5)} 14:20)` }
+            audit: { createdBy: 'المدير العام', updatedBy: `مشرف فني (${daysAgo(5)} 14:20)` }
           },
           {
             id: 'CUST-103',
@@ -317,7 +397,7 @@
             city: 'دمشق - عدرا الصناعية',
             registeredDate: daysAgo(540),
             notes: 'تعمل بنظام ورديتين يومياً.',
-            audit: { createdBy: 'مدير الدعم الفني', updatedBy: `م. عمر الشامي (${daysAgo(3)} 16:05)` }
+            audit: { createdBy: 'المدير العام', updatedBy: `مشرف فني (${daysAgo(3)} 16:05)` }
           },
           {
             id: 'CUST-104',
@@ -327,7 +407,7 @@
             city: 'اللاذقية - المنطقة الصناعية',
             registeredDate: daysAgo(4),
             notes: 'تم التسليم للموقع وبانتظار التشغيل الميداني.',
-            audit: { createdBy: 'مدير الدعم الفني', updatedBy: `مدير الدعم الفني (${daysAgo(4)} 12:10)` }
+            audit: { createdBy: 'المدير العام', updatedBy: `المدير العام (${daysAgo(4)} 12:10)` }
           }
         ],
         machines: [
@@ -340,7 +420,7 @@
             commissioningDate: iso(comm18DaysAgo),
             warrantyOverride: null,
             notes: 'تم التشغيل وتدريب طاقم التشغيل.',
-            audit: { createdBy: 'مدير الدعم الفني', updatedBy: `م. أحمد الدالاتي (${daysAgo(2)} 10:30)` }
+            audit: { createdBy: 'المدير العام', updatedBy: `مشرف فني (${daysAgo(2)} 10:30)` }
           },
           {
             id: 'MACH-02',
@@ -351,7 +431,7 @@
             commissioningDate: daysAgo(120),
             warrantyOverride: null,
             notes: 'مزود بمغزل 9KW ونظام شفط غبار.',
-            audit: { createdBy: 'مدير الدعم الفني', updatedBy: `م. أحمد الدالاتي (${daysAgo(5)} 14:20)` }
+            audit: { createdBy: 'المدير العام', updatedBy: `مشرف فني (${daysAgo(5)} 14:20)` }
           },
           {
             id: 'MACH-03',
@@ -362,7 +442,7 @@
             commissioningDate: daysAgo(540),
             warrantyOverride: null,
             notes: 'خارج فترة الكفالة السنوية.',
-            audit: { createdBy: 'مدير الدعم الفني', updatedBy: `م. عمر الشامي (${daysAgo(3)} 16:05)` }
+            audit: { createdBy: 'المدير العام', updatedBy: `مشرف فني (${daysAgo(3)} 16:05)` }
           },
           {
             id: 'MACH-04',
@@ -373,7 +453,7 @@
             commissioningDate: '',
             warrantyOverride: null,
             notes: 'بانتظار تجهيز منظم الجهد الكهربائي 3 فاز.',
-            audit: { createdBy: 'مدير الدعم الفني', updatedBy: `مدير الدعم الفني (${daysAgo(7)} 15:10)` }
+            audit: { createdBy: 'المدير العام', updatedBy: `المدير العام (${daysAgo(7)} 15:10)` }
           },
           {
             id: 'MACH-05',
@@ -384,7 +464,7 @@
             commissioningDate: '',
             warrantyOverride: null,
             notes: 'مجدول للتشغيل الميداني.',
-            audit: { createdBy: 'مدير الدعم الفني', updatedBy: `مدير الدعم الفني (${daysAgo(4)} 12:15)` }
+            audit: { createdBy: 'المدير العام', updatedBy: `المدير العام (${daysAgo(4)} 12:15)` }
           }
         ],
         tickets: [
@@ -410,7 +490,7 @@
                 rmaStatus: 'بانتظار إرجاعها من العميل'
               }
             ],
-            audit: { createdBy: `م. أحمد الدالاتي (${daysAgo(14)} 11:20)`, updatedBy: `م. أحمد الدالاتي (${daysAgo(14)} 14:20)` }
+            audit: { createdBy: `مشرف فني (${daysAgo(14)} 11:20)`, updatedBy: `مشرف فني (${daysAgo(14)} 14:20)` }
           },
           {
             id: 'MNT-2026-002',
@@ -434,7 +514,7 @@
                 rmaStatus: 'بانتظار إرجاعها من العميل'
               }
             ],
-            audit: { createdBy: `م. أحمد الدالاتي (${daysAgo(5)} 09:00)`, updatedBy: `م. أحمد الدالاتي (${daysAgo(5)} 11:15)` }
+            audit: { createdBy: `مشرف فني (${daysAgo(5)} 09:00)`, updatedBy: `مشرف فني (${daysAgo(5)} 11:15)` }
           },
           {
             id: 'MNT-2026-003',
@@ -453,7 +533,7 @@
               {
                 name: 'شريط سخان لحام حراري + تفلون',
                 qty: 2,
-                classification: 'سوء استخدام',
+                classification: 'خارج الكفالة',
                 deliveryMethod: 'شحن خارجي',
                 rmaStatus: 'لا تتطلب إرجاع'
               },
@@ -465,9 +545,10 @@
                 rmaStatus: 'لا تتطلب إرجاع'
               }
             ],
-            audit: { createdBy: `م. عمر الشامي (${daysAgo(3)} 13:00)`, updatedBy: `م. عمر الشامي (${daysAgo(3)} 16:05)` }
+            audit: { createdBy: `مشرف فني (${daysAgo(3)} 13:00)`, updatedBy: `مشرف فني (${daysAgo(3)} 16:05)` }
           }
         ],
+        tempReports: [],
         shipments: [
           {
             id: 'SHP-2026-001',
@@ -484,7 +565,7 @@
             trackingNumber: 'TRK-88412',
             dispatchDate: daysFromNow(1),
             notes: 'تغليف محكم مع ملصق قابل للكسر.',
-            audit: { createdBy: `م. أحمد الدالاتي (${daysAgo(2)} 10:35)`, updatedBy: `م. أحمد الدالاتي (${daysAgo(2)} 10:35)` }
+            audit: { createdBy: `مشرف فني (${daysAgo(2)} 10:35)`, updatedBy: `مشرف فني (${daysAgo(2)} 10:35)` }
           },
           {
             id: 'HND-2026-001',
@@ -501,7 +582,7 @@
             trackingNumber: 'HAND-001',
             dispatchDate: daysAgo(14),
             notes: 'تم التسليم باليد أثناء الزيارة الميدانية.',
-            audit: { createdBy: `م. أحمد الدالاتي (${daysAgo(14)} 14:15)`, updatedBy: `م. أحمد الدالاتي (${daysAgo(14)} 14:15)` }
+            audit: { createdBy: `مشرف فني (${daysAgo(14)} 14:15)`, updatedBy: `مشرف فني (${daysAgo(14)} 14:15)` }
           },
           {
             id: 'SHP-2026-002',
@@ -509,7 +590,7 @@
             machineId: 'MACH-03',
             partName: 'شريط سخان لحام حراري + تفلون',
             qty: 2,
-            classification: 'سوء استخدام',
+            classification: 'خارج الكفالة',
             deliveryMethod: 'شحن خارجي',
             rmaStatus: 'لا تتطلب إرجاع',
             status: 'قيد التجهيز في المستودع',
@@ -518,7 +599,7 @@
             trackingNumber: 'DRV-109',
             dispatchDate: daysFromNow(2),
             notes: 'إرفاق ورقة تعليمات ضبط الحرارة.',
-            audit: { createdBy: `م. عمر الشامي (${daysAgo(3)} 16:00)`, updatedBy: `م. عمر الشامي (${daysAgo(3)} 16:00)` }
+            audit: { createdBy: `مشرف فني (${daysAgo(3)} 16:00)`, updatedBy: `مشرف فني (${daysAgo(3)} 16:00)` }
           }
         ],
         solutionsArchive: [
@@ -528,7 +609,10 @@
             machineType: 'راوتر CNC صناعي WoodMaster-X5',
             keywords: ['homing', 'محور', 'z', 'حساس', 'صفر', 'cnc'],
             rootCause: 'تراكم الغبار المعدني/الخشبي على رأس الحساس التقاربي أو ابتعاد مسافة الاستشعار.',
-            solutionSteps: '1. فصل الطاقة وتنظيف رأس الحساس.\n2. فحص إشارة LED عند تمرير معدن.\n3. ضبط المسافة بين 1.5 و2.5 ملم وتأكيد التثبيت.\n4. اختبار أمر Home Z والتحقق من دقة التوقف.',
+            solutionSteps: '1. فصل الطاقة وتنظيف رأس الحساس.
+2. فحص إشارة LED عند تمرير معدن.
+3. ضبط المسافة بين 1.5 و2.5 ملم وتأكيد التثبيت.
+4. اختبار أمر Home Z والتحقق من دقة التوقف.',
             recommendedPart: 'حساس تقاربي صناعي Omron M12',
             imageDataUrl: '',
             imageName: ''
@@ -539,7 +623,10 @@
             machineType: 'آلة تغليف حراري وتفريغ هواء VP-900',
             keywords: ['سخان', 'تفلون', 'حرارة', 'لحام', 'تغليف'],
             rootCause: 'ارتفاع حرارة اللحام فوق الحد المسموح أو استمرار الضغط دون فصل.',
-            solutionSteps: '1. إزالة بقايا التفلون المحترق وتنظيف مجرى السخان.\n2. تركيب شريط السخان الجديد وشده باعتدال.\n3. لصق طبقة تفلون جديدة خالية من التجاعيد.\n4. ضبط درجة الحرارة وزمن اللحام وإجراء تجربة تغليف.',
+            solutionSteps: '1. إزالة بقايا التفلون المحترق وتنظيف مجرى السخان.
+2. تركيب شريط السخان الجديد وشده باعتدال.
+3. لصق طبقة تفلون جديدة خالية من التجاعيد.
+4. ضبط درجة الحرارة وزمن اللحام وإجراء تجربة تغليف.',
             recommendedPart: 'شريط سخان لحام حراري + تفلون',
             imageDataUrl: '',
             imageName: ''
@@ -550,7 +637,9 @@
             machineType: 'خط تعبئة سوائل أوتوماتيكي FL-400',
             keywords: ['e-18', 'مستوى', 'تعبئة', 'صمام', 'حساس'],
             rootCause: 'فقاعات هواء أو رواسب في خط التعبئة أو ضعف استجابة الصمام الهوائي.',
-            solutionSteps: '1. فحص ضغط الهواء المضغوط (6 بار).\n2. تنظيف الصمام الهوائي وفحص توصيلات الحساس.\n3. إعادة معايرة نقطة المستوى وتجربة دورة تعبئة كاملة.',
+            solutionSteps: '1. فحص ضغط الهواء المضغوط (6 بار).
+2. تنظيف الصمام الهوائي وفحص توصيلات الحساس.
+3. إعادة معايرة نقطة المستوى وتجربة دورة تعبئة كاملة.',
             recommendedPart: 'صمام هوائي ثنائي الاتجاه SMC',
             imageDataUrl: '',
             imageName: ''
@@ -561,7 +650,7 @@
 
     function loadState() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
+        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('industrial_erp_support_complete_v1');
         if (!raw) {
           state = getDefaultState();
           saveState(false);
@@ -572,6 +661,8 @@
         state = {
           ...def,
           ...parsed,
+          passwords: { ...DEFAULT_PASSWORDS, ...(parsed.passwords || {}) },
+          tempReports: Array.isArray(parsed.tempReports) ? parsed.tempReports : [],
           sequenceCounters: { ...def.sequenceCounters, ...(parsed.sequenceCounters || {}) },
           catalogs: {
             machineModels: Array.from(new Set([...def.catalogs.machineModels, ...((parsed.catalogs && parsed.catalogs.machineModels) || [])])),
@@ -590,28 +681,98 @@
       } catch (err) {
         console.error('LocalStorage save failed:', err);
       }
-      if (pushCloud && cloudSyncInstance && cloudSyncInstance.pushState) {
-        cloudSyncInstance.pushState(state);
+      if (pushCloud && window.cloudSyncInstance && window.cloudSyncInstance.pushState) {
+        window.cloudSyncInstance.pushState(state);
       }
     }
 
     // =========================================================================
-    // 2. ROLE PERMISSIONS & HELPERS
+    // 2. AUTH GATE & ROLE PERMISSIONS
     // =========================================================================
+    function handleLoginSubmit(e) {
+      e.preventDefault();
+      const selectedRole = document.getElementById('loginRoleSelect').value;
+      const enteredPass = document.getElementById('loginPasswordInput').value;
+      const expectedPass = (state.passwords && state.passwords[selectedRole]) || DEFAULT_PASSWORDS[selectedRole];
+      const errBox = document.getElementById('loginErrorMsg');
+
+      if (enteredPass === expectedPass) {
+        currentUserRole = selectedRole;
+        sessionStorage.setItem(SESSION_ROLE_KEY, selectedRole);
+        errBox.classList.add('hidden');
+        document.getElementById('loginPasswordInput').value = '';
+        document.getElementById('authGate').classList.add('hidden');
+        if (selectedRole === 'technician') {
+          activeRoute = 'tech_reports';
+        } else {
+          activeRoute = 'dashboard';
+        }
+        render();
+        showToast(`مرحباً بك (${ROLES[selectedRole].label})`, 'success');
+      } else {
+        errBox.classList.remove('hidden');
+      }
+    }
+
+    function logoutSession() {
+      currentUserRole = null;
+      sessionStorage.removeItem(SESSION_ROLE_KEY);
+      document.getElementById('loginPasswordInput').value = '';
+      document.getElementById('loginErrorMsg').classList.add('hidden');
+      document.getElementById('authGate').classList.remove('hidden');
+    }
+
+    function openPasswordsModal() {
+      if (!canManagePasswords()) return showToast('تعديل كلمات المرور متاح للمدير العام فقط', 'error');
+      openModal('إدارة كلمات المرور للمستويات الثلاثة', `
+        <form onsubmit="handleSavePasswords(event)" class="space-y-4">
+          <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-[#92400E] font-bold">
+            هذه الإعدادات متاحة للمدير العام فقط. عند تفعيل المزامنة السحابية سيتم تحديث كلمات المرور على جميع أجهزة الفريق تلقائياً.
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">كلمة مرور المستوى الأول (فني الصيانة) *</label>
+            <input type="text" name="techPass" required value="${escapeHtml(state.passwords.technician)}" class="w-full px-3.5 py-2 border border-slate-300 rounded-xl font-mono text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">كلمة مرور المستوى الثاني (مشرف فني) *</label>
+            <input type="text" name="supPass" required value="${escapeHtml(state.passwords.supervisor)}" class="w-full px-3.5 py-2 border border-slate-300 rounded-xl font-mono text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">كلمة مرور المستوى الثالث (مسؤول الدعم الفني / المدير العام) *</label>
+            <input type="text" name="mgrPass" required value="${escapeHtml(state.passwords.manager)}" class="w-full px-3.5 py-2 border border-slate-300 rounded-xl font-mono text-sm" />
+          </div>
+          <div class="flex justify-end gap-2 pt-2">
+            <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">إلغاء</button>
+            <button type="submit" class="px-5 py-2 rounded-xl bg-[#1D4ED8] hover:bg-blue-800 text-white text-xs font-bold">حفظ كلمات المرور</button>
+          </div>
+        </form>
+      `);
+    }
+
+    function handleSavePasswords(e) {
+      e.preventDefault();
+      if (!canManagePasswords()) return;
+      const fd = new FormData(e.target);
+      state.passwords = {
+        technician: fd.get('techPass').trim(),
+        supervisor: fd.get('supPass').trim(),
+        manager: fd.get('mgrPass').trim()
+      };
+      saveState();
+      closeModal();
+      showToast('تم تحديث كلمات المرور بنجاح', 'success');
+    }
+
     function getRoleCaps() {
-      return ROLES[state.role] || ROLES.support;
+      return ROLES[currentUserRole] || ROLES.technician;
     }
     function canEditCustomers() { return getRoleCaps().canEditCustomers; }
     function canUpdateMaintenanceOrParts() { return getRoleCaps().canUpdateMaintenanceOrParts; }
+    function canReviewPendingReports() { return getRoleCaps().canReviewPendingReports; }
+    function canExportExcel() { return getRoleCaps().canExportExcel; }
+    function canManagePasswords() { return getRoleCaps().canManagePasswords; }
+    function canManageCloud() { return getRoleCaps().canManageCloud; }
     function canDeleteRecords() { return getRoleCaps().canDeleteRecords; }
-
-    function changeRole(newRole) {
-      if (!ROLES[newRole]) return;
-      state.role = newRole;
-      saveState(false);
-      render();
-      showToast(`تم التبديل إلى صلاحية: ${ROLES[newRole].label}`, 'info');
-    }
 
     function escapeHtml(str) {
       if (str === null || str === undefined) return '';
@@ -705,7 +866,7 @@
     function getRecurringFaultAlert(machineId) {
       if (!machineId) return null;
       const cutoff = new Date();
-      cutoff.setDate(cutoff.getDate() - 60);
+      cutoff.setDate(cutoff.getDate() - 30);
       const cutoffStr = cutoff.toISOString().split('T')[0];
 
       const recentTickets = state.tickets.filter(t => t.machineId === machineId && (!t.date || t.date >= cutoffStr));
@@ -727,6 +888,7 @@
     function getPartClassBadge(cls) {
       const map = {
         'ضمن الكفالة': 'bg-teal-50 text-[#0F766E] border-teal-200',
+        'خارج الكفالة': 'bg-[#FEE2E2] text-[#B91C1C] border-rose-200',
         'سوء استخدام': 'bg-orange-50 text-[#C2410C] border-orange-200',
         'قطع مستهلكة': 'bg-slate-100 text-[#334155] border-slate-300'
       };
@@ -786,8 +948,543 @@
     }
 
     // =========================================================================
-    // 3. NAVIGATION & QUICK MENU
+    // 3. MULTI-PART ROW BUILDER HELPER (FOR TICKETS, TEMP REPORTS, SHIPMENTS)
     // =========================================================================
+    function buildPartRowHtml(part = {}, showDeliveryAndRma = true) {
+      const pName = part.name || '';
+      const pQty = part.qty || 1;
+      const pClass = part.classification || 'ضمن الكفالة';
+      const pDeliv = part.deliveryMethod || 'شحن خارجي';
+      const pRma = part.rmaStatus || 'لا تتطلب إرجاع';
+
+      return `
+        <div class="part-item-row p-2.5 rounded-xl bg-white border border-slate-200 space-y-2 relative">
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 items-center">
+            <input type="text" data-field="name" list="partsCatalogList" value="${escapeHtml(pName)}" placeholder="اختر أو اكتب اسم القطعة..." class="sm:col-span-6 px-3 py-2 bg-slate-50 border border-slate-300 rounded-lg text-xs" />
+            <input type="number" data-field="qty" value="${pQty}" min="1" title="الكمية" class="sm:col-span-2 px-2 py-2 bg-slate-50 border border-slate-300 rounded-lg text-xs text-center font-bold" />
+            <select data-field="classification" class="sm:col-span-3 px-2.5 py-2 bg-slate-50 border border-slate-300 rounded-lg text-xs font-bold">
+              ${PART_CLASSIFICATIONS.map(cl => `<option value="${cl}" ${pClass === cl ? 'selected' : ''}>${cl}</option>`).join('')}
+            </select>
+            <button type="button" onclick="removePartRow(this)" title="حذف هذا البند" class="sm:col-span-1 py-2 rounded-lg bg-rose-50 hover:bg-rose-100 text-[#B91C1C] font-extrabold text-xs flex items-center justify-center">
+              ✕
+            </button>
+          </div>
+          ${showDeliveryAndRma ? `
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <select data-field="deliveryMethod" class="px-2.5 py-1.5 bg-slate-50 border border-slate-300 rounded-lg text-xs font-bold">
+                ${DELIVERY_METHODS.map(dm => `<option value="${dm}" ${pDeliv === dm ? 'selected' : ''}>${dm}</option>`).join('')}
+              </select>
+              <select data-field="rmaStatus" class="px-2.5 py-1.5 bg-slate-50 border border-slate-300 rounded-lg text-xs font-bold">
+                ${RMA_STATUSES.map(rm => `<option value="${rm}" ${pRma === rm ? 'selected' : ''}>${rm}</option>`).join('')}
+              </select>
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    function addPartRowToContainer(containerId, showDeliveryAndRma = true, part = {}) {
+      const box = document.getElementById(containerId);
+      if (!box) return;
+      const wrapper = document.createElement('div');
+      wrapper.innerHTML = buildPartRowHtml(part, showDeliveryAndRma);
+      box.appendChild(wrapper.firstElementChild);
+    }
+
+    function removePartRow(btn) {
+      const row = btn.closest('.part-item-row');
+      const parent = row?.parentElement;
+      if (!row || !parent) return;
+      if (parent.querySelectorAll('.part-item-row').length <= 1) {
+        row.querySelector('[data-field="name"]').value = '';
+        row.querySelector('[data-field="qty"]').value = '1';
+        return;
+      }
+      row.remove();
+    }
+
+    function collectPartsFromContainer(containerId) {
+      const box = document.getElementById(containerId);
+      if (!box) return [];
+      const rows = Array.from(box.querySelectorAll('.part-item-row'));
+      const parts = [];
+      rows.forEach(r => {
+        const name = (r.querySelector('[data-field="name"]')?.value || '').trim();
+        if (!name) return;
+        const qty = parseInt(r.querySelector('[data-field="qty"]')?.value, 10) || 1;
+        const classification = r.querySelector('[data-field="classification"]')?.value || 'ضمن الكفالة';
+        const deliveryMethod = r.querySelector('[data-field="deliveryMethod"]')?.value || 'شحن خارجي';
+        const rmaStatus = r.querySelector('[data-field="rmaStatus"]')?.value || 'لا تتطلب إرجاع';
+        parts.push({ name, qty, classification, deliveryMethod, rmaStatus });
+      });
+      return parts;
+    }
+
+    // =========================================================================
+    // 4. TEMPORARY TECH REPORTS & 2-HOUR EDIT WINDOW LOGIC
+    // =========================================================================
+    function getTempReportEditState(rep) {
+      if (!rep) return { canTechEdit: false, isCompleted: true, remainingText: 'مكتمل', expiringSoon: false };
+      if (rep.forceLockedBySupervisor || rep.status === 'approved') {
+        return { canTechEdit: false, isCompleted: true, remainingText: 'مغلق / موثق', expiringSoon: false };
+      }
+      const createdMs = new Date(rep.submittedAt).getTime();
+      const deadlineMs = createdMs + TWO_HOURS_MS;
+      const remMs = deadlineMs - Date.now();
+      if (remMs <= 0) {
+        return { canTechEdit: false, isCompleted: true, remainingText: 'تقرير مكتمل', expiringSoon: false };
+      }
+      const minsTotal = Math.ceil(remMs / 60000);
+      const hrs = Math.floor(minsTotal / 60);
+      const mins = minsTotal % 60;
+      const remainingText = hrs > 0 ? `${hrs} س و ${mins} د` : `${mins} دقيقة`;
+      return {
+        canTechEdit: true,
+        isCompleted: false,
+        remainingText,
+        expiringSoon: remMs <= FIFTEEN_MINS_MS
+      };
+    }
+
+    function saveTempDraftAuto() {
+      const form = document.getElementById('tempReportForm');
+      if (!form) return;
+      const fd = new FormData(form);
+      const draft = {
+        customerId: fd.get('customerId') || '',
+        machineId: fd.get('machineId') || '',
+        technicianName: fd.get('technicianName') || '',
+        durationValue: fd.get('durationValue') || '1',
+        durationUnit: fd.get('durationUnit') || 'ساعة',
+        callReason: fd.get('callReason') || '',
+        solutionApplied: fd.get('solutionApplied') || '',
+        parts: collectPartsFromContainer('tempPartsContainer'),
+        savedAt: new Date().toLocaleTimeString('ar-SY', { hour: '2-digit', minute: '2-digit' })
+      };
+      try {
+        localStorage.setItem(TEMP_DRAFT_KEY, JSON.stringify(draft));
+        const ind = document.getElementById('draftSavedIndicator');
+        if (ind) ind.textContent = `تم حفظ المسودة تلقائياً (${draft.savedAt})`;
+      } catch (_) {}
+    }
+
+    function openTempReportModal(editReportId = null) {
+      const existing = editReportId ? state.tempReports.find(r => r.id === editReportId) : null;
+      if (existing && currentUserRole === 'technician') {
+        const st = getTempReportEditState(existing);
+        if (!st.canTechEdit) {
+          return showToast('انتهت مهلة التعديل (ساعتان) وأصبح التقرير مكتملاً', 'error');
+        }
+      }
+
+      let draft = null;
+      if (!existing) {
+        try {
+          const raw = localStorage.getItem(TEMP_DRAFT_KEY);
+          if (raw) draft = JSON.parse(raw);
+        } catch (_) {}
+      }
+
+      const data = existing || draft || {};
+      const selCust = data.customerId || '';
+      const selMach = data.machineId || '';
+      const custOptions = state.customers.map(c => `<option value="${c.id}" ${c.id === selCust ? 'selected' : ''}>${escapeHtml(c.name)}</option>`).join('');
+      const initialParts = (data.parts && data.parts.length) ? data.parts : [{}];
+
+      const modalTitle = existing
+        ? (currentUserRole === 'technician' ? `تعديل تقرير الصيانة المؤقت (${existing.id})` : `مراجعة وتعديل التقرير قبل التوثيق (${existing.id})`)
+        : 'إرسال ملف صيانة مؤقت (تقرير ميداني)';
+
+      openModal(modalTitle, `
+        <form id="tempReportForm" oninput="saveTempDraftAuto()" onsubmit="handleSaveTempReport(event, '${editReportId || ''}')" class="space-y-3.5">
+          ${!existing ? `
+            <div class="flex items-center justify-between text-[11px] bg-indigo-50 border border-indigo-200 text-indigo-800 px-3 py-2 rounded-xl font-bold">
+              <span>بعد الإرسال يمكنك تعديل التقرير لمدة ساعتين في حال نسيان أي تفصيل.</span>
+              <span id="draftSavedIndicator" class="text-indigo-600">${draft ? `مسودة مستعادة (${draft.savedAt || ''})` : 'حفظ تلقائي نشط'}</span>
+            </div>
+          ` : ''}
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">العميل *</label>
+              <select name="customerId" id="tempCustSelect" required onchange="filterMachinesByCustomer('tempCustSelect', 'tempMachSelect', 'tempWarrantyHint')" class="w-full px-3 py-2 border border-slate-300 rounded-xl bg-white">
+                <option value="">اختر العميل...</option>
+                ${custOptions}
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">الماكينة المسجلة للعميل *</label>
+              <select name="machineId" id="tempMachSelect" required onchange="updateMachineWarrantyHint('tempMachSelect', 'tempWarrantyHint')" class="w-full px-3 py-2 border border-slate-300 rounded-xl bg-white">
+                <option value="">اختر العميل أولاً...</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="tempWarrantyHint" class="hidden text-xs font-bold px-3 py-2 rounded-xl border"></div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">اسم الفني المنفّذ *</label>
+              <input type="text" name="technicianName" list="tempTechList" required value="${escapeHtml(data.technicianName || TEAM_ENGINEERS[0])}" class="w-full px-3 py-2 border border-slate-300 rounded-xl" />
+              <datalist id="tempTechList">${renderDatalistOptions(TEAM_ENGINEERS)}</datalist>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">مدة العمل الميداني</label>
+              <div class="flex gap-1.5">
+                <input type="number" step="0.5" min="0" name="durationValue" value="${escapeHtml(data.durationValue || '1')}" class="w-24 px-2.5 py-2 border border-slate-300 rounded-xl text-center" />
+                <select name="durationUnit" class="flex-1 px-2 py-2 border border-slate-300 rounded-xl font-bold bg-white text-xs">
+                  ${DURATION_UNITS.map(u => `<option value="${u}" ${(data.durationUnit || 'ساعة') === u ? 'selected' : ''}>${u}</option>`).join('')}
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">وصف العطل / سبب الزيارة *</label>
+            <input type="text" name="callReason" required value="${escapeHtml(data.callReason || '')}" placeholder="اشرح المشكلة التي تم فحصها..." class="w-full px-3 py-2 border border-slate-300 rounded-xl" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">ما تم إنجازه والحل المنفذ *</label>
+            <textarea name="solutionApplied" rows="3" required placeholder="اكتب تفاصيل الإصلاح والاختبار..." class="w-full px-3 py-2 border border-slate-300 rounded-xl">${escapeHtml(data.solutionApplied || '')}</textarea>
+          </div>
+
+          <!-- Multi-part Section -->
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-extrabold text-[#0F172A]">القطع المستبدلة أو المطلوبة (يمكن إضافة أكثر من قطعة)</span>
+              <button type="button" onclick="addPartRowToContainer('tempPartsContainer', true); saveTempDraftAuto();" class="px-2.5 py-1 rounded-lg bg-[#1D4ED8] hover:bg-blue-800 text-white text-[11px] font-bold">
+                + إضافة قطعة أخرى
+              </button>
+            </div>
+            <datalist id="partsCatalogList">${renderDatalistOptions(state.catalogs.spareParts)}</datalist>
+            <div id="tempPartsContainer" class="space-y-2">
+              ${initialParts.map(p => buildPartRowHtml(p, true)).join('')}
+            </div>
+          </div>
+
+          <div class="flex justify-end gap-2 pt-2">
+            <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">إلغاء</button>
+            <button type="submit" class="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">
+              ${existing ? 'حفظ التعديلات على التقرير' : 'إرسال التقرير المؤقت للمراجعة'}
+            </button>
+          </div>
+        </form>
+      `);
+
+      if (selCust) {
+        filterMachinesByCustomer('tempCustSelect', 'tempMachSelect', 'tempWarrantyHint', selMach);
+      }
+    }
+
+    function handleSaveTempReport(e, editReportId) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const customerId = fd.get('customerId');
+      const machineId = fd.get('machineId');
+      const technicianName = (fd.get('technicianName') || '').trim();
+      const durationValue = parseFloat(fd.get('durationValue')) || 0;
+      const durationUnit = fd.get('durationUnit') || 'ساعة';
+      const callReason = fd.get('callReason').trim();
+      const solutionApplied = fd.get('solutionApplied').trim();
+      const parts = collectPartsFromContainer('tempPartsContainer');
+      parts.forEach(p => registerCatalogItem('part', p.name));
+
+      const stamp = nowAuditStamp();
+
+      if (editReportId) {
+        const rep = state.tempReports.find(r => r.id === editReportId);
+        if (!rep) return;
+        rep.customerId = customerId;
+        rep.machineId = machineId;
+        rep.technicianName = technicianName;
+        rep.durationValue = durationValue;
+        rep.durationUnit = durationUnit;
+        rep.callReason = callReason;
+        rep.solutionApplied = solutionApplied;
+        rep.parts = parts;
+        rep.editHistory = rep.editHistory || [];
+        rep.editHistory.push({
+          by: stamp,
+          note: currentUserRole === 'technician' ? 'تعديل من الفني خلال مهلة الساعتين' : 'تعديل مراجعة من الإدارة قبل التوثيق'
+        });
+        saveState();
+        closeModal();
+        render();
+        showToast(`تم حفظ التعديلات على التقرير ${rep.id}`, 'success');
+        return;
+      }
+
+      const id = nextSequentialCode('TMP', 'tempReport');
+      const nowIso = new Date().toISOString();
+      state.tempReports.unshift({
+        id,
+        customerId,
+        machineId,
+        date: nowIso.split('T')[0],
+        submittedAt: nowIso,
+        status: 'pending', // 'pending' | 'approved'
+        forceLockedBySupervisor: false,
+        technicianName,
+        durationValue,
+        durationUnit,
+        callReason,
+        solutionApplied,
+        parts,
+        editHistory: [{ by: stamp, note: 'إرسال التقرير المؤقت لأول مرة' }]
+      });
+
+      localStorage.removeItem(TEMP_DRAFT_KEY);
+      saveState();
+      closeModal();
+      render();
+      showToast(`تم إرسال التقرير ${id} بنجاح (متاح للتعديل لمدة ساعتين)`, 'success');
+    }
+
+    function approveAndDocumentTempReport(reportId) {
+      if (!canReviewPendingReports()) return showToast('التوثيق متاح للمشرف الفني والمدير العام فقط', 'error');
+      const rep = state.tempReports.find(r => r.id === reportId);
+      if (!rep || rep.status === 'approved') return;
+
+      const stamp = nowAuditStamp();
+      const ticketId = nextSequentialCode('MNT', 'ticket');
+      const today = rep.date || new Date().toISOString().split('T')[0];
+
+      state.tickets.unshift({
+        id: ticketId,
+        customerId: rep.customerId,
+        machineId: rep.machineId,
+        date: today,
+        status: 'مغلقة',
+        technician: rep.technicianName,
+        durationValue: rep.durationValue,
+        durationUnit: rep.durationUnit,
+        callReason: rep.callReason,
+        solutionApplied: rep.solutionApplied,
+        imageDataUrl: '',
+        imageName: '',
+        partsUsed: rep.parts || [],
+        audit: {
+          createdBy: `تقرير ميداني (${rep.id}) - ${rep.technicianName}`,
+          updatedBy: `موثق بواسطة: ${stamp}`
+        }
+      });
+
+      (rep.parts || []).forEach(p => {
+        const isHand = p.deliveryMethod === 'تسليم باليد';
+        const refCode = isHand ? nextSequentialCode('HND', 'handover') : nextSequentialCode('SHP', 'shipment');
+        state.shipments.unshift({
+          id: refCode,
+          customerId: rep.customerId,
+          machineId: rep.machineId,
+          partName: p.name,
+          qty: p.qty,
+          classification: p.classification,
+          deliveryMethod: p.deliveryMethod,
+          rmaStatus: p.rmaStatus,
+          status: isHand ? 'تم التسليم باليد' : 'جاهزة للشحن',
+          technician: rep.technicianName,
+          carrier: isHand ? 'تسليم باليد أثناء الصيانة' : 'شركة شحن معتمدة',
+          trackingNumber: refCode,
+          dispatchDate: today,
+          notes: `موثق من التقرير ${rep.id} -> تذكرة ${ticketId}`,
+          audit: { createdBy: stamp, updatedBy: stamp }
+        });
+      });
+
+      rep.status = 'approved';
+      rep.forceLockedBySupervisor = true;
+      rep.approvedTicketId = ticketId;
+      rep.editHistory = rep.editHistory || [];
+      rep.editHistory.push({ by: stamp, note: `اعتماد وتوثيق نهائي برقم تذكرة ${ticketId}` });
+
+      saveState();
+      render();
+      showToast(`تم توثيق التقرير واعتماده برقم ${ticketId}`, 'success');
+    }
+
+    function deleteTempReport(reportId) {
+      if (!canDeleteRecords()) return showToast('الحذف متاح للمدير العام فقط', 'error');
+      openConfirmModal({
+        title: 'حذف تقرير مؤقت',
+        message: `هل تريد حذف التقرير المؤقت ${reportId} نهائياً؟`,
+        onConfirm: () => {
+          state.tempReports = state.tempReports.filter(r => r.id !== reportId);
+          saveState();
+          render();
+          showToast('تم حذف التقرير المؤقت', 'success');
+        }
+      });
+    }
+
+    function renderPendingReportsView() {
+      const pendingList = state.tempReports.filter(r => r.status === 'pending');
+      const approvedList = state.tempReports.filter(r => r.status === 'approved');
+
+      return `
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h1 class="text-xl sm:text-2xl font-extrabold text-[#0F172A]">ملاحظات وتقارير الفنيين الميدانية</h1>
+            <p class="text-xs sm:text-sm text-slate-500">مراجعة التقارير المرسلة من فنيي الصيانة، تعديلها عند الحاجة، وتوثيقها في السجل الرسمي</p>
+          </div>
+          <button type="button" onclick="openTempReportModal()" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-bold shadow-sm self-start">
+            + إرسال تقرير مؤقت جديد
+          </button>
+        </div>
+
+        <div class="space-y-3">
+          <h2 class="text-sm font-extrabold text-[#B91C1C]">تقارير بانتظار المراجعة والتوثيق (${pendingList.length})</h2>
+          ${pendingList.length === 0 ? `
+            <div class="card-surface rounded-2xl p-8 text-center text-sm text-slate-500 font-semibold">
+              لا توجد تقارير ميدانية معلقة حالياً.
+            </div>
+          ` : pendingList.map(r => renderSingleTempReportCard(r)).join('')}
+        </div>
+
+        ${approvedList.length > 0 ? `
+          <div class="space-y-3 pt-4 border-t border-slate-200">
+            <h2 class="text-sm font-extrabold text-[#15803D]">تقارير تم توثيقها واعتمادها (${approvedList.length})</h2>
+            ${approvedList.map(r => renderSingleTempReportCard(r)).join('')}
+          </div>
+        ` : ''}
+      `;
+    }
+
+    function renderSingleTempReportCard(r) {
+      const cust = getCustomer(r.customerId);
+      const mach = getMachine(r.machineId);
+      const editState = getTempReportEditState(r);
+      const isPending = r.status === 'pending';
+
+      let badgeHtml = '';
+      if (!isPending) {
+        badgeHtml = `<span class="px-2.5 py-0.5 rounded-lg text-xs font-extrabold bg-[#DCFCE7] text-[#15803D] border border-emerald-200">موثق (${escapeHtml(r.approvedTicketId || '')})</span>`;
+      } else if (editState.canTechEdit) {
+        badgeHtml = `<span class="px-2.5 py-0.5 rounded-lg text-xs font-extrabold ${editState.expiringSoon ? 'bg-amber-100 text-[#B45309] border-amber-300' : 'bg-indigo-50 text-indigo-800 border-indigo-200'} border">ضمن مدة إمكانية التعديل (متبقي ${editState.remainingText})</span>`;
+      } else {
+        badgeHtml = `<span class="px-2.5 py-0.5 rounded-lg text-xs font-extrabold bg-emerald-50 text-[#15803D] border border-emerald-200">تقرير مكتمل (انتهت مهلة التعديل)</span>`;
+      }
+
+      return `
+        <div class="card-surface rounded-2xl p-4 sm:p-5 space-y-3">
+          ${isPending && editState.canTechEdit && canReviewPendingReports() ? `
+            <div class="p-2.5 rounded-xl bg-amber-50 border border-amber-200 text-[#B45309] text-xs font-bold">
+              تنبيه: هذا التقرير لا يزال ضمن مهلة الساعتين المتاحة للفني للتعديل؛ اعتمادك وتوثيقه الآن سيغلق التعديل على الفني تلقائياً.
+            </div>
+          ` : ''}
+
+          <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-3">
+            <div class="space-y-1.5 flex-1 min-w-0">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="font-mono text-xs font-extrabold px-2.5 py-0.5 rounded-lg bg-slate-100 text-slate-800">${escapeHtml(r.id)}</span>
+                ${badgeHtml}
+                <span class="text-xs font-mono text-slate-500">${escapeHtml(r.date || '')}</span>
+                <span class="text-xs font-bold text-[#1D4ED8]">• الفني: ${escapeHtml(r.technicianName || '-')}</span>
+                <span class="text-xs font-bold text-slate-600">• المدة: ${escapeHtml(formatDuration(r.durationValue, r.durationUnit))}</span>
+              </div>
+
+              <h3 class="text-sm sm:text-base font-extrabold text-[#0F172A]">${escapeHtml(r.callReason)}</h3>
+              <div class="text-xs text-slate-600">
+                العميل: <strong>${cust ? escapeHtml(cust.name) : '-'}</strong> • الماكينة: <span class="font-mono font-bold">${mach ? `${escapeHtml(mach.model)} (${escapeHtml(mach.serialNumber)})` : '-'}</span>
+              </div>
+
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/80 text-xs text-slate-700 whitespace-pre-line">
+                <span class="font-extrabold text-[#0F172A]">تفاصيل الإنجاز: </span>${escapeHtml(r.solutionApplied)}
+              </div>
+
+              ${(r.parts && r.parts.length) ? `
+                <div class="flex flex-wrap items-center gap-1.5 pt-1">
+                  ${r.parts.map(p => `
+                    <span class="inline-flex items-center gap-1 text-xs bg-slate-100 border border-slate-200 px-2.5 py-1 rounded-lg font-bold">
+                      ${escapeHtml(p.name)} (×${p.qty})
+                    </span>
+                    ${getPartClassBadge(p.classification)}
+                    ${getDeliveryBadge(p.deliveryMethod)}
+                  `).join(' ')}
+                </div>
+              ` : ''}
+
+              ${(r.editHistory && r.editHistory.length) ? `
+                <div class="pt-1 space-y-0.5">
+                  <div class="text-[11px] font-extrabold text-slate-500">سجل التعديلات:</div>
+                  ${r.editHistory.map(h => `<div class="text-[11px] text-slate-400">• ${escapeHtml(h.note)} — ${escapeHtml(h.by)}</div>`).join('')}
+                </div>
+              ` : ''}
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2 shrink-0">
+              ${isPending && currentUserRole === 'technician' && editState.canTechEdit ? `
+                <button type="button" onclick="openTempReportModal('${r.id}')" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">
+                  تعديل التقرير (${editState.remainingText})
+                </button>
+              ` : ''}
+
+              ${isPending && canReviewPendingReports() ? `
+                <button type="button" onclick="openTempReportModal('${r.id}')" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold">
+                  تعديل قبل التوثيق
+                </button>
+                <button type="button" onclick="approveAndDocumentTempReport('${r.id}')" class="px-4 py-2 rounded-xl bg-[#15803D] hover:bg-emerald-800 text-white text-xs font-bold shadow-sm">
+                  اعتماد وتوثيق نهائي
+                </button>
+              ` : ''}
+
+              ${canDeleteRecords() ? `
+                <button type="button" onclick="deleteTempReport('${r.id}')" class="px-3 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-[#B91C1C] text-xs font-bold">
+                  حذف
+                </button>
+              ` : ''}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 5. NAVIGATION & CUSTOMER-MACHINE FILTERING HELPERS
+    // =========================================================================
+    function filterMachinesByCustomer(custSelectId, machSelectId, warrantyHintId, preselectMachId = '') {
+      const custId = document.getElementById(custSelectId)?.value || '';
+      const machSel = document.getElementById(machSelectId);
+      const hintBox = document.getElementById(warrantyHintId);
+      if (!machSel) return;
+
+      if (hintBox) hintBox.classList.add('hidden');
+
+      if (!custId) {
+        machSel.innerHTML = `<option value="">اختر العميل أولاً...</option>`;
+        return;
+      }
+
+      const custMachines = getCustomerMachines(custId);
+      if (!custMachines.length) {
+        machSel.innerHTML = `<option value="">لا توجد ماكينات مسجلة لهذا العميل</option>`;
+        return;
+      }
+
+      machSel.innerHTML = `<option value="">اختر الماكينة...</option>` + custMachines.map(m =>
+        `<option value="${m.id}" ${m.id === preselectMachId ? 'selected' : ''}>${escapeHtml(m.model)} (${escapeHtml(m.serialNumber)})</option>`
+      ).join('');
+
+      if (preselectMachId) {
+        updateMachineWarrantyHint(machSelectId, warrantyHintId);
+      }
+    }
+
+    function updateMachineWarrantyHint(machSelectId, warrantyHintId) {
+      const machId = document.getElementById(machSelectId)?.value || '';
+      const hintBox = document.getElementById(warrantyHintId);
+      if (!hintBox) return;
+      if (!machId) {
+        hintBox.classList.add('hidden');
+        return;
+      }
+      const m = getMachine(machId);
+      const w = getMachineWarrantyInfo(m);
+      hintBox.className = `text-xs font-bold px-3 py-2 rounded-xl border ${w.badgeClass}`;
+      hintBox.textContent = `حالة كفالة الماكينة المختارة: ${w.label}`;
+      hintBox.classList.remove('hidden');
+    }
+
     function toggleQuickAddMenu(e) {
       e.stopPropagation();
       document.getElementById('quickAddMenu').classList.toggle('hidden');
@@ -811,19 +1508,66 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
+    function getNavItemsForRole() {
+      if (currentUserRole === 'technician') {
+        return [
+          { id: 'tech_reports', label: 'تقاريري المؤقتة', shortLabel: 'تقاريري' },
+          { id: 'customers', label: 'العملاء والماكينات (مشاهدة)', shortLabel: 'العملاء' },
+          { id: 'tickets', label: 'سجل الصيانة (مشاهدة)', shortLabel: 'الصيانة' }
+        ];
+      }
+      return [
+        { id: 'dashboard', label: 'لوحة المتابعة', shortLabel: 'المتابعة' },
+        { id: 'pending_reports', label: 'ملاحظات الفنيين', shortLabel: 'الملاحظات' },
+        { id: 'customers', label: 'العملاء والماكينات', shortLabel: 'العملاء' },
+        { id: 'commissioning', label: 'بانتظار التشغيل', shortLabel: 'التشغيل' },
+        { id: 'tickets', label: 'الصيانة والتواصل', shortLabel: 'الصيانة' },
+        { id: 'shipments', label: 'الشحنات والقطع', shortLabel: 'القطع' }
+      ];
+    }
+
+    function renderHeaderRoleVisibility() {
+      if (!currentUserRole) return;
+      document.getElementById('activeRoleBadge').textContent = ROLES[currentUserRole].label;
+
+      const pendingCount = state.tempReports.filter(r => r.status === 'pending').length;
+      const notesBtn = document.getElementById('pendingNotesBtn');
+      const notesBadge = document.getElementById('pendingNotesBadge');
+      if (canReviewPendingReports()) {
+        notesBtn.classList.remove('hidden');
+        if (pendingCount > 0) {
+          notesBadge.textContent = pendingCount;
+          notesBadge.classList.remove('hidden');
+        } else {
+          notesBadge.classList.add('hidden');
+        }
+      } else {
+        notesBtn.classList.add('hidden');
+      }
+
+      document.getElementById('managerPasswordsBtn').classList.toggle('hidden', !canManagePasswords());
+      document.getElementById('headerExcelBtn').classList.toggle('hidden', !canExportExcel());
+      document.getElementById('quickAddWrapper').classList.toggle('hidden', !canUpdateMaintenanceOrParts());
+      document.getElementById('sidebarCloudBtn').classList.toggle('hidden', !canManageCloud());
+    }
+
     function renderNavigation() {
+      renderHeaderRoleVisibility();
+      const navItems = getNavItemsForRole();
       const pendingCommCount = state.machines.filter(m => !m.commissioningDate).length;
       const openTicketsCount = state.tickets.filter(t => t.status !== 'مغلقة').length;
       const pendingRmaCount = state.shipments.filter(s => s.rmaStatus === 'بانتظار إرجاعها من العميل').length;
+      const pendingReportsCount = state.tempReports.filter(r => r.status === 'pending').length;
 
       const badgeFor = (id) => {
+        if (id === 'pending_reports' && pendingReportsCount > 0) return `<span class="px-2 py-0.5 text-[11px] font-extrabold rounded-full bg-rose-100 text-[#B91C1C]">${pendingReportsCount}</span>`;
         if (id === 'commissioning' && pendingCommCount > 0) return `<span class="px-2 py-0.5 text-[11px] font-extrabold rounded-full bg-indigo-100 text-indigo-800">${pendingCommCount}</span>`;
         if (id === 'tickets' && openTicketsCount > 0) return `<span class="px-2 py-0.5 text-[11px] font-extrabold rounded-full bg-rose-100 text-[#B91C1C]">${openTicketsCount}</span>`;
         if (id === 'shipments' && pendingRmaCount > 0) return `<span class="px-2 py-0.5 text-[11px] font-extrabold rounded-full bg-amber-100 text-[#B45309]">${pendingRmaCount}</span>`;
         return '';
       };
 
-      document.getElementById('desktopNav').innerHTML = NAV_ITEMS.map(item => {
+      document.getElementById('desktopNav').innerHTML = navItems.map(item => {
         const active = activeRoute === item.id;
         return `
           <button type="button" onclick="navigate('${item.id}')"
@@ -838,7 +1582,7 @@
         `;
       }).join('');
 
-      document.getElementById('mobileNav').innerHTML = NAV_ITEMS.map(item => {
+      document.getElementById('mobileNav').innerHTML = navItems.map(item => {
         const active = activeRoute === item.id;
         return `
           <button type="button" onclick="navigate('${item.id}')"
@@ -849,12 +1593,10 @@
           </button>
         `;
       }).join('');
-
-      document.getElementById('roleSelect').value = state.role;
     }
 
     // =========================================================================
-    // 4. ANALYTICS & VIEWS
+    // 6. ANALYTICS & VIEWS (WITH NON-RERENDERING SEARCH)
     // =========================================================================
     function computeAnalytics() {
       const machineFaultCounts = {};
@@ -903,10 +1645,7 @@
     }
 
     function renderDashboard() {
-      const activeMachinesCount = state.machines.filter(m => {
-        const w = getMachineWarrantyInfo(m);
-        return w.status === 'in_warranty';
-      }).length;
+      const activeMachinesCount = state.machines.filter(m => getMachineWarrantyInfo(m).status === 'in_warranty').length;
       const pendingCommCount = state.machines.filter(m => !m.commissioningDate).length;
       const openTicketsCount = state.tickets.filter(t => t.status !== 'مغلقة').length;
       const pendingRmaCount = state.shipments.filter(s => s.rmaStatus === 'بانتظار إرجاعها من العميل').length;
@@ -917,17 +1656,16 @@
       return `
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <h1 class="text-xl sm:text-2xl font-extrabold text-[#0F172A]">لوحة المتابعة والتحليلات</h1>
+            <h1 class="text-xl sm:text-2xl font-extrabold text-[#0F172A]">لوحة المتابعة والتحليلات — شركة دلتا</h1>
             <p class="text-xs sm:text-sm text-slate-500">نظرة فورية على الماكينات، الكفالات، بلاغات الصيانة، والقطع المرتجعة</p>
           </div>
-          <div class="flex flex-wrap items-center gap-2">
+          ${canExportExcel() ? `
             <button type="button" onclick="openMonthlyReportModal()" class="px-3.5 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold shadow-sm transition min-h-[40px]">
               تصدير تقارير Excel الشهرية
             </button>
-          </div>
+          ` : ''}
         </div>
 
-        <!-- KPI Summary Cards -->
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
           <button type="button" onclick="navigate('customers')" class="card-surface rounded-2xl p-4 text-right hover:border-blue-300 transition">
             <div class="text-xs font-bold text-slate-500">ماكينات ضمن الكفالة</div>
@@ -954,7 +1692,6 @@
           </button>
         </div>
 
-        <!-- Warranty Expiring Soon Alert (< 30 days) -->
         ${expiringWarrantyMachines.length > 0 ? `
           <div class="bg-[#FEF3C7] border border-amber-300 rounded-2xl p-4 space-y-2">
             <div class="text-sm font-extrabold text-[#B45309]">تنبيه اقتراب انتهاء الكفالة (أقل من 30 يوماً)</div>
@@ -972,7 +1709,6 @@
           </div>
         ` : ''}
 
-        <!-- Analytics Row: Most Faulty Machines & Most Consumed Parts -->
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
           <div class="card-surface rounded-2xl p-5 space-y-3">
             <div class="flex items-center justify-between">
@@ -1014,16 +1750,7 @@
       `;
     }
 
-    function renderCustomersView() {
-      if (selectedCustomerId) {
-        const cust = getCustomer(selectedCustomerId);
-        if (!cust) {
-          selectedCustomerId = null;
-        } else {
-          return renderCustomerDetail(cust);
-        }
-      }
-
+    function getFilteredCustomersCardsHtml() {
       const q = customerSearchQuery.trim().toLowerCase();
       const filtered = state.customers.filter(c => {
         if (!q) return true;
@@ -1036,6 +1763,56 @@
           (c.city || '').toLowerCase().includes(q) ||
           machMatch;
       });
+
+      if (!filtered.length) {
+        return `<div class="md:col-span-2 card-surface rounded-2xl p-8 text-center text-sm text-slate-500 font-semibold">لا يوجد عميل مطابق لعبارة البحث.</div>`;
+      }
+
+      return filtered.map(c => {
+        const machines = getCustomerMachines(c.id);
+        const hasRecurring = machines.some(m => !!getRecurringFaultAlert(m.id));
+        return `
+          <div class="card-surface rounded-2xl p-5 flex flex-col justify-between gap-4 hover:border-blue-300 transition">
+            <div class="space-y-2">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <h2 class="text-base font-extrabold text-[#0F172A]">${escapeHtml(c.name)}</h2>
+                  <div class="text-xs text-slate-500">${escapeHtml(c.city || '')} • ${escapeHtml(c.phone || '')}</div>
+                </div>
+                <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-bold shrink-0">${machines.length} ماكينة</span>
+              </div>
+              <div class="text-xs text-slate-600">المسؤول: <strong>${escapeHtml(c.contactPerson || '-')}</strong></div>
+              ${hasRecurring ? `<div class="text-[11px] font-bold text-[#B91C1C] bg-[#FEE2E2] border border-rose-200 rounded-lg px-2.5 py-1">تنبيه: عطل متكرر على هذه الماكينة خلال 30 يوماً، يرجى مراجعة السبب الجذري</div>` : ''}
+            </div>
+            <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+              <span class="text-[11px] text-slate-400 truncate">آخر تحديث: ${escapeHtml(c.audit?.updatedBy || '-')}</span>
+              <button type="button" onclick="navigate('customers', {customerId: '${c.id}', customerTab: 'machines'})"
+                class="px-3.5 py-2 rounded-xl bg-[#EFF6FF] hover:bg-blue-100 text-[#1D4ED8] text-xs font-bold shrink-0">
+                فتح الملف
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function handleCustomerSearchInput(val) {
+      customerSearchQuery = val;
+      const grid = document.getElementById('customersCardsGrid');
+      if (grid) {
+        grid.innerHTML = getFilteredCustomersCardsHtml();
+      }
+    }
+
+    function renderCustomersView() {
+      if (selectedCustomerId) {
+        const cust = getCustomer(selectedCustomerId);
+        if (!cust) {
+          selectedCustomerId = null;
+        } else {
+          return renderCustomerDetail(cust);
+        }
+      }
 
       return `
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -1050,39 +1827,17 @@
           ` : ''}
         </div>
 
-        <div class="card-surface rounded-2xl p-3.5">
-          <input type="text" value="${escapeHtml(customerSearchQuery)}" oninput="customerSearchQuery=this.value; render();"
-            placeholder="ابحث باسم العميل، المسؤول، الهاتف، المدينة، أو الرقم التسلسلي للماكينة..."
-            class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-[#1D4ED8]" />
+        <div class="card-surface rounded-2xl p-3.5 flex items-center gap-2">
+          <input type="text" id="customerSearchField" value="${escapeHtml(customerSearchQuery)}" oninput="handleCustomerSearchInput(this.value)"
+            placeholder="اكتب اسم العميل، المسؤول، الهاتف، المدينة، أو الرقم التسلسلي..."
+            class="flex-1 px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-[#1D4ED8]" />
+          <button type="button" onclick="customerSearchQuery=''; document.getElementById('customerSearchField').value=''; handleCustomerSearchInput('');" class="px-3 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs font-bold">
+            مسح
+          </button>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-          ${filtered.map(c => {
-            const machines = getCustomerMachines(c.id);
-            const hasRecurring = machines.some(m => !!getRecurringFaultAlert(m.id));
-            return `
-              <div class="card-surface rounded-2xl p-5 flex flex-col justify-between gap-4 hover:border-blue-300 transition">
-                <div class="space-y-2">
-                  <div class="flex items-start justify-between gap-2">
-                    <div>
-                      <h2 class="text-base font-extrabold text-[#0F172A]">${escapeHtml(c.name)}</h2>
-                      <div class="text-xs text-slate-500">${escapeHtml(c.city || '')} • ${escapeHtml(c.phone || '')}</div>
-                    </div>
-                    <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-bold shrink-0">${machines.length} ماكينة</span>
-                  </div>
-                  <div class="text-xs text-slate-600">المسؤول: <strong>${escapeHtml(c.contactPerson || '-')}</strong></div>
-                  ${hasRecurring ? `<div class="text-[11px] font-bold text-[#B91C1C] bg-[#FEE2E2] border border-rose-200 rounded-lg px-2.5 py-1">تنبيه: توجد ماكينة بعطل متكرر خلال 60 يوماً</div>` : ''}
-                </div>
-                <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
-                  <span class="text-[11px] text-slate-400 truncate">آخر تحديث: ${escapeHtml(c.audit?.updatedBy || '-')}</span>
-                  <button type="button" onclick="navigate('customers', {customerId: '${c.id}', customerTab: 'machines'})"
-                    class="px-3.5 py-2 rounded-xl bg-[#EFF6FF] hover:bg-blue-100 text-[#1D4ED8] text-xs font-bold shrink-0">
-                    فتح الملف
-                  </button>
-                </div>
-              </div>
-            `;
-          }).join('')}
+        <div id="customersCardsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          ${getFilteredCustomersCardsHtml()}
         </div>
       `;
     }
@@ -1121,7 +1876,6 @@
           </div>
         </div>
 
-        <!-- Customer Info Card -->
         <div class="card-surface rounded-2xl p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-3">
           <div class="space-y-1">
             <h1 class="text-lg sm:text-xl font-extrabold text-[#0F172A]">${escapeHtml(cust.name)}</h1>
@@ -1131,7 +1885,6 @@
           </div>
         </div>
 
-        <!-- Internal Tabs -->
         <div class="flex items-center gap-2 bg-white p-1.5 rounded-2xl border border-slate-200 overflow-x-auto">
           <button type="button" onclick="customerDetailTab='machines'; render();"
             class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap ${customerDetailTab === 'machines' ? 'bg-[#1D4ED8] text-white' : 'text-slate-600 hover:bg-slate-50'}">
@@ -1156,8 +1909,8 @@
                 <div class="card-surface rounded-2xl p-5 flex flex-col justify-between gap-3">
                   <div class="space-y-2">
                     ${rec ? `
-                      <div class="p-2.5 rounded-xl bg-[#FEE2E2] border border-rose-200 text-[#B91C1C] text-xs font-bold">
-                        تنبيه عطل متكرر (${rec.count} بلاغات خلال 60 يوماً)${rec.repeatedPart ? ` — تكرار القطعة: ${escapeHtml(rec.repeatedPart)}` : ''}. يُنصح بفحص التأريض واستقرار الجهد وطريقة التشغيل.
+                      <div class="p-2.5 rounded-xl bg-amber-50 border border-amber-300 text-[#B45309] text-xs font-bold">
+                        تنبيه: عطل متكرر على هذه الماكينة (${rec.count} بلاغات خلال 30 يوماً)${rec.repeatedPart ? ` — القطعة: ${escapeHtml(rec.repeatedPart)}` : ''}، يرجى مراجعة السبب الجذري.
                       </div>
                     ` : ''}
                     <div class="flex items-start justify-between gap-2">
@@ -1179,11 +1932,11 @@
                       <button type="button" onclick="openCommissionMachineModal('${m.id}')" class="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">
                         تفعيل التشغيل الآن
                       </button>
-                    ` : `
+                    ` : (canUpdateMaintenanceOrParts() ? `
                       <button type="button" onclick="openNewTicketModal('${cust.id}', '${m.id}')" class="px-3 py-1.5 rounded-xl bg-[#EFF6FF] hover:bg-blue-100 text-[#1D4ED8] text-xs font-bold">
                         + تذكرة صيانة
                       </button>
-                    `}
+                    ` : '<span></span>')}
                     ${canDeleteRecords() ? `
                       <button type="button" onclick="confirmDeleteMachine('${m.id}')" class="px-2.5 py-1.5 rounded-xl text-xs font-bold text-[#B91C1C] hover:bg-rose-50">
                         حذف الماكينة
@@ -1325,7 +2078,7 @@
                   </div>
 
                   <div class="flex flex-wrap items-center gap-2 shrink-0">
-                    ${t.solutionApplied ? `
+                    ${t.solutionApplied && canUpdateMaintenanceOrParts() ? `
                       <button type="button" onclick="saveTicketAsSolution('${t.id}')" class="px-3 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-[#92400E] border border-amber-300 text-xs font-bold min-h-[38px]">
                         حفظ في نظام الحلول
                       </button>
@@ -1376,7 +2129,6 @@
           ` : ''}
         </div>
 
-        <!-- Filters -->
         <div class="card-surface rounded-2xl p-3.5 space-y-2.5">
           <div class="flex items-center gap-1.5 overflow-x-auto pb-1">
             ${['ALL', ...SHIPMENT_STATUSES].map(st => `
@@ -1483,9 +2235,11 @@
     }
 
     function render() {
+      if (!currentUserRole) return;
       renderNavigation();
       const container = document.getElementById('appContent');
-      if (activeRoute === 'dashboard') container.innerHTML = renderDashboard();
+      if (activeRoute === 'tech_reports' || activeRoute === 'pending_reports') container.innerHTML = renderPendingReportsView();
+      else if (activeRoute === 'dashboard') container.innerHTML = renderDashboard();
       else if (activeRoute === 'customers') container.innerHTML = renderCustomersView();
       else if (activeRoute === 'commissioning') container.innerHTML = renderCommissioningView();
       else if (activeRoute === 'tickets') container.innerHTML = renderTicketsView();
@@ -1494,7 +2248,7 @@
     }
 
     // =========================================================================
-    // 5. MODALS & CRUD ACTIONS
+    // 7. MODALS & CRUD ACTIONS (WITH MULTI-PART SUPPORT & CUSTOMER FILTERING)
     // =========================================================================
     function openModal(title, htmlContent) {
       document.getElementById('modalTitle').textContent = title;
@@ -1740,7 +2494,7 @@
     }
 
     function confirmDeleteCustomer(customerId) {
-      if (!canDeleteRecords()) return showToast('الحذف متاح لمدير الدعم الفني فقط', 'error');
+      if (!canDeleteRecords()) return showToast('الحذف متاح للمدير العام فقط', 'error');
       const cust = getCustomer(customerId);
       if (!cust) return;
       openConfirmModal({
@@ -1761,7 +2515,7 @@
     }
 
     function confirmDeleteMachine(machineId) {
-      if (!canDeleteRecords()) return showToast('الحذف متاح لمدير الدعم الفني فقط', 'error');
+      if (!canDeleteRecords()) return showToast('الحذف متاح للمدير العام فقط', 'error');
       const m = getMachine(machineId);
       if (!m) return;
       openConfirmModal({
@@ -1776,34 +2530,30 @@
       });
     }
 
-    // --- Maintenance Tickets ---
+    // --- Maintenance Tickets (Filtered Customer Machines + Multi-Part) ---
     function openNewTicketModal(preselectedCustId = '', preselectedMachId = '') {
       if (!canUpdateMaintenanceOrParts()) return showToast('لا تملك صلاحية إنشاء تذكرة صيانة', 'error');
       const custOptions = state.customers.map(c => `<option value="${c.id}" ${c.id === preselectedCustId ? 'selected' : ''}>${escapeHtml(c.name)}</option>`).join('');
-      const machOptions = state.machines.map(m => {
-        const cust = getCustomer(m.customerId);
-        return `<option value="${m.id}" data-cust="${m.customerId}" ${m.id === preselectedMachId ? 'selected' : ''}>${escapeHtml(m.model)} (${escapeHtml(m.serialNumber)})${cust ? ` - ${escapeHtml(cust.name)}` : ''}</option>`;
-      }).join('');
 
       openModal('فتح تذكرة صيانة / متابعة جديدة', `
         <form onsubmit="handleCreateTicket(event)" class="space-y-3.5">
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <label class="block text-xs font-bold text-slate-700 mb-1">العميل *</label>
-              <select name="customerId" id="ticketCustSelect" required onchange="syncTicketMachines(this.value)" class="w-full px-3 py-2 border border-slate-300 rounded-xl bg-white">
+              <select name="customerId" id="ticketCustSelect" required onchange="filterMachinesByCustomer('ticketCustSelect', 'ticketMachSelect', 'ticketWarrantyHint')" class="w-full px-3 py-2 border border-slate-300 rounded-xl bg-white">
                 <option value="">اختر العميل...</option>
                 ${custOptions}
               </select>
             </div>
             <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1">الماكينة *</label>
-              <select name="machineId" id="ticketMachSelect" required onchange="checkTicketRecurringAlert(this.value)" class="w-full px-3 py-2 border border-slate-300 rounded-xl bg-white">
-                <option value="">اختر الماكينة...</option>
-                ${machOptions}
+              <label class="block text-xs font-bold text-slate-700 mb-1">الماكينة المسجلة للعميل *</label>
+              <select name="machineId" id="ticketMachSelect" required onchange="onTicketMachineChange(this.value)" class="w-full px-3 py-2 border border-slate-300 rounded-xl bg-white">
+                <option value="">اختر العميل أولاً...</option>
               </select>
             </div>
           </div>
 
+          <div id="ticketWarrantyHint" class="hidden text-xs font-bold px-3 py-2 rounded-xl border"></div>
           <div id="ticketRecurringBanner" class="hidden p-2.5 rounded-xl bg-[#FEE2E2] border border-rose-200 text-[#B91C1C] text-xs font-bold"></div>
 
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -1839,22 +2589,17 @@
             <textarea name="solutionApplied" rows="2" placeholder="اكتب خطوات التشخيص والمعالجة..." class="w-full px-3 py-2 border border-slate-300 rounded-xl"></textarea>
           </div>
 
-          <!-- Replaced Part Inline -->
+          <!-- Multi-part Section -->
           <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5">
-            <div class="text-xs font-extrabold text-[#0F172A]">قطعة غيار مستبدلة (اختياري — تُرحّل تلقائياً للأرشيف والتقارير)</div>
-            <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
-              <input type="text" name="partName" list="partsCatalogList" placeholder="اختر أو اكتب اسم القطعة..." class="sm:col-span-6 px-3 py-2 bg-white border border-slate-300 rounded-lg text-xs" />
-              <datalist id="partsCatalogList">${renderDatalistOptions(state.catalogs.spareParts)}</datalist>
-              <input type="number" name="partQty" value="1" min="1" class="sm:col-span-2 px-2 py-2 bg-white border border-slate-300 rounded-lg text-xs text-center" />
-              <select name="partClassification" class="sm:col-span-4 px-2.5 py-2 bg-white border border-slate-300 rounded-lg text-xs font-bold">
-                ${PART_CLASSIFICATIONS.map(cl => `<option value="${cl}">${cl}</option>`).join('')}
-              </select>
-              <select name="partDeliveryMethod" class="sm:col-span-6 px-2.5 py-2 bg-white border border-slate-300 rounded-lg text-xs font-bold">
-                ${DELIVERY_METHODS.map(dm => `<option value="${dm}">${dm}</option>`).join('')}
-              </select>
-              <select name="partRmaStatus" class="sm:col-span-6 px-2.5 py-2 bg-white border border-slate-300 rounded-lg text-xs font-bold">
-                ${RMA_STATUSES.map(rm => `<option value="${rm}">${rm}</option>`).join('')}
-              </select>
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-extrabold text-[#0F172A]">القطع المستبدلة (يمكن إضافة أكثر من بند)</span>
+              <button type="button" onclick="addPartRowToContainer('ticketPartsContainer', true)" class="px-2.5 py-1 rounded-lg bg-[#1D4ED8] hover:bg-blue-800 text-white text-[11px] font-bold">
+                + إضافة قطعة أخرى
+              </button>
+            </div>
+            <datalist id="partsCatalogList">${renderDatalistOptions(state.catalogs.spareParts)}</datalist>
+            <div id="ticketPartsContainer" class="space-y-2">
+              ${buildPartRowHtml({}, true)}
             </div>
           </div>
 
@@ -1870,25 +2615,19 @@
         </form>
       `);
 
-      if (preselectedMachId) checkTicketRecurringAlert(preselectedMachId);
+      if (preselectedCustId) {
+        filterMachinesByCustomer('ticketCustSelect', 'ticketMachSelect', 'ticketWarrantyHint', preselectedMachId);
+      }
+      if (preselectedMachId) onTicketMachineChange(preselectedMachId);
     }
 
-    function syncTicketMachines(custId) {
-      const machSel = document.getElementById('ticketMachSelect');
-      if (!machSel) return;
-      Array.from(machSel.options).forEach(opt => {
-        if (!opt.value) return;
-        const mCust = opt.getAttribute('data-cust');
-        opt.hidden = custId && mCust !== custId;
-      });
-    }
-
-    function checkTicketRecurringAlert(machId) {
+    function onTicketMachineChange(machId) {
+      updateMachineWarrantyHint('ticketMachSelect', 'ticketWarrantyHint');
       const banner = document.getElementById('ticketRecurringBanner');
       if (!banner) return;
       const rec = getRecurringFaultAlert(machId);
       if (rec) {
-        banner.textContent = `تنبيه عطل متكرر (${rec.count} بلاغات خلال 60 يوماً)${rec.repeatedPart ? ` — تكرار القطعة: ${rec.repeatedPart}` : ''}. يُنصح بفحص السبب الجذري.`;
+        banner.textContent = `تنبيه: عطل متكرر على هذه الماكينة (${rec.count} بلاغات خلال 30 يوماً)${rec.repeatedPart ? ` — تكرار القطعة: ${rec.repeatedPart}` : ''}، يرجى مراجعة السبب الجذري.`;
         banner.classList.remove('hidden');
       } else {
         banner.classList.add('hidden');
@@ -1902,21 +2641,13 @@
       const customerId = fd.get('customerId');
       const machineId = fd.get('machineId');
       const tech = (fd.get('technician') || '').trim() || TEAM_ENGINEERS[0];
-      const pName = (fd.get('partName') || '').trim();
       const reason = fd.get('callReason').trim();
       const sol = (fd.get('solutionApplied') || '').trim();
       const stamp = nowAuditStamp();
       const today = new Date().toISOString().split('T')[0];
 
-      const partsUsed = pName ? [{
-        name: pName,
-        qty: parseInt(fd.get('partQty'), 10) || 1,
-        classification: fd.get('partClassification'),
-        deliveryMethod: fd.get('partDeliveryMethod') || 'شحن خارجي',
-        rmaStatus: fd.get('partRmaStatus') || 'لا تتطلب إرجاع'
-      }] : [];
-
-      if (pName) registerCatalogItem('part', pName);
+      const partsUsed = collectPartsFromContainer('ticketPartsContainer');
+      partsUsed.forEach(p => registerCatalogItem('part', p.name));
 
       const finalizeTicket = (imageDataUrl = '', imageName = '') => {
         state.tickets.unshift({
@@ -1936,19 +2667,18 @@
           audit: { createdBy: stamp, updatedBy: stamp }
         });
 
-        if (partsUsed.length > 0) {
-          const p0 = partsUsed[0];
-          const isHand = p0.deliveryMethod === 'تسليم باليد';
+        partsUsed.forEach(p => {
+          const isHand = p.deliveryMethod === 'تسليم باليد';
           const refCode = isHand ? nextSequentialCode('HND', 'handover') : nextSequentialCode('SHP', 'shipment');
           state.shipments.unshift({
             id: refCode,
             customerId,
             machineId,
-            partName: p0.name,
-            qty: p0.qty,
-            classification: p0.classification,
-            deliveryMethod: p0.deliveryMethod,
-            rmaStatus: p0.rmaStatus,
+            partName: p.name,
+            qty: p.qty,
+            classification: p.classification,
+            deliveryMethod: p.deliveryMethod,
+            rmaStatus: p.rmaStatus,
             status: isHand ? 'تم التسليم باليد' : 'جاهزة للشحن',
             technician: tech,
             carrier: isHand ? 'تسليم باليد أثناء الصيانة' : 'شركة شحن معتمدة',
@@ -1957,7 +2687,7 @@
             notes: `مرتبط بالتذكرة ${id}: ${reason}`,
             audit: { createdBy: stamp, updatedBy: stamp }
           });
-        }
+        });
 
         saveState();
         closeModal();
@@ -2016,20 +2746,15 @@
           </div>
 
           <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5">
-            <div class="text-xs font-extrabold text-[#0F172A]">إضافة قطعة مستبدلة جديدة للتذكرة (اختياري)</div>
-            <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
-              <input type="text" name="addPartName" list="partsCatalogList" placeholder="اسم القطعة..." class="sm:col-span-6 px-3 py-2 bg-white border border-slate-300 rounded-lg text-xs" />
-              <datalist id="partsCatalogList">${renderDatalistOptions(state.catalogs.spareParts)}</datalist>
-              <input type="number" name="addPartQty" value="1" min="1" class="sm:col-span-2 px-2 py-2 bg-white border border-slate-300 rounded-lg text-xs text-center" />
-              <select name="addPartClass" class="sm:col-span-4 px-2.5 py-2 bg-white border border-slate-300 rounded-lg text-xs font-bold">
-                ${PART_CLASSIFICATIONS.map(cl => `<option value="${cl}">${cl}</option>`).join('')}
-              </select>
-              <select name="addPartDelivery" class="sm:col-span-6 px-2.5 py-2 bg-white border border-slate-300 rounded-lg text-xs font-bold">
-                ${DELIVERY_METHODS.map(dm => `<option value="${dm}">${dm}</option>`).join('')}
-              </select>
-              <select name="addPartRma" class="sm:col-span-6 px-2.5 py-2 bg-white border border-slate-300 rounded-lg text-xs font-bold">
-                ${RMA_STATUSES.map(rm => `<option value="${rm}">${rm}</option>`).join('')}
-              </select>
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-extrabold text-[#0F172A]">إضافة قطع مستبدلة إضافية للتذكرة</span>
+              <button type="button" onclick="addPartRowToContainer('editTicketPartsContainer', true)" class="px-2.5 py-1 rounded-lg bg-[#1D4ED8] hover:bg-blue-800 text-white text-[11px] font-bold">
+                + إضافة قطعة
+              </button>
+            </div>
+            <datalist id="partsCatalogList">${renderDatalistOptions(state.catalogs.spareParts)}</datalist>
+            <div id="editTicketPartsContainer" class="space-y-2">
+              ${buildPartRowHtml({}, true)}
             </div>
           </div>
 
@@ -2056,36 +2781,31 @@
       t.solutionApplied = (fd.get('solutionApplied') || '').trim();
       t.audit = { ...(t.audit || {}), updatedBy: stamp };
 
-      const addName = (fd.get('addPartName') || '').trim();
-      if (addName) {
-        registerCatalogItem('part', addName);
-        const partObj = {
-          name: addName,
-          qty: parseInt(fd.get('addPartQty'), 10) || 1,
-          classification: fd.get('addPartClass'),
-          deliveryMethod: fd.get('addPartDelivery') || 'شحن خارجي',
-          rmaStatus: fd.get('addPartRma') || 'لا تتطلب إرجاع'
-        };
-        t.partsUsed = [...(t.partsUsed || []), partObj];
+      const newParts = collectPartsFromContainer('editTicketPartsContainer');
+      if (newParts.length > 0) {
+        newParts.forEach(partObj => {
+          registerCatalogItem('part', partObj.name);
+          t.partsUsed = [...(t.partsUsed || []), partObj];
 
-        const isHand = partObj.deliveryMethod === 'تسليم باليد';
-        const refCode = isHand ? nextSequentialCode('HND', 'handover') : nextSequentialCode('SHP', 'shipment');
-        state.shipments.unshift({
-          id: refCode,
-          customerId: t.customerId,
-          machineId: t.machineId,
-          partName: partObj.name,
-          qty: partObj.qty,
-          classification: partObj.classification,
-          deliveryMethod: partObj.deliveryMethod,
-          rmaStatus: partObj.rmaStatus,
-          status: isHand ? 'تم التسليم باليد' : 'جاهزة للشحن',
-          technician: t.technician,
-          carrier: isHand ? 'تسليم باليد أثناء الصيانة' : 'شركة شحن معتمدة',
-          trackingNumber: refCode,
-          dispatchDate: new Date().toISOString().split('T')[0],
-          notes: `مرتبط بالتذكرة ${t.id}`,
-          audit: { createdBy: stamp, updatedBy: stamp }
+          const isHand = partObj.deliveryMethod === 'تسليم باليد';
+          const refCode = isHand ? nextSequentialCode('HND', 'handover') : nextSequentialCode('SHP', 'shipment');
+          state.shipments.unshift({
+            id: refCode,
+            customerId: t.customerId,
+            machineId: t.machineId,
+            partName: partObj.name,
+            qty: partObj.qty,
+            classification: partObj.classification,
+            deliveryMethod: partObj.deliveryMethod,
+            rmaStatus: partObj.rmaStatus,
+            status: isHand ? 'تم التسليم باليد' : 'جاهزة للشحن',
+            technician: t.technician,
+            carrier: isHand ? 'تسليم باليد أثناء الصيانة' : 'شركة شحن معتمدة',
+            trackingNumber: refCode,
+            dispatchDate: new Date().toISOString().split('T')[0],
+            notes: `مرتبط بالتذكرة ${t.id}`,
+            audit: { createdBy: stamp, updatedBy: stamp }
+          });
         });
       }
 
@@ -2119,7 +2839,7 @@
     }
 
     function confirmDeleteTicket(ticketId) {
-      if (!canDeleteRecords()) return showToast('الحذف متاح لمدير الدعم الفني فقط', 'error');
+      if (!canDeleteRecords()) return showToast('الحذف متاح للمدير العام فقط', 'error');
       const t = state.tickets.find(x => x.id === ticketId);
       if (!t) return;
       openConfirmModal({
@@ -2135,7 +2855,7 @@
     }
 
     function confirmDeleteTicketPart(ticketId, partIndex) {
-      if (!canDeleteRecords()) return showToast('الحذف متاح لمدير الدعم الفني فقط', 'error');
+      if (!canDeleteRecords()) return showToast('الحذف متاح للمدير العام فقط', 'error');
       const t = state.tickets.find(x => x.id === ticketId);
       if (!t || !t.partsUsed || !t.partsUsed[partIndex]) return;
       const part = t.partsUsed[partIndex];
@@ -2152,47 +2872,43 @@
       });
     }
 
-    // --- Shipments & Handover & RMA ---
+    // --- Shipments & Handover (Filtered Customer Machines + Multi-Part) ---
     function openNewShipmentModal(defaultDelivery = 'شحن خارجي') {
       if (!canUpdateMaintenanceOrParts()) return showToast('لا تملك صلاحية تسجيل شحنة أو تسليم', 'error');
       const custOptions = state.customers.map(c => `<option value="${c.id}">${escapeHtml(c.name)}</option>`).join('');
-      const machOptions = state.machines.map(m => `<option value="${m.id}">${escapeHtml(m.model)} (${escapeHtml(m.serialNumber)})</option>`).join('');
       const today = new Date().toISOString().split('T')[0];
 
-      openModal(defaultDelivery === 'تسليم باليد' ? 'تسجيل تسليم قطعة باليد للعميل' : 'إضافة شحنة قطع غيار جديدة', `
+      openModal(defaultDelivery === 'تسليم باليد' ? 'تسجيل تسليم قطع باليد للعميل' : 'إضافة شحنة قطع غيار جديدة', `
         <form onsubmit="handleCreateShipment(event)" class="space-y-3.5">
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <label class="block text-xs font-bold text-slate-700 mb-1">العميل *</label>
-              <select name="customerId" required class="w-full px-3 py-2 border border-slate-300 rounded-xl bg-white">
+              <select name="customerId" id="shpCustSelect" required onchange="filterMachinesByCustomer('shpCustSelect', 'shpMachSelect', 'shpWarrantyHint')" class="w-full px-3 py-2 border border-slate-300 rounded-xl bg-white">
                 <option value="">اختر العميل...</option>
                 ${custOptions}
               </select>
             </div>
             <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1">الماكينة (اختياري)</label>
-              <select name="machineId" class="w-full px-3 py-2 border border-slate-300 rounded-xl bg-white">
-                <option value="">غير محددة</option>
-                ${machOptions}
+              <label class="block text-xs font-bold text-slate-700 mb-1">الماكينة المسجلة للعميل (اختياري)</label>
+              <select name="machineId" id="shpMachSelect" onchange="updateMachineWarrantyHint('shpMachSelect', 'shpWarrantyHint')" class="w-full px-3 py-2 border border-slate-300 rounded-xl bg-white">
+                <option value="">اختر العميل أولاً...</option>
               </select>
             </div>
           </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
-            <div class="sm:col-span-6">
-              <label class="block text-xs font-bold text-slate-700 mb-1">اسم القطعة *</label>
-              <input type="text" name="partName" list="shpPartsList" required class="w-full px-3 py-2 border border-slate-300 rounded-xl text-xs" />
-              <datalist id="shpPartsList">${renderDatalistOptions(state.catalogs.spareParts)}</datalist>
+          <div id="shpWarrantyHint" class="hidden text-xs font-bold px-3 py-2 rounded-xl border"></div>
+
+          <!-- Multi-part Section -->
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-extrabold text-[#0F172A]">القطع المرسلة / المستبدلة (يمكن إضافة أكثر من بند)</span>
+              <button type="button" onclick="addPartRowToContainer('shpPartsContainer', false)" class="px-2.5 py-1 rounded-lg bg-[#1D4ED8] hover:bg-blue-800 text-white text-[11px] font-bold">
+                + إضافة قطعة أخرى
+              </button>
             </div>
-            <div class="sm:col-span-2">
-              <label class="block text-xs font-bold text-slate-700 mb-1">الكمية *</label>
-              <input type="number" name="qty" value="1" min="1" required class="w-full px-2 py-2 border border-slate-300 rounded-xl text-xs text-center" />
-            </div>
-            <div class="sm:col-span-4">
-              <label class="block text-xs font-bold text-slate-700 mb-1">التصنيف *</label>
-              <select name="classification" class="w-full px-2.5 py-2 border border-slate-300 rounded-xl text-xs font-bold bg-white">
-                ${PART_CLASSIFICATIONS.map(cl => `<option value="${cl}">${cl}</option>`).join('')}
-              </select>
+            <datalist id="partsCatalogList">${renderDatalistOptions(state.catalogs.spareParts)}</datalist>
+            <div id="shpPartsContainer" class="space-y-2">
+              ${buildPartRowHtml({}, false)}
             </div>
           </div>
 
@@ -2247,35 +2963,41 @@
     function handleCreateShipment(e) {
       e.preventDefault();
       const fd = new FormData(e.target);
+      const parts = collectPartsFromContainer('shpPartsContainer');
+      if (!parts.length) {
+        return showToast('يرجى إدخال اسم قطعة واحدة على الأقل', 'error');
+      }
+
       const deliveryMethod = fd.get('deliveryMethod') || 'شحن خارجي';
       const isHand = deliveryMethod === 'تسليم باليد';
-      const id = isHand ? nextSequentialCode('HND', 'handover') : nextSequentialCode('SHP', 'shipment');
-      const partName = fd.get('partName').trim();
-      registerCatalogItem('part', partName);
       const stamp = nowAuditStamp();
 
-      state.shipments.unshift({
-        id,
-        customerId: fd.get('customerId'),
-        machineId: fd.get('machineId') || '',
-        partName,
-        qty: parseInt(fd.get('qty'), 10) || 1,
-        classification: fd.get('classification'),
-        deliveryMethod,
-        rmaStatus: fd.get('rmaStatus') || 'لا تتطلب إرجاع',
-        status: isHand ? 'تم التسليم باليد' : 'قيد التجهيز في المستودع',
-        technician: (fd.get('technician') || '').trim() || TEAM_ENGINEERS[0],
-        carrier: (fd.get('carrier') || '').trim() || (isHand ? 'تسليم باليد للعميل' : 'شركة شحن'),
-        trackingNumber: (fd.get('trackingNumber') || '').trim(),
-        dispatchDate: fd.get('dispatchDate') || '',
-        notes: (fd.get('notes') || '').trim(),
-        audit: { createdBy: stamp, updatedBy: stamp }
+      parts.forEach(p => {
+        registerCatalogItem('part', p.name);
+        const id = isHand ? nextSequentialCode('HND', 'handover') : nextSequentialCode('SHP', 'shipment');
+        state.shipments.unshift({
+          id,
+          customerId: fd.get('customerId'),
+          machineId: fd.get('machineId') || '',
+          partName: p.name,
+          qty: p.qty,
+          classification: p.classification,
+          deliveryMethod,
+          rmaStatus: fd.get('rmaStatus') || 'لا تتطلب إرجاع',
+          status: isHand ? 'تم التسليم باليد' : 'قيد التجهيز في المستودع',
+          technician: (fd.get('technician') || '').trim() || TEAM_ENGINEERS[0],
+          carrier: (fd.get('carrier') || '').trim() || (isHand ? 'تسليم باليد للعميل' : 'شركة شحن'),
+          trackingNumber: (fd.get('trackingNumber') || '').trim(),
+          dispatchDate: fd.get('dispatchDate') || '',
+          notes: (fd.get('notes') || '').trim(),
+          audit: { createdBy: stamp, updatedBy: stamp }
+        });
       });
 
       saveState();
       closeModal();
       render();
-      showToast(`تم تسجيل السجل ${id}`, 'success');
+      showToast(`تم تسجيل ${parts.length} بند من القطع بنجاح`, 'success');
     }
 
     function openEditShipmentModal(shipmentId) {
@@ -2364,7 +3086,7 @@
     }
 
     function confirmDeleteShipment(shipmentId) {
-      if (!canDeleteRecords()) return showToast('الحذف متاح لمدير الدعم الفني فقط', 'error');
+      if (!canDeleteRecords()) return showToast('الحذف متاح للمدير العام فقط', 'error');
       const s = state.shipments.find(x => x.id === shipmentId);
       if (!s) return;
       openConfirmModal({
@@ -2380,18 +3102,20 @@
     }
 
     // =========================================================================
-    // 6. SMART SOLUTIONS DATABASE
+    // 8. SMART SOLUTIONS DATABASE
     // =========================================================================
     function openSolutionsModal(initialQuery = '') {
-      openModal('نظام الحلول الذكي للأعطال', `
+      openModal('نظام الحلول الذكي للأعطال — شركة دلتا', `
         <div class="space-y-4">
           <div class="flex flex-col sm:flex-row gap-2">
             <input type="text" id="solSearchInput" value="${escapeHtml(initialQuery)}" oninput="renderSolutionsResults()"
               placeholder="ابحث بعبارة العطل، اسم الماكينة، أو رقم الخطأ (مثال: Homing، سخان، E-18)..."
               class="flex-1 px-3.5 py-2 border border-slate-300 rounded-xl text-xs sm:text-sm focus:outline-none focus:border-[#1D4ED8]" />
-            <button type="button" onclick="openAddSolutionModal()" class="px-4 py-2 rounded-xl bg-[#1D4ED8] hover:bg-blue-800 text-white text-xs font-bold shrink-0">
-              + إضافة حل جديد
-            </button>
+            ${canUpdateMaintenanceOrParts() ? `
+              <button type="button" onclick="openAddSolutionModal()" class="px-4 py-2 rounded-xl bg-[#1D4ED8] hover:bg-blue-800 text-white text-xs font-bold shrink-0">
+                + إضافة حل جديد
+              </button>
+            ` : ''}
           </div>
           <div id="solutionsResultsList" class="space-y-3"></div>
         </div>
@@ -2415,7 +3139,7 @@
       });
 
       if (!matches.length) {
-        box.innerHTML = `<div class="p-6 text-center text-xs text-slate-500 bg-slate-50 rounded-xl border border-slate-200">لا توجد نتائج مطابقة. يمكنك إضافة حل جديد.</div>`;
+        box.innerHTML = `<div class="p-6 text-center text-xs text-slate-500 bg-slate-50 rounded-xl border border-slate-200">لا توجد نتائج مطابقة.</div>`;
         return;
       }
 
@@ -2516,7 +3240,7 @@
     }
 
     function deleteSolutionItem(solId) {
-      if (!canDeleteRecords()) return showToast('الحذف متاح لمدير الدعم الفني فقط', 'error');
+      if (!canDeleteRecords()) return showToast('الحذف متاح للمدير العام فقط', 'error');
       state.solutionsArchive = state.solutionsArchive.filter(s => s.id !== solId);
       saveState();
       renderSolutionsResults();
@@ -2524,16 +3248,17 @@
     }
 
     // =========================================================================
-    // 7. MONTHLY EXCEL REPORTS (.XLSX WITH CSV FALLBACK) & JSON BACKUP
+    // 9. ENHANCED 3-SHEET EXCEL REPORTS (.XLSX) & JSON BACKUP
     // =========================================================================
     function openMonthlyReportModal() {
+      if (!canExportExcel()) return showToast('تصدير التقارير غير متاح لهذا المستوى', 'error');
       const now = new Date();
       const ym = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
       const firstDay = `${ym}-01`;
       const lastDayDate = new Date(now.getFullYear(), now.getMonth() + 1, 0);
       const lastDay = `${ym}-${String(lastDayDate.getDate()).padStart(2, '0')}`;
 
-      openModal('تقارير Excel الشهرية (الصيانة والقطع)', `
+      openModal('تقارير Excel الشهرية المنسقة — شركة دلتا', `
         <div class="space-y-4">
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div>
@@ -2551,22 +3276,22 @@
           </div>
 
           <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">تصفية تصنيف القطع (لأرشيف القطع)</label>
+            <label class="block text-xs font-bold text-slate-700 mb-1">تصفية تصنيف القطع</label>
             <select id="reportPartClass" class="w-full px-3 py-2 border border-slate-300 rounded-xl text-xs font-bold bg-white">
-              <option value="ALL">جميع التصنيفات (ضمن الكفالة + سوء استخدام + قطع مستهلكة)</option>
+              <option value="ALL">جميع التصنيفات (ضمن الكفالة + خارج الكفالة + سوء استخدام + قطع مستهلكة)</option>
               ${PART_CLASSIFICATIONS.map(cl => `<option value="${cl}">${cl}</option>`).join('')}
             </select>
           </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
-            <button type="button" onclick="triggerMonthlyMaintenanceExcel()" class="p-4 rounded-2xl bg-[#EFF6FF] hover:bg-blue-100 border border-blue-200 text-right space-y-1 transition">
-              <div class="text-sm font-extrabold text-[#1D4ED8]">تصدير جدول الصيانة الشهري (.xlsx)</div>
-              <div class="text-xs text-slate-600">يشمل البلاغات، الحلول، مدة الصيانة ومتوسطها، المهندس المنفّذ، والقطع.</div>
-            </button>
-
-            <button type="button" onclick="triggerMonthlyPartsArchiveExcel()" class="p-4 rounded-2xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-right space-y-1 transition">
-              <div class="text-sm font-extrabold text-[#15803D]">تصدير أرشيف القطع الشهري (.xlsx)</div>
-              <div class="text-xs text-slate-600">يشمل القطع المستبدلة والمرسلة والتسليم باليد مع التصنيف وحالة المرتجع (RMA).</div>
+          <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 space-y-2">
+            <div class="text-sm font-extrabold text-[#15803D]">التقرير الشامل الموحّد (3 أوراق عمل منسقة .xlsx)</div>
+            <ul class="text-xs text-slate-700 space-y-1 list-disc pr-4">
+              <li><strong>الورقة 1 (الملخص الإداري):</strong> إجمالي الصيانات، توزيع الكفالة، وأكثر القطع استهلاكاً.</li>
+              <li><strong>الورقة 2 (سجل الصيانات التفصيلي):</strong> كافة البلاغات والحلول والمدد والفنيين بعرض أعمدة مضبوط تلقائياً.</li>
+              <li><strong>الورقة 3 (جرد القطع المستبدلة):</strong> جدول مستقل جاهز للمستودعات والمحاسبة يوضح الكميات وحالة الكفالة والمرتجعات.</li>
+            </ul>
+            <button type="button" onclick="triggerComprehensiveExcelExport()" class="w-full mt-2 py-3 rounded-xl bg-[#15803D] hover:bg-emerald-800 text-white text-xs sm:text-sm font-extrabold shadow-sm transition">
+              تحميل ملف Excel الشامل الآن (.xlsx)
             </button>
           </div>
         </div>
@@ -2592,45 +3317,125 @@
       return true;
     }
 
-    function triggerMonthlyMaintenanceExcel() {
+    function autoFitSheetColumns(ws, rowsAoA) {
+      const colWidths = [];
+      rowsAoA.forEach(row => {
+        row.forEach((cell, cIdx) => {
+          const len = String(cell ?? '').length;
+          colWidths[cIdx] = Math.min(48, Math.max(colWidths[cIdx] || 12, len + 5));
+        });
+      });
+      ws['!cols'] = colWidths.map(wch => ({ wch }));
+    }
+
+    function triggerComprehensiveExcelExport() {
       const fromStr = document.getElementById('reportFromDate')?.value || '';
       const toStr = document.getElementById('reportToDate')?.value || '';
+      const classFilter = document.getElementById('reportPartClass')?.value || 'ALL';
       const periodLabel = document.getElementById('reportMonthInput')?.value || `${fromStr}_to_${toStr}`;
 
-      const rowsData = state.tickets.filter(t => isDateInRange(t.date, fromStr, toStr));
-      const avgHours = rowsData.length
-        ? (rowsData.reduce((acc, t) => {
-            const v = Number(t.durationValue || 0);
-            if (!v) return acc;
-            if (t.durationUnit === 'دقيقة') return acc + (v / 60);
-            if (t.durationUnit === 'يوم') return acc + (v * 24);
-            return acc + v;
-          }, 0) / rowsData.length).toFixed(2)
-        : '0.00';
+      const ticketsInPeriod = state.tickets.filter(t => isDateInRange(t.date, fromStr, toStr));
 
-      const headers = [
-        'التاريخ',
-        'رقم التذكرة',
-        'العميل',
-        'نوع الماكينة',
-        'الرقم التسلسلي',
-        'حالة الكفالة',
-        'وصف العطل',
-        'الحل المنفذ',
-        'مدة الصيانة',
-        'القطع المستبدلة',
-        'المهندس المنفّذ',
-        'حالة التذكرة',
-        'آخر تعديل'
+      const partsRows = [];
+      const partTotalsMap = {};
+      let inWarrantyCount = 0;
+      let outWarrantyCount = 0;
+
+      ticketsInPeriod.forEach(t => {
+        const cust = getCustomer(t.customerId);
+        const mach = getMachine(t.machineId);
+        (t.partsUsed || []).forEach(p => {
+          if (classFilter !== 'ALL' && p.classification !== classFilter) return;
+          if (p.classification === 'ضمن الكفالة') inWarrantyCount += Number(p.qty || 1);
+          else outWarrantyCount += Number(p.qty || 1);
+
+          partTotalsMap[p.name] = (partTotalsMap[p.name] || 0) + Number(p.qty || 1);
+          partsRows.push([
+            t.date || '',
+            'صيانة ميدانية',
+            t.id,
+            cust ? cust.name : '',
+            mach ? mach.model : '',
+            mach ? mach.serialNumber : '',
+            p.name,
+            Number(p.qty || 1),
+            p.classification || '',
+            p.deliveryMethod || 'شحن خارجي',
+            p.rmaStatus || 'لا تتطلب إرجاع',
+            t.technician || ''
+          ]);
+        });
+      });
+
+      state.shipments.forEach(s => {
+        const dt = s.dispatchDate || '';
+        if (!isDateInRange(dt, fromStr, toStr)) return;
+        if (classFilter !== 'ALL' && s.classification !== classFilter) return;
+        if (s.classification === 'ضمن الكفالة') inWarrantyCount += Number(s.qty || 1);
+        else outWarrantyCount += Number(s.qty || 1);
+
+        partTotalsMap[s.partName] = (partTotalsMap[s.partName] || 0) + Number(s.qty || 1);
+        const cust = getCustomer(s.customerId);
+        const mach = getMachine(s.machineId);
+        partsRows.push([
+          dt,
+          s.deliveryMethod === 'تسليم باليد' ? 'تسليم باليد' : 'شحنة خارجية',
+          s.id,
+          cust ? cust.name : '',
+          mach ? mach.model : '',
+          mach ? mach.serialNumber : '',
+          s.partName,
+          Number(s.qty || 1),
+          s.classification || '',
+          s.deliveryMethod || 'شحن خارجي',
+          s.rmaStatus || 'لا تتطلب إرجاع',
+          s.technician || ''
+        ]);
+      });
+
+      const topPartsSummary = Object.entries(partTotalsMap)
+        .sort((a, b) => b[1] - a[1])
+        .map(([name, qty], idx) => [idx + 1, name, qty]);
+
+      // Sheet 1: Executive Summary
+      const summaryAoA = [
+        ['تقرير قسم الدعم الفني والصيانة — شركة دلتا الصناعية'],
+        [`الفترة الزمنية: من ${fromStr} إلى ${toStr}`],
+        [],
+        ['المؤشر الرئيسي', 'القيمة'],
+        ['إجمالي تذاكر الصيانة المنفذة في الفترة', ticketsInPeriod.length],
+        ['التذاكر المغلقة والمنتهية', ticketsInPeriod.filter(t => t.status === 'مغلقة').length],
+        ['التذاكر المفتوحة / قيد المتابعة', ticketsInPeriod.filter(t => t.status !== 'مغلقة').length],
+        ['إجمالي بنود القطع المستبدلة والمرسلة', partsRows.length],
+        ['كمية القطع المصنفة (ضمن الكفالة)', inWarrantyCount],
+        ['كمية القطع المصنفة (خارج الكفالة / مستهلكة / سوء استخدام)', outWarrantyCount],
+        [],
+        ['الترتيب', 'القطعة الأكثر استهلاكاً', 'إجمالي الكمية'],
+        ...(topPartsSummary.length ? topPartsSummary : [['-', 'لا توجد قطع مسجلة في هذه الفترة', 0]])
       ];
 
-      const rows = rowsData.map(t => {
+      // Sheet 2: Detailed Maintenance Log
+      const maintHeaders = [
+        'التاريخ',
+        'رقم التذكرة',
+        'اسم العميل',
+        'نوع الماكينة',
+        'الرقم التسلسلي',
+        'حالة كفالة الماكينة',
+        'وصف العطل',
+        'الحل والإجراء المنفذ',
+        'مدة الصيانة',
+        'القطع المستبدلة',
+        'الفني / المهندس المسؤول',
+        'حالة التذكرة'
+      ];
+      const maintRows = ticketsInPeriod.map(t => {
         const cust = getCustomer(t.customerId);
         const mach = getMachine(t.machineId);
         const w = getMachineWarrantyInfo(mach);
-        const partsStr = (t.partsUsed || [])
-          .map(p => `${p.name} (×${p.qty}) [${p.classification} | ${p.deliveryMethod || 'شحن خارجي'} | ${p.rmaStatus || 'بدون إرجاع'}]`)
-          .join(' || ');
+        const partsText = (t.partsUsed || [])
+          .map(p => `${p.name} (×${p.qty}) [${p.classification}]`)
+          .join(' | ');
         return [
           t.date || '',
           t.id,
@@ -2641,129 +3446,51 @@
           t.callReason || '',
           t.solutionApplied || '',
           formatDuration(t.durationValue, t.durationUnit),
-          partsStr,
+          partsText || 'بدون قطع',
           t.technician || '',
-          t.status || '',
-          t.audit?.updatedBy || ''
+          t.status || ''
         ];
       });
-      rows.push(['', '', '', '', '', '', '', 'متوسط مدة الصيانة (ساعات):', `${avgHours} ساعة`, '', '', '', '']);
+      const maintAoA = [maintHeaders, ...maintRows];
 
-      downloadXlsxOrCsv(headers, rows, `جدول_الصيانة_الشهري_${periodLabel}`);
-      showToast(`تم تصدير جدول الصيانة (${rowsData.length} تذكرة • متوسط ${avgHours} س)`, 'success');
-    }
-
-    function triggerMonthlyPartsArchiveExcel() {
-      const fromStr = document.getElementById('reportFromDate')?.value || '';
-      const toStr = document.getElementById('reportToDate')?.value || '';
-      const classFilter = document.getElementById('reportPartClass')?.value || 'ALL';
-      const periodLabel = document.getElementById('reportMonthInput')?.value || `${fromStr}_to_${toStr}`;
-
-      const combined = [];
-
-      state.tickets.forEach(t => {
-        if (!isDateInRange(t.date, fromStr, toStr)) return;
-        const cust = getCustomer(t.customerId);
-        const mach = getMachine(t.machineId);
-        (t.partsUsed || []).forEach(p => {
-          if (classFilter !== 'ALL' && p.classification !== classFilter) return;
-          combined.push({
-            date: t.date || '',
-            sourceType: 'استبدال في صيانة',
-            refId: t.id,
-            customerName: cust ? cust.name : '',
-            machineModel: mach ? mach.model : '',
-            serialNumber: mach ? mach.serialNumber : '',
-            partName: p.name,
-            qty: Number(p.qty || 1),
-            classification: p.classification || '',
-            deliveryMethod: p.deliveryMethod || 'شحن خارجي',
-            rmaStatus: p.rmaStatus || 'لا تتطلب إرجاع',
-            technician: t.technician || '',
-            notes: t.callReason || ''
-          });
-        });
-      });
-
-      state.shipments.forEach(s => {
-        const dt = s.dispatchDate || '';
-        if (!isDateInRange(dt, fromStr, toStr)) return;
-        if (classFilter !== 'ALL' && s.classification !== classFilter) return;
-        const cust = getCustomer(s.customerId);
-        const mach = getMachine(s.machineId);
-        combined.push({
-          date: dt,
-          sourceType: s.deliveryMethod === 'تسليم باليد' ? 'تسليم باليد' : 'شحنة مرسلة',
-          refId: s.id,
-          customerName: cust ? cust.name : '',
-          machineModel: mach ? mach.model : '',
-          serialNumber: mach ? mach.serialNumber : '',
-          partName: s.partName,
-          qty: Number(s.qty || 1),
-          classification: s.classification || '',
-          deliveryMethod: s.deliveryMethod || 'شحن خارجي',
-          rmaStatus: s.rmaStatus || 'لا تتطلب إرجاع',
-          technician: s.technician || '',
-          notes: `${s.status} • ${s.carrier || ''}`
-        });
-      });
-
-      combined.sort((a, b) => a.date.localeCompare(b.date));
-
-      const headers = [
+      // Sheet 3: Spare Parts Inventory & Accounting
+      const partsHeaders = [
         'التاريخ',
-        'نوع الحركة',
-        'رقم المرجع',
+        'مصدر الحركة',
+        'المرجع',
         'العميل',
         'نوع الماكينة',
         'الرقم التسلسلي',
         'اسم القطعة',
         'الكمية',
-        'التصنيف',
+        'حالة الكفالة / التصنيف',
         'طريقة التسليم',
         'حالة المرتجع (RMA)',
-        'المسؤول',
-        'ملاحظات / الحالة'
+        'المسؤول'
       ];
+      const partsAoA = [partsHeaders, ...partsRows];
 
-      const rows = combined.map(item => [
-        item.date,
-        item.sourceType,
-        item.refId,
-        item.customerName,
-        item.machineModel,
-        item.serialNumber,
-        item.partName,
-        item.qty,
-        item.classification,
-        item.deliveryMethod,
-        item.rmaStatus,
-        item.technician,
-        item.notes
-      ]);
-
-      downloadXlsxOrCsv(headers, rows, `أرشيف_القطع_الشهري_${periodLabel}`);
-      showToast(`تم تصدير أرشيف القطع (${rows.length} بند)`, 'success');
-    }
-
-    function downloadXlsxOrCsv(headers, rows, baseFilename) {
       if (window.XLSX) {
         const wb = window.XLSX.utils.book_new();
-        const ws = window.XLSX.utils.aoa_to_sheet([headers, ...rows]);
-        window.XLSX.utils.book_append_sheet(wb, ws, 'التقرير');
-        window.XLSX.writeFile(wb, `${baseFilename}.xlsx`);
-        return;
+        wb.Workbook = { Views: [{ RTL: true }] };
+
+        const ws1 = window.XLSX.utils.aoa_to_sheet(summaryAoA);
+        const ws2 = window.XLSX.utils.aoa_to_sheet(maintAoA);
+        const ws3 = window.XLSX.utils.aoa_to_sheet(partsAoA);
+
+        autoFitSheetColumns(ws1, summaryAoA);
+        autoFitSheetColumns(ws2, maintAoA);
+        autoFitSheetColumns(ws3, partsAoA);
+
+        window.XLSX.utils.book_append_sheet(wb, ws1, 'الملخص الإداري');
+        window.XLSX.utils.book_append_sheet(wb, ws2, 'سجل الصيانات التفصيلي');
+        window.XLSX.utils.book_append_sheet(wb, ws3, 'جرد القطع المستبدلة');
+
+        window.XLSX.writeFile(wb, `تقرير_دلتا_الصيانة_والقطع_${periodLabel}.xlsx`);
+        showToast('تم تصدير ملف Excel الشامل (3 أوراق عمل) بنجاح', 'success');
+      } else {
+        showToast('مكتبة Excel غير محملة؛ تحقق من الاتصال بالإنترنت', 'error');
       }
-      const csvLines = [headers, ...rows].map(r =>
-        r.map(cell => `"${String(cell ?? '').replace(/"/g, '""')}"`).join(',')
-      );
-      const blob = new Blob(['\uFEFF' + csvLines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `${baseFilename}.csv`;
-      a.click();
-      URL.revokeObjectURL(url);
     }
 
     function exportJsonBackup() {
@@ -2771,7 +3498,7 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `support_erp_backup_${new Date().toISOString().slice(0, 10)}.json`;
+      a.download = `delta_erp_backup_${new Date().toISOString().slice(0, 10)}.json`;
       a.click();
       URL.revokeObjectURL(url);
       showToast('تم تصدير النسخة الاحتياطية JSON', 'success');
@@ -2791,6 +3518,8 @@
           state = {
             ...def,
             ...parsed,
+            passwords: { ...DEFAULT_PASSWORDS, ...(parsed.passwords || {}) },
+            tempReports: Array.isArray(parsed.tempReports) ? parsed.tempReports : [],
             sequenceCounters: { ...def.sequenceCounters, ...(parsed.sequenceCounters || {}) },
             catalogs: { ...def.catalogs, ...(parsed.catalogs || {}) }
           };
@@ -2806,15 +3535,16 @@
     }
 
     // =========================================================================
-    // 8. CLOUD SYNC MODAL (OPTIONAL FIREBASE)
+    // 10. CLOUD SYNC MODAL (OPTIONAL FIREBASE)
     // =========================================================================
     function openCloudSyncModal() {
+      if (!canManageCloud()) return showToast('إعدادات المزامنة السحابية متاحة للمدير العام فقط', 'error');
       let savedCfg = '';
       try { savedCfg = localStorage.getItem(CLOUD_CFG_KEY) || ''; } catch (_) {}
       openModal('إعداد المزامنة السحابية للفريق (Firebase)', `
         <div class="space-y-3.5">
           <p class="text-xs text-slate-600 leading-relaxed">
-            يعمل التطبيق الآن بوضع التخزين المحلي الفوري. إذا رغبت بمزامنة البيانات لحظياً بين أجهزة الموظفين، الصق كائن إعدادات Firebase JSON ثم اضغط تفعيل المزامنة.
+            يعمل التطبيق الآن بوضع التخزين المحلي الفوري. إذا رغبت بمزامنة البيانات وكلمات المرور لحظياً بين أجهزة فريق دلتا، الصق كائن إعدادات Firebase JSON ثم اضغط تفعيل المزامنة.
           </p>
           <div>
             <label class="block text-xs font-bold text-slate-700 mb-1">Firebase Config JSON</label>
@@ -2853,7 +3583,7 @@
 
     function disableCloudSync() {
       localStorage.removeItem(CLOUD_CFG_KEY);
-      cloudSyncInstance = null;
+      window.cloudSyncInstance = null;
       document.getElementById('syncStatusDot').className = 'w-2 h-2 rounded-full bg-emerald-500 inline-block';
       document.getElementById('syncStatusText').textContent = 'وضع العمل المحلي الفوري';
       document.getElementById('cloudBadge').textContent = 'محلي';
@@ -2861,19 +3591,32 @@
       showToast('تمت العودة إلى الوضع المحلي', 'info');
     }
 
+    // Periodic UI refresh every 30s to update 2-hour countdown badges automatically
+    setInterval(() => {
+      if (currentUserRole && (activeRoute === 'tech_reports' || activeRoute === 'pending_reports')) {
+        render();
+      }
+    }, 30000);
+
     // Boot
     loadState();
-    render();
+    const savedSessionRole = sessionStorage.getItem(SESSION_ROLE_KEY);
+    if (savedSessionRole && ROLES[savedSessionRole]) {
+      currentUserRole = savedSessionRole;
+      document.getElementById('authGate').classList.add('hidden');
+      if (savedSessionRole === 'technician') activeRoute = 'tech_reports';
+      render();
+    }
   </script>
 
   <!-- Optional Firebase Cloud Sync Module -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-    import { getAuth, signInAnonymously, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
     import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
     const CLOUD_CFG_KEY = 'industrial_erp_firebase_cfg_v1';
-    const DOC_PATH = ['artifacts', 'industrial-support-erp', 'public', 'data', 'shared_workspace_v1','main'];
+    const DOC_PATH = ['artifacts', 'industrial-support-erp', 'public', 'data', 'shared_workspace_v1', 'main'];
 
     async function connectFirebase(cfg) {
       try {
@@ -2910,10 +3653,12 @@
             const data = snap.data();
             if (data && data.payload) {
               try {
+                const currentPayload = JSON.stringify(state);
+                if (data.payload === currentPayload) return;
                 const remoteState = JSON.parse(data.payload);
                 if (remoteState && Array.isArray(remoteState.customers)) {
                   state = { ...state, ...remoteState };
-                  localStorage.setItem('industrial_erp_support_complete_v1', JSON.stringify(state));
+                  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
                   render();
                 }
               } catch (_) {}
