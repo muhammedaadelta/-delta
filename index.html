@@ -3834,7 +3834,41 @@
       closeModal();
       showToast('تمت العودة إلى الوضع المحلي', 'info');
     }
+// حماية فورية ضد فتح DevTools والتلاعب بعناصر الصفحة
+    (function enableAntiDevTools() {
+      const wipeWorkspace = () => {
+        if (window.cloudSyncInstance) window.cloudSyncInstance = null;
+        document.body.innerHTML = `
+          <div dir="rtl" style="min-height:100vh;display:flex;align-items:center;justify-content:center;background:#0F172A;color:#fff;font-family:Cairo,sans-serif;text-align:center;padding:24px;">
+            <div>
+              <h2 style="font-size:20px;font-weight:800;margin-bottom:8px;">تم إيقاف الجلسة لأسباب أمنية</h2>
+              <p style="font-size:13px;color:#CBD5E1;">غير مسموح بفتح أدوات المطورين أثناء تشغيل نظام شركة دلتا. أعد تحميل الصفحة للمتابعة.</p>
+            </div>
+          </div>`;
+      };
 
+      // 1. منع اختصارات لوحة المفاتيح الشائعة (F12, Ctrl+Shift+I/J/C, Ctrl+U)
+      document.addEventListener('keydown', (e) => {
+        if (
+          e.key === 'F12' ||
+          (e.ctrlKey && e.shiftKey && ['I', 'J', 'C', 'i', 'j', 'c'].includes(e.key)) ||
+          (e.ctrlKey && ['U', 'u'].includes(e.key))
+        ) {
+          e.preventDefault();
+          wipeWorkspace();
+        }
+      });
+
+      // 2. مراقبة تغيّر أبعاد النافذة عند فتح لوحة DevTools الجانبية أو السفلية
+      setInterval(() => {
+        const widthGap = window.outerWidth - window.innerWidth > 160;
+        const heightGap = window.outerHeight - window.innerHeight > 160;
+        if (widthGap || heightGap) {
+          wipeWorkspace();
+        }
+      }, 1000);
+    })();
+    
     // Periodic UI refresh every 30s to update 2-hour countdown badges automatically
     setInterval(() => {
       if (currentUserRole && (activeRoute === 'tech_reports' || activeRoute === 'pending_reports')) {
