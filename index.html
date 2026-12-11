@@ -3859,10 +3859,11 @@
         }
       });
 
-      // 2. مراقبة تغيّر أبعاد النافذة عند فتح لوحة DevTools الجانبية أو السفلية
+      // 2. مراقبة تغيّر أبعاد النافذة على أجهزة الكمبيوتر فقط مع هامش أمان للشريط الجانبي
       setInterval(() => {
-        const widthGap = window.outerWidth - window.innerWidth > 160;
-        const heightGap = window.outerHeight - window.innerHeight > 160;
+        if (window.innerWidth < 768) return;
+        const widthGap = window.outerWidth - window.innerWidth > 320;
+        const heightGap = window.outerHeight - window.innerHeight > 260;
         if (widthGap || heightGap) {
           wipeWorkspace();
         }
