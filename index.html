@@ -836,6 +836,11 @@
 
         recordTeamMemberLogin(selectedRole, currentUserName);
 
+        setTimeout(() => {
+          if (window.cloudSyncInstance) {
+            saveState();
+          }
+        }, 3000);
         sessionStorage.setItem(SESSION_ROLE_KEY, selectedRole);
         errBox.classList.add('hidden');
         document.getElementById('loginPasswordInput').value = '';
@@ -3963,7 +3968,18 @@
               try {
                 const remoteState = JSON.parse(data.payload);
                 if (remoteState && Array.isArray(remoteState.customers)) {
-                  state = { ...state, ...remoteState };
+                  const mergedMembers = [...(remoteState.teamMembers || [])];
+                  (state.teamMembers || []).forEach(localM => {
+                    const idx = mergedMembers.findIndex(
+                      m => m.name.toLowerCase() === localM.name.toLowerCase() && m.role === localM.role
+                    );
+                    if (idx === -1) {
+                      mergedMembers.push(localM);
+                    } else if ((localM.lastLoginAt || '') > (mergedMembers[idx].lastLoginAt || '')) {
+                      mergedMembers[idx] = localM;
+                    }
+                  });
+                  state = { ...state, ...remoteState, teamMembers: mergedMembers };
                   localStorage.setItem('delta_erp_support_v2', JSON.stringify(state));
                   render();
                 }
