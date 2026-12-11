@@ -632,9 +632,7 @@
             machineType: 'خط تعبئة سوائل أوتوماتيكي FL-400',
             keywords: ['e-18', 'مستوى', 'تعبئة', 'صمام', 'حساس'],
             rootCause: 'فقاعات هواء أو رواسب في خط التعبئة أو ضعف استجابة الصمام الهوائي.',
-            solutionSteps: '1. فحص ضغط الهواء المضغوط (6 بار).
-2. تنظيف الصمام الهوائي وفحص توصيلات الحساس.
-3. إعادة معايرة نقطة المستوى وتجربة دورة تعبئة كاملة.',
+            solutionSteps: '1. فحص ضغط الهواء المضغوط (6 بار).\n2. تنظيف الصمام الهوائي وفحص توصيلات الحساس.\n3. إعادة معايرة نقطة المستوى وتجربة دورة تعبئة كاملة.',
             recommendedPart: 'صمام هوائي ثنائي الاتجاه SMC',
             imageDataUrl: '',
             imageName: ''
@@ -3611,7 +3609,7 @@
     import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
     const CLOUD_CFG_KEY = 'industrial_erp_firebase_cfg_v1';
-    const DOC_PATH = ['artifacts', 'industrial-support-erp', 'public', 'data', 'shared_workspace_v1'];
+    const DOC_PATH = ['artifacts', 'industrial-support-erp', 'public', 'data', 'shared_workspace_v1', 'main'];
 
     async function connectFirebase(cfg) {
       try {
@@ -3625,7 +3623,7 @@
         const app = initializeApp(cfg, 'support-erp-' + Date.now());
         const auth = getAuth(app);
         const db = getFirestore(app);
-        const refDoc = doc(db, DOC_PATH[0], DOC_PATH[1], DOC_PATH[2], DOC_PATH[3], DOC_PATH[4]);
+        const refDoc = doc(db, DOC_PATH[0], DOC_PATH[1], DOC_PATH[2], DOC_PATH[3], DOC_PATH[4], DOC_PATH[5]);
 
         await signInAnonymously(auth);
 
