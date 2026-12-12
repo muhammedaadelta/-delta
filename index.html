@@ -1730,6 +1730,7 @@
       document.getElementById('managerPasswordsBtn').classList.toggle('hidden', !canManagePasswords());
       document.getElementById('headerExcelBtn').classList.toggle('hidden', !canExportExcel());
       document.getElementById('quickAddWrapper').classList.toggle('hidden', !canUpdateMaintenanceOrParts());
+      document.getElementById('sidebarBackupCard').classList.toggle('hidden', currentUserRole !== 'manager');
       document.getElementById('sidebarCloudBtn').classList.toggle('hidden', !canManageCloud());
     }
 
