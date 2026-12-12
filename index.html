@@ -734,8 +734,9 @@
       } catch (err) {
         console.error('LocalStorage save failed:', err);
       }
-      if (pushCloud && cloudSyncInstance && cloudSyncInstance.pushState) {
-        cloudSyncInstance.pushState(state);
+      const syncer = window.cloudSyncInstance || cloudSyncInstance;
+      if (pushCloud && syncer && syncer.pushState) {
+        syncer.pushState(state);
       }
     }
 
@@ -3993,6 +3994,10 @@
         if (dot) dot.className = 'w-2 h-2 rounded-full bg-blue-600 inline-block';
         if (txt) txt.textContent = 'مزامنة سحابية نشطة';
         if (badge) badge.textContent = 'سحابي';
+        // مزامنة العضو الحالي فوراً بعد اكتمال الاتصال السحابي
+        if (typeof currentUserRole !== 'undefined' && (currentUserRole === 'technician' || currentUserRole === 'supervisor')) {
+          recordTeamMemberLogin(currentUserRole, typeof getActiveOperatorName === 'function' ? getActiveOperatorName() : currentUserName);
+        }
         showToast('تم تفعيل المزامنة السحابية للفريق', 'success');
       } catch (err) {
         console.error('Firebase init failed:', err);
