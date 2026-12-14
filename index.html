@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#1D4ED8" />
   <title>مساعد الدعم الفني | شركة دلتا</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
@@ -73,7 +74,7 @@
           </select>
         </div>
 
-        <!-- User Name Field (Saved once per device for Technician & Supervisor) -->
+        <!-- User Name Field -->
         <div id="loginUserNameWrapper">
           <label class="block text-xs font-extrabold text-slate-700 mb-1.5">الاسم الكامل (يُحفظ لمرة واحدة لتوثيق أعمالك) *</label>
           <input type="text" id="loginUserNameInput" placeholder="مثال: م. أحمد الدالاتي"
@@ -139,6 +140,11 @@
 
       <!-- Quick Actions -->
       <div class="flex items-center gap-1.5 sm:gap-2 relative flex-wrap">
+        <!-- PWA Install App Button -->
+        <button type="button" id="pwaInstallBtn" onclick="triggerPwaInstall()" class="hidden inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-extrabold shadow-sm transition min-h-[40px]">
+          <span>تثبيت التطبيق</span>
+        </button>
+
         <!-- Technician: Temporary Maintenance Report Icon -->
         <button type="button" id="techTempReportBtn" onclick="openTempReportModal()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-300 text-xs sm:text-sm font-bold transition min-h-[40px]">
           <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
@@ -147,13 +153,23 @@
           <span>ملف صيانة مؤقت</span>
         </button>
 
-        <!-- Supervisor & Manager: Pending Notes / Tech Reports Notification Icon -->
+        <!-- Supervisor & Manager: Pending Notes Notification Icon -->
         <button type="button" id="pendingNotesBtn" onclick="navigate('pending_reports')" class="hidden relative inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-[#B91C1C] border border-rose-300 text-xs sm:text-sm font-bold transition min-h-[40px]">
           <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
           </svg>
           <span>ملاحظات الفنيين</span>
           <span id="pendingNotesBadge" class="hidden px-2 py-0.5 text-[11px] font-extrabold rounded-full bg-[#B91C1C] text-white">0</span>
+        </button>
+
+        <!-- Team Group Chat Button -->
+        <button type="button" id="teamChatBtn" onclick="openTeamChatModal()" class="relative inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-300 text-xs sm:text-sm font-bold transition min-h-[40px]">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+          </svg>
+          <span class="hidden sm:inline">محادثة الفريق</span>
+          <span id="chatUnreadBadge" class="hidden px-1.5 py-0.5 text-[10px] font-extrabold rounded-full bg-[#1D4ED8] text-white">0</span>
+          <span id="chatMentionBadge" class="hidden px-1.5 py-0.5 text-[10px] font-extrabold rounded-full bg-[#B91C1C] text-white animate-pulse">@</span>
         </button>
 
         <!-- Smart Solutions -->
@@ -222,15 +238,25 @@
     <aside class="hidden lg:flex lg:flex-col lg:w-64 shrink-0 space-y-4">
       <nav class="card-surface rounded-2xl p-2.5 space-y-1 sticky top-20" id="desktopNav"></nav>
 
-      <!-- Cloud Sync & Backup Card -->
+      <!-- Cloud Sync, 1MB Daily Storage Meter & Backup Card (Manager Only) -->
       <div id="sidebarBackupCard" class="card-surface rounded-2xl p-4 space-y-3">
         <div class="flex items-center justify-between">
-          <span class="text-xs font-extrabold text-[#0F172A]">المزامنة والنسخ الاحتياطي</span>
+          <span class="text-xs font-extrabold text-[#0F172A]">المزامنة والسعة اليومية</span>
           <span id="cloudBadge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">محلي</span>
         </div>
-        <p class="text-[11px] text-slate-500 leading-relaxed">
-          مزامنة سحابية مشفرة لفريق دلتا مع حفظ محلي فوري.
-        </p>
+
+        <!-- 1MB Daily Storage Meter -->
+        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+          <div class="flex items-center justify-between text-[11px] font-bold">
+            <span class="text-slate-600">حجم البيانات الفعلي:</span>
+            <span id="storageSizeText" class="font-mono text-[#0F172A]">0 KB / 1024 KB</span>
+          </div>
+          <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
+            <div id="storageSizeBar" class="h-full bg-[#1D4ED8] transition-all" style="width: 5%"></div>
+          </div>
+          <div class="text-[10px] text-slate-400">الحد اليومي 1MB يتجدد كل 24 ساعة</div>
+        </div>
+
         <div class="grid grid-cols-2 gap-2">
           <button type="button" onclick="exportJsonBackup()" class="px-2.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold transition">
             حفظ JSON
@@ -277,8 +303,11 @@
     const USER_NAME_KEY = 'delta_erp_user_full_name_v1';
     const TEAM_VERIFIED_KEY = 'delta_erp_team_verified_v1';
     const TEMP_DRAFT_KEY = 'delta_erp_temp_report_draft_v2';
+    const CHAT_LAST_SEEN_KEY = 'delta_erp_chat_last_seen_v1';
+    const EXCEL_REMINDER_DISMISSED_KEY = 'delta_erp_excel_reminder_dismissed_v1';
     const TWO_HOURS_MS = 2 * 60 * 60 * 1000;
     const FIFTEEN_MINS_MS = 15 * 60 * 1000;
+    const CHAT_EMOJIS = ['👍', '✅', '🔧', '❤️', '👀'];
 
     const DEFAULT_PASSWORDS = {
       technician: '1',
@@ -335,11 +364,17 @@
     let customerDetailTab = 'machines';
     let customerSearchQuery = '';
     let ticketStatusFilter = 'ALL';
+    let ticketSearchQuery = '';
+    let ticketMineOnly = false;
+    let shipmentSearchQuery = '';
     let shipmentStatusFilter = 'ALL';
     let shipmentClassFilter = 'ALL';
     let shipmentDeliveryFilter = 'ALL';
     let shipmentRmaFilter = 'ALL';
     let cloudSyncInstance = null;
+    let isTeamChatOpen = false;
+    let lastExportedRange = null;
+    let deferredInstallPrompt = null;
 
     function getActiveOperatorName() {
       if (currentUserName && currentUserName.trim()) return currentUserName.trim();
@@ -357,8 +392,8 @@
       return `${personName} [${roleLabel}] (${ts})`;
     }
 
-    // Client-side image compression (<canvas>) to keep Firestore document under 1MB
-    function compressImage(file, maxWidth = 800, quality = 0.72) {
+    // Client-side image compression (<canvas>) optimized for 1MB/day Firestore budget
+    function compressImage(file, maxWidth = 600, quality = 0.58) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
         reader.readAsDataURL(file);
@@ -405,6 +440,7 @@
       return {
         passwords: { ...DEFAULT_PASSWORDS },
         sequenceCounters: {
+          year: new Date().getFullYear(),
           ticket: 3,
           shipment: 2,
           handover: 1,
@@ -609,6 +645,7 @@
         ],
         tempReports: [],
         teamMembers: [],
+        chatMessages: [],
         shipments: [
           {
             id: 'SHP-2026-001',
@@ -716,6 +753,7 @@
           passwords: { ...DEFAULT_PASSWORDS, ...(parsed.passwords || {}) },
           tempReports: Array.isArray(parsed.tempReports) ? parsed.tempReports : [],
           teamMembers: Array.isArray(parsed.teamMembers) ? parsed.teamMembers : [],
+          chatMessages: Array.isArray(parsed.chatMessages) ? parsed.chatMessages : [],
           sequenceCounters: { ...def.sequenceCounters, ...(parsed.sequenceCounters || {}) },
           catalogs: {
             machineModels: Array.from(new Set([...def.catalogs.machineModels, ...((parsed.catalogs && parsed.catalogs.machineModels) || [])])),
@@ -728,12 +766,27 @@
       }
     }
 
+    function updateStorageMeter() {
+      const sizeEl = document.getElementById('storageSizeText');
+      const barEl = document.getElementById('storageSizeBar');
+      if (!sizeEl || !barEl || !state) return;
+      try {
+        const bytes = new Blob([JSON.stringify(state)]).size;
+        const kb = Math.round(bytes / 1024);
+        const pct = Math.min(100, Math.max(2, Math.round((kb / 1024) * 100)));
+        sizeEl.textContent = `${kb} KB / 1024 KB (${pct}%)`;
+        barEl.style.width = `${pct}%`;
+        barEl.className = `h-full transition-all ${pct > 85 ? 'bg-[#B91C1C]' : (pct > 65 ? 'bg-amber-500' : 'bg-[#1D4ED8]')}`;
+      } catch (_) {}
+    }
+
     function saveState(pushCloud = true) {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       } catch (err) {
         console.error('LocalStorage save failed:', err);
       }
+      updateStorageMeter();
       const syncer = window.cloudSyncInstance || cloudSyncInstance;
       if (pushCloud && syncer && syncer.pushState) {
         syncer.pushState(state);
@@ -867,7 +920,7 @@
     function openChangeUserNameModal() {
       openModal('تعديل الاسم المسجل على هذا الجهاز', `
         <form onsubmit="handleSaveUserNameChange(event)" class="space-y-4">
-          <p class="text-xs text-slate-600">سيُستخدم هذا الاسم تلقائياً لتوثيق جميع التذاكر والتقارير والتعديلات التي تقوم بها.</p>
+          <p class="text-xs text-slate-600">سيُستخدم هذا الاسم تلقائياً لتوثيق جميع التذاكر والتقارير والتعديلات والمحادثات.</p>
           <div>
             <label class="block text-xs font-bold text-slate-700 mb-1">الاسم الكامل *</label>
             <input type="text" name="newUserName" required value="${escapeHtml(getActiveOperatorName())}" class="w-full px-3.5 py-2 border border-slate-300 rounded-xl text-sm font-bold" />
@@ -962,11 +1015,21 @@
         .replace(/'/g, '&#39;');
     }
 
+    // Annual auto-reset sequence counter
     function nextSequentialCode(prefix, counterKey) {
-      const year = new Date().getFullYear();
+      const currentYear = new Date().getFullYear();
+      if (!state.sequenceCounters.year || state.sequenceCounters.year !== currentYear) {
+        state.sequenceCounters = {
+          year: currentYear,
+          ticket: 0,
+          shipment: 0,
+          handover: 0,
+          tempReport: 0
+        };
+      }
       const nextNum = (state.sequenceCounters[counterKey] || 0) + 1;
       state.sequenceCounters[counterKey] = nextNum;
-      return `${prefix}-${year}-${String(nextNum).padStart(3, '0')}`;
+      return `${prefix}-${currentYear}-${String(nextNum).padStart(3, '0')}`;
     }
 
     function registerCatalogItem(type, value) {
@@ -1126,7 +1189,409 @@
     }
 
     // =========================================================================
-    // 3. MULTI-PART ROW BUILDER HELPER
+    // 3. TEAM GROUP CHAT, @MENTIONS & EMOJI REACTIONS
+    // =========================================================================
+    function getChatParticipantsList() {
+      const names = new Set(['الجميع', 'المدير العام']);
+      (state.teamMembers || []).forEach(m => { if (m.name) names.add(m.name.trim()); });
+      TEAM_ENGINEERS.forEach(n => names.add(n));
+      return Array.from(names);
+    }
+
+    function isMessageMentioningMe(msg) {
+      if (!msg || !msg.text) return false;
+      const myName = getActiveOperatorName().toLowerCase();
+      const txt = msg.text.toLowerCase();
+      if (txt.includes('@الجميع')) return true;
+      if (myName && txt.includes('@' + myName)) return true;
+      if (currentUserRole === 'manager' && txt.includes('@المدير العام')) return true;
+      return false;
+    }
+
+    function updateChatBadgeCounts() {
+      const unreadEl = document.getElementById('chatUnreadBadge');
+      const mentionEl = document.getElementById('chatMentionBadge');
+      if (!unreadEl || !mentionEl || !state) return;
+
+      const msgs = state.chatMessages || [];
+      const lastSeen = localStorage.getItem(CHAT_LAST_SEEN_KEY) || '';
+      const myName = getActiveOperatorName();
+
+      if (isTeamChatOpen && msgs.length > 0) {
+        localStorage.setItem(CHAT_LAST_SEEN_KEY, msgs[msgs.length - 1].timestamp);
+        unreadEl.classList.add('hidden');
+        mentionEl.classList.add('hidden');
+        return;
+      }
+
+      const unseen = msgs.filter(m => m.timestamp > lastSeen && m.senderName !== myName);
+      const hasMention = unseen.some(m => isMessageMentioningMe(m));
+
+      if (unseen.length > 0) {
+        unreadEl.textContent = unseen.length > 99 ? '99+' : unseen.length;
+        unreadEl.classList.remove('hidden');
+      } else {
+        unreadEl.classList.add('hidden');
+      }
+
+      mentionEl.classList.toggle('hidden', !hasMention);
+    }
+
+    function openTeamChatModal() {
+      isTeamChatOpen = true;
+      const msgs = state.chatMessages || [];
+      if (msgs.length > 0) {
+        localStorage.setItem(CHAT_LAST_SEEN_KEY, msgs[msgs.length - 1].timestamp);
+      }
+      updateChatBadgeCounts();
+
+      openModal('محادثة فريق الدعم الفني — شركة دلتا', `
+        <div class="flex flex-col h-[68vh] max-h-[540px]">
+          <div id="teamChatMessagesBox" class="flex-1 overflow-y-auto p-3 space-y-3 bg-[#EFEAE2] rounded-2xl border border-slate-200"></div>
+
+          <div id="chatMentionPopup" class="hidden mt-2 bg-white border border-blue-200 rounded-xl shadow-lg max-h-36 overflow-y-auto divide-y divide-slate-100"></div>
+
+          <form onsubmit="handleSendChatMessage(event)" class="mt-2.5 flex items-center gap-2">
+            <input type="text" id="teamChatInput" autocomplete="off"
+              oninput="handleChatInputMentionSearch(this)"
+              placeholder="اكتب رسالتك هنا... (اكتب @ للإشارة إلى زميل)"
+              class="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm focus:outline-none focus:border-[#1D4ED8]" />
+            <button type="submit" class="px-4 py-2.5 rounded-xl bg-[#1D4ED8] hover:bg-blue-800 text-white text-xs sm:text-sm font-extrabold shrink-0">
+              إرسال
+            </button>
+          </form>
+        </div>
+      `);
+
+      renderTeamChatMessages();
+    }
+
+    function handleChatInputMentionSearch(inputEl) {
+      const popup = document.getElementById('chatMentionPopup');
+      if (!popup) return;
+      const val = inputEl.value;
+      const cursorPos = inputEl.selectionStart || val.length;
+      const textBefore = val.slice(0, cursorPos);
+      const match = textBefore.match(/@([^\s@]*)$/);
+
+      if (!match) {
+        popup.classList.add('hidden');
+        return;
+      }
+
+      const query = match[1].toLowerCase();
+      const candidates = getChatParticipantsList().filter(n => n.toLowerCase().includes(query));
+      if (!candidates.length) {
+        popup.classList.add('hidden');
+        return;
+      }
+
+      popup.innerHTML = candidates.map(name => `
+        <button type="button" onclick="insertChatMention('${escapeHtml(name)}')"
+          class="w-full text-right px-3.5 py-2 text-xs font-bold text-slate-800 hover:bg-blue-50 hover:text-[#1D4ED8] flex items-center justify-between">
+          <span>@${escapeHtml(name)}</span>
+          <span class="text-[10px] text-slate-400">إشارة</span>
+        </button>
+      `).join('');
+      popup.classList.remove('hidden');
+    }
+
+    function insertChatMention(name) {
+      const inputEl = document.getElementById('teamChatInput');
+      const popup = document.getElementById('chatMentionPopup');
+      if (!inputEl) return;
+      const val = inputEl.value;
+      const cursorPos = inputEl.selectionStart || val.length;
+      const textBefore = val.slice(0, cursorPos).replace(/@([^\s@]*)$/, `@${name} `);
+      const textAfter = val.slice(cursorPos);
+      inputEl.value = textBefore + textAfter;
+      if (popup) popup.classList.add('hidden');
+      inputEl.focus();
+    }
+
+    function handleSendChatMessage(e) {
+      e.preventDefault();
+      const inputEl = document.getElementById('teamChatInput');
+      if (!inputEl) return;
+      const text = inputEl.value.trim();
+      if (!text) return;
+
+      state.chatMessages = Array.isArray(state.chatMessages) ? state.chatMessages : [];
+      const nowIso = new Date().toISOString();
+      state.chatMessages.push({
+        id: 'MSG-' + Date.now() + '-' + Math.floor(Math.random() * 1000),
+        senderName: getActiveOperatorName(),
+        senderRole: currentUserRole,
+        text,
+        timestamp: nowIso,
+        timeLabel: new Date().toLocaleTimeString('ar-SY', { hour: '2-digit', minute: '2-digit' }),
+        reactions: {}
+      });
+
+      if (state.chatMessages.length > 100) {
+        state.chatMessages = state.chatMessages.slice(-100);
+      }
+
+      localStorage.setItem(CHAT_LAST_SEEN_KEY, nowIso);
+      inputEl.value = '';
+      const popup = document.getElementById('chatMentionPopup');
+      if (popup) popup.classList.add('hidden');
+
+      saveState();
+      renderTeamChatMessages();
+    }
+
+    function toggleChatReaction(msgId, emoji) {
+      const msg = (state.chatMessages || []).find(m => m.id === msgId);
+      if (!msg) return;
+      msg.reactions = msg.reactions || {};
+      const user = getActiveOperatorName();
+      const list = Array.isArray(msg.reactions[emoji]) ? msg.reactions[emoji] : [];
+
+      if (list.includes(user)) {
+        msg.reactions[emoji] = list.filter(u => u !== user);
+        if (!msg.reactions[emoji].length) delete msg.reactions[emoji];
+      } else {
+        msg.reactions[emoji] = [...list, user];
+      }
+
+      saveState();
+      renderTeamChatMessages();
+    }
+
+    function formatChatTextWithMentions(rawText) {
+      const safe = escapeHtml(rawText);
+      return safe.replace(/(@[\u0600-\u06FFa-zA-Z0-9._-]+(?:\s[\u0600-\u06FFa-zA-Z0-9._-]+)?)/g,
+        '<span class="px-1 py-0.5 rounded bg-blue-100 text-[#1D4ED8] font-extrabold">$1</span>'
+      );
+    }
+
+    function renderTeamChatMessages() {
+      const box = document.getElementById('teamChatMessagesBox');
+      if (!box) return;
+      const msgs = state.chatMessages || [];
+      const myName = getActiveOperatorName();
+
+      if (!msgs.length) {
+        box.innerHTML = `<div class="h-full flex items-center justify-center text-xs text-slate-500 font-bold">لا توجد رسائل بعد. ابدأ المحادثة مع الفريق!</div>`;
+        return;
+      }
+
+      box.innerHTML = msgs.map(m => {
+        const isMine = m.senderName === myName;
+        const mentionedMe = !isMine && isMessageMentioningMe(m);
+        const roleColor = m.senderRole === 'manager' ? 'text-[#1D4ED8]' : (m.senderRole === 'supervisor' ? 'text-[#15803D]' : 'text-indigo-700');
+        const roleLabel = ROLES[m.senderRole]?.label || '';
+        const reactionsEntries = Object.entries(m.reactions || {}).filter(([, users]) => users && users.length > 0);
+
+        return `
+          <div class="flex flex-col ${isMine ? 'items-start' : 'items-end'}">
+            <div class="max-w-[85%] rounded-2xl px-3.5 py-2.5 shadow-sm border ${
+              mentionedMe
+                ? 'bg-amber-50 border-amber-400 ring-2 ring-amber-200'
+                : (isMine ? 'bg-[#DCF8C6] border-emerald-200' : 'bg-white border-slate-200')
+            }">
+              <div class="flex items-center justify-between gap-3 mb-1">
+                <span class="text-[11px] font-extrabold ${roleColor}">
+                  ${escapeHtml(m.senderName)} <span class="text-[10px] font-normal text-slate-500">(${escapeHtml(roleLabel)})</span>
+                </span>
+                ${mentionedMe ? `<span class="text-[10px] font-extrabold px-1.5 py-0.2 rounded bg-rose-600 text-white">أشار إليك</span>` : ''}
+              </div>
+
+              <div class="text-xs sm:text-sm text-[#0F172A] leading-relaxed whitespace-pre-line break-words">
+                ${formatChatTextWithMentions(m.text)}
+              </div>
+
+              ${reactionsEntries.length ? `
+                <div class="flex flex-wrap gap-1 mt-1.5">
+                  ${reactionsEntries.map(([emo, users]) => `
+                    <button type="button" onclick="toggleChatReaction('${m.id}', '${emo}')" title="${escapeHtml(users.join('، '))}"
+                      class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold border ${
+                        users.includes(myName) ? 'bg-blue-50 border-blue-300 text-[#1D4ED8]' : 'bg-slate-50 border-slate-200 text-slate-700'
+                      }">
+                      <span>${emo}</span><span>${users.length}</span>
+                    </button>
+                  `).join('')}
+                </div>
+              ` : ''}
+
+              <div class="flex items-center justify-between gap-3 mt-1.5 pt-1 border-t border-slate-200/60">
+                <div class="flex items-center gap-1">
+                  ${CHAT_EMOJIS.map(emo => `
+                    <button type="button" onclick="toggleChatReaction('${m.id}', '${emo}')"
+                      class="text-xs hover:scale-125 transition px-0.5 opacity-75 hover:opacity-100" title="تفاعل بـ ${emo}">
+                      ${emo}
+                    </button>
+                  `).join('')}
+                </div>
+                <span class="text-[10px] font-mono text-slate-400">${escapeHtml(m.timeLabel || '')}</span>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      box.scrollTop = box.scrollHeight;
+    }
+
+    // =========================================================================
+    // 4. CLIENT PRINTABLE WORK ORDER / DELIVERY RECEIPT
+    // =========================================================================
+    function printClientDocument(type, id) {
+      let title = '';
+      let docNumber = id;
+      let docDate = '';
+      let cust = null;
+      let mach = null;
+      let technician = '';
+      let summaryHtml = '';
+      let partsRowsHtml = '';
+
+      if (type === 'ticket') {
+        const t = state.tickets.find(x => x.id === id);
+        if (!t) return;
+        title = 'أمر عمل وتقرير صيانة ميدانية';
+        docDate = t.date || '';
+        cust = getCustomer(t.customerId);
+        mach = getMachine(t.machineId);
+        technician = t.technician || '-';
+        summaryHtml = `
+          <div style="margin-bottom:14px;">
+            <strong>وصف العطل / سبب الزيارة:</strong>
+            <div style="padding:10px;border:1px solid #cbd5e1;border-radius:8px;margin-top:4px;background:#f8fafc;">${escapeHtml(t.callReason)}</div>
+          </div>
+          <div style="margin-bottom:14px;">
+            <strong>الإجراء والحل المنفذ:</strong>
+            <div style="padding:10px;border:1px solid #cbd5e1;border-radius:8px;margin-top:4px;background:#f8fafc;white-space:pre-line;">${escapeHtml(t.solutionApplied || '-')}</div>
+          </div>
+        `;
+        const parts = t.partsUsed || [];
+        partsRowsHtml = parts.length
+          ? parts.map((p, idx) => `
+              <tr>
+                <td>${idx + 1}</td>
+                <td>${escapeHtml(p.name)}</td>
+                <td>${p.qty}</td>
+                <td>${escapeHtml(p.classification || '-')}</td>
+                <td>${escapeHtml(p.rmaStatus || 'لا تتطلب إرجاع')}</td>
+              </tr>
+            `).join('')
+          : `<tr><td colspan="5" style="text-align:center;color:#64748b;">لم يتم استبدال قطع غيار في هذه الزيارة</td></tr>`;
+      } else {
+        const s = state.shipments.find(x => x.id === id);
+        if (!s) return;
+        title = s.deliveryMethod === 'تسليم باليد' ? 'إيصال تسليم قطع غيار باليد' : 'إشعار شحن وتسليم قطع غيار';
+        docDate = s.dispatchDate || '';
+        cust = getCustomer(s.customerId);
+        mach = getMachine(s.machineId);
+        technician = s.technician || '-';
+        summaryHtml = `
+          <div style="margin-bottom:14px;">
+            <strong>طريقة التسليم والجهة:</strong> ${escapeHtml(s.deliveryMethod || 'شحن خارجي')} — ${escapeHtml(s.carrier || '-')}
+            ${s.trackingNumber ? ` • <strong>رقم المرجع:</strong> ${escapeHtml(s.trackingNumber)}` : ''}
+          </div>
+          ${s.notes ? `<div style="margin-bottom:14px;"><strong>ملاحظات:</strong> ${escapeHtml(s.notes)}</div>` : ''}
+        `;
+        partsRowsHtml = `
+          <tr>
+            <td>1</td>
+            <td>${escapeHtml(s.partName)}</td>
+            <td>${s.qty}</td>
+            <td>${escapeHtml(s.classification || '-')}</td>
+            <td>${escapeHtml(s.rmaStatus || 'لا تتطلب إرجاع')}</td>
+          </tr>
+        `;
+      }
+
+      const printWin = window.open('', '_blank', 'width=900,height=750');
+      if (!printWin) return showToast('يرجى السماح بالنوافذ المنبثقة للطباعة', 'error');
+
+      printWin.document.write(`
+        <!DOCTYPE html>
+        <html lang="ar" dir="rtl">
+        <head>
+          <meta charset="UTF-8" />
+          <title>${escapeHtml(title)} - ${escapeHtml(docNumber)}</title>
+          <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+          <style>
+            body { font-family: 'Cairo', sans-serif; color: #0f172a; padding: 28px; max-width: 820px; margin: auto; }
+            .header { display: flex; justify-content: space-between; align-items: center; border-bottom: 3px solid #1d4ed8; padding-bottom: 14px; margin-bottom: 20px; }
+            .brand { font-size: 22px; font-weight: 800; color: #1d4ed8; }
+            .sub { font-size: 12px; color: #475569; }
+            .doc-title { text-align: center; font-size: 18px; font-weight: 800; background: #eff6ff; border: 1px solid #bfdbfe; padding: 8px; border-radius: 10px; margin-bottom: 18px; }
+            .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 18px; font-size: 13px; }
+            .box { border: 1px solid #cbd5e1; border-radius: 10px; padding: 12px; }
+            table { width: 100%; border-collapse: collapse; font-size: 13px; margin-bottom: 24px; }
+            th, td { border: 1px solid #cbd5e1; padding: 8px 10px; text-align: right; }
+            th { background: #f1f5f9; font-weight: 800; }
+            .signs { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 36px; text-align: center; font-size: 13px; }
+            .sign-box { border-top: 1px dashed #64748b; padding-top: 10px; }
+            @media print { .no-print { display: none; } }
+          </style>
+        </head>
+        <body>
+          <div class="no-print" style="margin-bottom:16px;text-align:left;">
+            <button onclick="window.print()" style="padding:8px 18px;background:#1d4ed8;color:#fff;border:none;border-radius:8px;font-family:Cairo;font-weight:bold;cursor:pointer;">طباعة / حفظ PDF</button>
+          </div>
+          <div class="header">
+            <div>
+              <div class="brand">شركة دلتا الصناعية</div>
+              <div class="sub">قسم الدعم الفني وخدمات ما بعد البيع</div>
+            </div>
+            <div style="text-align:left;font-size:13px;">
+              <div><strong>رقم المستند:</strong> ${escapeHtml(docNumber)}</div>
+              <div><strong>التاريخ:</strong> ${escapeHtml(docDate)}</div>
+            </div>
+          </div>
+
+          <div class="doc-title">${escapeHtml(title)}</div>
+
+          <div class="grid">
+            <div class="box">
+              <div><strong>اسم العميل:</strong> ${escapeHtml(cust?.name || '-')}</div>
+              <div><strong>المسؤول:</strong> ${escapeHtml(cust?.contactPerson || '-')}</div>
+              <div><strong>الهاتف / الموقع:</strong> ${escapeHtml(cust?.phone || '-')} • ${escapeHtml(cust?.city || '-')}</div>
+            </div>
+            <div class="box">
+              <div><strong>موديل الماكينة:</strong> ${escapeHtml(mach?.model || '-')}</div>
+              <div><strong>الرقم التسلسلي:</strong> ${escapeHtml(mach?.serialNumber || '-')}</div>
+              <div><strong>المهندس / الفني المنفذ:</strong> ${escapeHtml(technician)}</div>
+            </div>
+          </div>
+
+          ${summaryHtml}
+
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>اسم القطعة</th>
+                <th>الكمية</th>
+                <th>التصنيف / الكفالة</th>
+                <th>حالة القطعة القديمة (RMA)</th>
+              </tr>
+            </thead>
+            <tbody>${partsRowsHtml}</tbody>
+          </table>
+
+          <div class="signs">
+            <div class="sign-box">
+              <strong>توقيع مهندس / فني شركة دلتا</strong><br/>
+              <span>${escapeHtml(technician)}</span>
+            </div>
+            <div class="sign-box">
+              <strong>توقيع وختم العميل بالاستلام والموافقة</strong><br/>
+              <span>${escapeHtml(cust?.name || '')}</span>
+            </div>
+          </div>
+        </body>
+        </html>
+      `);
+      printWin.document.close();
+    }
+
+    // =========================================================================
+    // 5. MULTI-PART ROW BUILDER HELPER
     // =========================================================================
     function buildPartRowHtml(part = {}, showDeliveryAndRma = true) {
       const pName = part.name || '';
@@ -1199,7 +1664,7 @@
     }
 
     // =========================================================================
-    // 4. TEMPORARY TECH REPORTS & 2-HOUR EDIT WINDOW LOGIC
+    // 6. TEMPORARY TECH REPORTS & 2-HOUR EDIT WINDOW LOGIC
     // =========================================================================
     function getTempReportEditState(rep) {
       if (!rep) return { canTechEdit: false, isCompleted: true, remainingText: 'مكتمل', expiringSoon: false };
@@ -1246,7 +1711,7 @@
       } catch (_) {}
     }
 
-    function openTempReportModal(editReportId = null) {
+    function openTempReportModal(editReportId = null, prefillData = null) {
       const existing = editReportId ? state.tempReports.find(r => r.id === editReportId) : null;
       if (existing && currentUserRole === 'technician') {
         const st = getTempReportEditState(existing);
@@ -1256,14 +1721,14 @@
       }
 
       let draft = null;
-      if (!existing) {
+      if (!existing && !prefillData) {
         try {
           const raw = localStorage.getItem(TEMP_DRAFT_KEY);
           if (raw) draft = JSON.parse(raw);
         } catch (_) {}
       }
 
-      const data = existing || draft || {};
+      const data = existing || prefillData || draft || {};
       const selCust = data.customerId || '';
       const selMach = data.machineId || '';
       const custOptions = state.customers.map(c => `<option value="${c.id}" ${c.id === selCust ? 'selected' : ''}>${escapeHtml(c.name)}</option>`).join('');
@@ -1328,7 +1793,6 @@
             <textarea name="solutionApplied" rows="3" required placeholder="اكتب تفاصيل الإصلاح والاختبار..." class="w-full px-3 py-2 border border-slate-300 rounded-xl">${escapeHtml(data.solutionApplied || '')}</textarea>
           </div>
 
-          <!-- Multi-part Section -->
           <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5">
             <div class="flex items-center justify-between">
               <span class="text-xs font-extrabold text-[#0F172A]">القطع المستبدلة أو المطلوبة (يمكن إضافة أكثر من قطعة)</span>
@@ -1370,6 +1834,7 @@
       parts.forEach(p => registerCatalogItem('part', p.name));
 
       const stamp = nowAuditStamp();
+      const nowIso = new Date().toISOString();
 
       if (editReportId) {
         const rep = state.tempReports.find(r => r.id === editReportId);
@@ -1382,6 +1847,7 @@
         rep.callReason = callReason;
         rep.solutionApplied = solutionApplied;
         rep.parts = parts;
+        rep.updatedAt = nowIso;
         rep.editHistory = rep.editHistory || [];
         rep.editHistory.push({
           by: stamp,
@@ -1395,13 +1861,13 @@
       }
 
       const id = nextSequentialCode('TMP', 'tempReport');
-      const nowIso = new Date().toISOString();
       state.tempReports.unshift({
         id,
         customerId,
         machineId,
         date: nowIso.split('T')[0],
         submittedAt: nowIso,
+        updatedAt: nowIso,
         status: 'pending',
         forceLockedBySupervisor: false,
         technicianName,
@@ -1426,14 +1892,16 @@
       if (!rep || rep.status === 'approved') return;
 
       const stamp = nowAuditStamp();
+      const nowIso = new Date().toISOString();
       const ticketId = nextSequentialCode('MNT', 'ticket');
-      const today = rep.date || new Date().toISOString().split('T')[0];
+      const today = rep.date || nowIso.split('T')[0];
 
       state.tickets.unshift({
         id: ticketId,
         customerId: rep.customerId,
         machineId: rep.machineId,
         date: today,
+        updatedAt: nowIso,
         status: 'مغلقة',
         technician: rep.technicianName,
         durationValue: rep.durationValue,
@@ -1466,6 +1934,7 @@
           carrier: isHand ? 'تسليم باليد أثناء الصيانة' : 'شركة شحن معتمدة',
           trackingNumber: refCode,
           dispatchDate: today,
+          updatedAt: nowIso,
           notes: `موثق من التقرير ${rep.id} -> تذكرة ${ticketId}`,
           audit: { createdBy: stamp, updatedBy: stamp }
         });
@@ -1474,6 +1943,7 @@
       rep.status = 'approved';
       rep.forceLockedBySupervisor = true;
       rep.approvedTicketId = ticketId;
+      rep.updatedAt = nowIso;
       rep.editHistory = rep.editHistory || [];
       rep.editHistory.push({ by: stamp, note: `اعتماد وتوثيق نهائي برقم تذكرة ${ticketId}` });
 
@@ -1619,7 +2089,7 @@
     }
 
     // =========================================================================
-    // 5. NAVIGATION & CUSTOMER-MACHINE FILTERING HELPERS
+    // 7. NAVIGATION & CUSTOMER-MACHINE FILTERING HELPERS
     // =========================================================================
     function filterMachinesByCustomer(custSelectId, machSelectId, warrantyHintId, preselectMachId = '') {
       const custId = document.getElementById(custSelectId)?.value || '';
@@ -1732,6 +2202,8 @@
       document.getElementById('quickAddWrapper').classList.toggle('hidden', !canUpdateMaintenanceOrParts());
       document.getElementById('sidebarBackupCard').classList.toggle('hidden', currentUserRole !== 'manager');
       document.getElementById('sidebarCloudBtn').classList.toggle('hidden', !canManageCloud());
+      updateChatBadgeCounts();
+      updateStorageMeter();
     }
 
     function renderNavigation() {
@@ -1779,15 +2251,47 @@
     }
 
     // =========================================================================
-    // 6. ANALYTICS & VIEWS (INCLUDING MANAGER-ONLY TEAM MEMBERS LOG)
+    // 8. ANALYTICS, EXCEL MONTHLY REMINDER & VIEWS
     // =========================================================================
+    function getLastMonthInfo() {
+      const now = new Date();
+      const prev = new Date(now.getFullYear(), now.getMonth() - 1, 1);
+      const ym = `${prev.getFullYear()}-${String(prev.getMonth() + 1).padStart(2, '0')}`;
+      const fromStr = `${ym}-01`;
+      const lastDay = new Date(prev.getFullYear(), prev.getMonth() + 1, 0).getDate();
+      const toStr = `${ym}-${String(lastDay).padStart(2, '0')}`;
+      return { ym, fromStr, toStr, dayOfMonth: now.getDate() };
+    }
+
+    function shouldShowMonthlyExcelReminder() {
+      if (!canExportExcel()) return null;
+      const info = getLastMonthInfo();
+      if (info.dayOfMonth > 10) return null;
+      const dismissedYm = localStorage.getItem(EXCEL_REMINDER_DISMISSED_KEY);
+      if (dismissedYm === info.ym) return null;
+
+      const hasPrevRecords = state.tickets.some(t => isDateInRange(t.date, info.fromStr, info.toStr)) ||
+        state.shipments.some(s => isDateInRange(s.dispatchDate, info.fromStr, info.toStr));
+      return hasPrevRecords ? info : null;
+    }
+
+    function dismissMonthlyExcelReminder(ym) {
+      localStorage.setItem(EXCEL_REMINDER_DISMISSED_KEY, ym);
+      render();
+    }
+
     function computeAnalytics() {
       const machineFaultCounts = {};
       const partUsageCounts = {};
+      const currentMonthPrefix = new Date().toISOString().slice(0, 7);
+      const techMonthlyCounts = {};
 
       state.tickets.forEach(t => {
         if (t.machineId) {
           machineFaultCounts[t.machineId] = (machineFaultCounts[t.machineId] || 0) + 1;
+        }
+        if (t.date && t.date.startsWith(currentMonthPrefix) && t.technician) {
+          techMonthlyCounts[t.technician] = (techMonthlyCounts[t.technician] || 0) + 1;
         }
         (t.partsUsed || []).forEach(p => {
           partUsageCounts[p.name] = (partUsageCounts[p.name] || 0) + Number(p.qty || 1);
@@ -1824,7 +2328,11 @@
         .map(m => ({ machine: m, warranty: getMachineWarrantyInfo(m), customer: getCustomer(m.customerId) }))
         .filter(item => item.warranty.status === 'in_warranty' && item.warranty.expiringSoon);
 
-      return { topFaultyMachines, topConsumedParts, expiringWarrantyMachines };
+      const teamProductivity = Object.entries(techMonthlyCounts)
+        .map(([name, count]) => ({ name, count }))
+        .sort((a, b) => b.count - a.count);
+
+      return { topFaultyMachines, topConsumedParts, expiringWarrantyMachines, teamProductivity };
     }
 
     function renderDashboard() {
@@ -1834,9 +2342,27 @@
       const pendingRmaCount = state.shipments.filter(s => s.rmaStatus === 'بانتظار إرجاعها من العميل').length;
       const readyToShipCount = state.shipments.filter(s => s.status === 'جاهزة للشحن').length;
 
-      const { topFaultyMachines, topConsumedParts, expiringWarrantyMachines } = computeAnalytics();
+      const { topFaultyMachines, topConsumedParts, expiringWarrantyMachines, teamProductivity } = computeAnalytics();
+      const excelReminder = shouldShowMonthlyExcelReminder();
 
       return `
+        ${excelReminder ? `
+          <div class="bg-emerald-50 border-2 border-emerald-400 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-sm">
+            <div>
+              <div class="text-sm font-extrabold text-[#15803D]">تنبيه بداية الشهر: تصدير تقرير Excel للشهر الماضي (${escapeHtml(excelReminder.ym)})</div>
+              <div class="text-xs text-slate-700 mt-0.5">تتوفر سجلات صيانة وقطع للشهر الماضي لم تُصدّر بعد؛ يُنصح بتصدير نسخة Excel وأرشفة البيانات.</div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <button type="button" onclick="openMonthlyReportModal('${excelReminder.ym}')" class="px-4 py-2 rounded-xl bg-[#15803D] hover:bg-emerald-800 text-white text-xs font-extrabold">
+                تصدير Excel الآن
+              </button>
+              <button type="button" onclick="dismissMonthlyExcelReminder('${excelReminder.ym}')" class="px-3 py-2 rounded-xl bg-white border border-slate-300 text-slate-600 text-xs font-bold">
+                تجاهل
+              </button>
+            </div>
+          </div>
+        ` : ''}
+
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <h1 class="text-xl sm:text-2xl font-extrabold text-[#0F172A]">لوحة المتابعة والتحليلات — شركة دلتا</h1>
@@ -1932,6 +2458,26 @@
         </div>
 
         ${currentUserRole === 'manager' ? `
+          <div class="card-surface rounded-2xl p-5 space-y-3 border-emerald-200">
+            <div class="flex items-center justify-between">
+              <div>
+                <h2 class="text-base font-extrabold text-[#0F172A]">إنتاجية فريق الصيانة خلال الشهر الحالي</h2>
+                <p class="text-xs text-slate-500">عدد التذاكر المنجزة والمسجلة باسم كل مهندس وفني</p>
+              </div>
+              <span class="text-xs font-mono font-bold text-slate-400">${new Date().toISOString().slice(0, 7)}</span>
+            </div>
+            ${teamProductivity.length === 0 ? `<p class="text-xs text-slate-400 py-2 text-center">لا توجد تذاكر مسجلة في الشهر الحالي بعد.</p>` : `
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                ${teamProductivity.map(tp => `
+                  <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between">
+                    <span class="text-xs font-extrabold text-[#0F172A]">${escapeHtml(tp.name)}</span>
+                    <span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-[#15803D] text-xs font-extrabold">${tp.count} تذكرة</span>
+                  </div>
+                `).join('')}
+              </div>
+            `}
+          </div>
+
           <div class="card-surface rounded-2xl p-5 space-y-4 border-blue-200">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div>
@@ -2049,9 +2595,7 @@
     function handleCustomerSearchInput(val) {
       customerSearchQuery = val;
       const grid = document.getElementById('customersCardsGrid');
-      if (grid) {
-        grid.innerHTML = getFilteredCustomersCardsHtml();
-      }
+      if (grid) grid.innerHTML = getFilteredCustomersCardsHtml();
     }
 
     function renderCustomersView() {
@@ -2109,6 +2653,9 @@
 
           <div class="flex flex-wrap items-center gap-2">
             ${canEditCustomers() ? `
+              <button type="button" onclick="openEditCustomerModal('${cust.id}')" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold">
+                تعديل بيانات العميل
+              </button>
               <button type="button" onclick="openAddMachineModal('${cust.id}')" class="px-3 py-2 rounded-xl bg-[#1D4ED8] hover:bg-blue-800 text-white text-xs font-bold">
                 + إضافة ماكينة
               </button>
@@ -2178,15 +2725,22 @@
                     <div class="text-[11px] text-slate-400">آخر تحديث: ${escapeHtml(m.audit?.updatedBy || '-')}</div>
                   </div>
                   <div class="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
-                    ${!m.commissioningDate && canUpdateMaintenanceOrParts() ? `
-                      <button type="button" onclick="openCommissionMachineModal('${m.id}')" class="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">
-                        تفعيل التشغيل الآن
-                      </button>
-                    ` : (canUpdateMaintenanceOrParts() ? `
-                      <button type="button" onclick="openNewTicketModal('${cust.id}', '${m.id}')" class="px-3 py-1.5 rounded-xl bg-[#EFF6FF] hover:bg-blue-100 text-[#1D4ED8] text-xs font-bold">
-                        + تذكرة صيانة
-                      </button>
-                    ` : '<span></span>')}
+                    <div class="flex items-center gap-1.5">
+                      ${!m.commissioningDate && canUpdateMaintenanceOrParts() ? `
+                        <button type="button" onclick="openCommissionMachineModal('${m.id}')" class="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">
+                          تفعيل التشغيل الآن
+                        </button>
+                      ` : (canUpdateMaintenanceOrParts() ? `
+                        <button type="button" onclick="openNewTicketModal('${cust.id}', '${m.id}')" class="px-3 py-1.5 rounded-xl bg-[#EFF6FF] hover:bg-blue-100 text-[#1D4ED8] text-xs font-bold">
+                          + تذكرة صيانة
+                        </button>
+                      ` : '')}
+                      ${canEditCustomers() ? `
+                        <button type="button" onclick="openEditMachineModal('${m.id}')" class="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">
+                          تعديل
+                        </button>
+                      ` : ''}
+                    </div>
                     ${canDeleteRecords() ? `
                       <button type="button" onclick="confirmDeleteMachine('${m.id}')" class="px-2.5 py-1.5 rounded-xl text-xs font-bold text-[#B91C1C] hover:bg-rose-50">
                         حذف الماكينة
@@ -2247,8 +2801,32 @@
       `;
     }
 
+    function getFilteredTickets() {
+      const q = ticketSearchQuery.trim().toLowerCase();
+      const myName = getActiveOperatorName().toLowerCase();
+      return state.tickets.filter(t => {
+        if (ticketStatusFilter !== 'ALL' && t.status !== ticketStatusFilter) return false;
+        if (ticketMineOnly && (t.technician || '').toLowerCase() !== myName) return false;
+        if (!q) return true;
+        const cust = getCustomer(t.customerId);
+        const mach = getMachine(t.machineId);
+        return (t.id || '').toLowerCase().includes(q) ||
+          (t.callReason || '').toLowerCase().includes(q) ||
+          (t.technician || '').toLowerCase().includes(q) ||
+          (cust?.name || '').toLowerCase().includes(q) ||
+          (mach?.model || '').toLowerCase().includes(q) ||
+          (mach?.serialNumber || '').toLowerCase().includes(q);
+      });
+    }
+
+    function handleTicketSearchInput(val) {
+      ticketSearchQuery = val;
+      const container = document.getElementById('ticketsListContainer');
+      if (container) container.innerHTML = renderTicketsList(getFilteredTickets());
+    }
+
     function renderTicketsView() {
-      const filtered = state.tickets.filter(t => ticketStatusFilter === 'ALL' || t.status === ticketStatusFilter);
+      const filtered = getFilteredTickets();
       return `
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
@@ -2262,16 +2840,36 @@
           ` : ''}
         </div>
 
-        <div class="flex items-center gap-2 bg-white p-2 rounded-2xl border border-slate-200 overflow-x-auto">
-          ${['ALL', ...TICKET_STATUSES].map(st => `
-            <button type="button" onclick="ticketStatusFilter='${st}'; render();"
-              class="px-3.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap ${ticketStatusFilter === st ? 'bg-[#1D4ED8] text-white' : 'text-slate-600 hover:bg-slate-50'}">
-              ${st === 'ALL' ? 'جميع التذاكر' : st}
+        <div class="card-surface rounded-2xl p-3.5 space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-1.5 overflow-x-auto">
+              ${['ALL', ...TICKET_STATUSES].map(st => `
+                <button type="button" onclick="ticketStatusFilter='${st}'; render();"
+                  class="px-3.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap ${ticketStatusFilter === st ? 'bg-[#1D4ED8] text-white' : 'text-slate-600 hover:bg-slate-50'}">
+                  ${st === 'ALL' ? 'جميع التذاكر' : st}
+                </button>
+              `).join('')}
+            </div>
+
+            <button type="button" onclick="ticketMineOnly = !ticketMineOnly; render();"
+              class="px-3.5 py-1.5 rounded-xl text-xs font-extrabold border transition ${
+                ticketMineOnly ? 'bg-indigo-600 text-white border-indigo-600' : 'bg-indigo-50 text-indigo-800 border-indigo-200 hover:bg-indigo-100'
+              }">
+              ${ticketMineOnly ? '✓ عرض تذاكري فقط' : 'تذاكري فقط'}
             </button>
-          `).join('')}
+          </div>
+
+          <div class="flex items-center gap-2">
+            <input type="text" id="ticketSearchField" value="${escapeHtml(ticketSearchQuery)}" oninput="handleTicketSearchInput(this.value)"
+              placeholder="بحث برقم التذكرة، اسم العميل، الماكينة، العطل، أو المهندس..."
+              class="flex-1 px-3.5 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm focus:outline-none focus:border-[#1D4ED8]" />
+            <button type="button" onclick="ticketSearchQuery=''; document.getElementById('ticketSearchField').value=''; handleTicketSearchInput('');" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs font-bold">
+              مسح
+            </button>
+          </div>
         </div>
 
-        ${renderTicketsList(filtered)}
+        <div id="ticketsListContainer">${renderTicketsList(filtered)}</div>
       `;
     }
 
@@ -2328,11 +2926,20 @@
                   </div>
 
                   <div class="flex flex-wrap items-center gap-2 shrink-0">
-                    ${t.solutionApplied && canUpdateMaintenanceOrParts() ? `
+                    ${canUpdateMaintenanceOrParts() ? `
+                      <button type="button" onclick="printClientDocument('ticket', '${t.id}')" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold min-h-[38px]">
+                        طباعة أمر عمل
+                      </button>
+                    ` : ''}
+                    ${t.solutionApplied && canUpdateMaintenanceOrParts() && t.status !== 'مغلقة' ? `
+                      <button type="button" onclick="closeAndSaveTicketAsSolution('${t.id}')" class="px-3 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold min-h-[38px]">
+                        إغلاق وحفظ كحل
+                      </button>
+                    ` : (t.solutionApplied && canUpdateMaintenanceOrParts() ? `
                       <button type="button" onclick="saveTicketAsSolution('${t.id}')" class="px-3 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-[#92400E] border border-amber-300 text-xs font-bold min-h-[38px]">
                         حفظ في نظام الحلول
                       </button>
-                    ` : ''}
+                    ` : '')}
                     ${canUpdateMaintenanceOrParts() ? `
                       <button type="button" onclick="openEditTicketModal('${t.id}')" class="px-3.5 py-2 rounded-xl bg-[#1D4ED8] hover:bg-blue-800 text-white text-xs font-bold min-h-[38px]">
                         تعديل / تحديث
@@ -2352,14 +2959,33 @@
       `;
     }
 
-    function renderShipmentsView() {
-      const filtered = state.shipments.filter(s => {
+    function getFilteredShipments() {
+      const q = shipmentSearchQuery.trim().toLowerCase();
+      return state.shipments.filter(s => {
         const stOk = shipmentStatusFilter === 'ALL' || s.status === shipmentStatusFilter;
         const clOk = shipmentClassFilter === 'ALL' || s.classification === shipmentClassFilter;
         const dlOk = shipmentDeliveryFilter === 'ALL' || (s.deliveryMethod || 'شحن خارجي') === shipmentDeliveryFilter;
         const rmOk = shipmentRmaFilter === 'ALL' || (s.rmaStatus || 'لا تتطلب إرجاع') === shipmentRmaFilter;
-        return stOk && clOk && dlOk && rmOk;
+        if (!stOk || !clOk || !dlOk || !rmOk) return false;
+        if (!q) return true;
+        const cust = getCustomer(s.customerId);
+        const mach = getMachine(s.machineId);
+        return (s.id || '').toLowerCase().includes(q) ||
+          (s.partName || '').toLowerCase().includes(q) ||
+          (s.trackingNumber || '').toLowerCase().includes(q) ||
+          (cust?.name || '').toLowerCase().includes(q) ||
+          (mach?.serialNumber || '').toLowerCase().includes(q);
       });
+    }
+
+    function handleShipmentSearchInput(val) {
+      shipmentSearchQuery = val;
+      const container = document.getElementById('shipmentsListContainer');
+      if (container) container.innerHTML = renderShipmentsList(getFilteredShipments());
+    }
+
+    function renderShipmentsView() {
+      const filtered = getFilteredShipments();
 
       return `
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -2380,6 +3006,15 @@
         </div>
 
         <div class="card-surface rounded-2xl p-3.5 space-y-2.5">
+          <div class="flex items-center gap-2">
+            <input type="text" id="shipmentSearchField" value="${escapeHtml(shipmentSearchQuery)}" oninput="handleShipmentSearchInput(this.value)"
+              placeholder="بحث برقم الشحنة، اسم القطعة، العميل، أو رقم التتبع..."
+              class="flex-1 px-3.5 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm focus:outline-none focus:border-[#1D4ED8]" />
+            <button type="button" onclick="shipmentSearchQuery=''; document.getElementById('shipmentSearchField').value=''; handleShipmentSearchInput('');" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs font-bold">
+              مسح
+            </button>
+          </div>
+
           <div class="flex items-center gap-1.5 overflow-x-auto pb-1">
             ${['ALL', ...SHIPMENT_STATUSES].map(st => `
               <button type="button" onclick="shipmentStatusFilter='${st}'; render();"
@@ -2405,8 +3040,8 @@
               ${RMA_STATUSES.map(rm => `<option value="${rm}" ${shipmentRmaFilter === rm ? 'selected' : ''}>${rm}</option>`).join('')}
             </select>
 
-            ${(shipmentStatusFilter !== 'ALL' || shipmentClassFilter !== 'ALL' || shipmentDeliveryFilter !== 'ALL' || shipmentRmaFilter !== 'ALL') ? `
-              <button type="button" onclick="shipmentStatusFilter='ALL'; shipmentClassFilter='ALL'; shipmentDeliveryFilter='ALL'; shipmentRmaFilter='ALL'; render();"
+            ${(shipmentStatusFilter !== 'ALL' || shipmentClassFilter !== 'ALL' || shipmentDeliveryFilter !== 'ALL' || shipmentRmaFilter !== 'ALL' || shipmentSearchQuery) ? `
+              <button type="button" onclick="shipmentSearchQuery=''; shipmentStatusFilter='ALL'; shipmentClassFilter='ALL'; shipmentDeliveryFilter='ALL'; shipmentRmaFilter='ALL'; render();"
                 class="px-3 py-1.5 rounded-xl bg-rose-50 text-[#B91C1C] text-xs font-bold">
                 إعادة ضبط الفلاتر
               </button>
@@ -2414,7 +3049,7 @@
           </div>
         </div>
 
-        ${renderShipmentsList(filtered)}
+        <div id="shipmentsListContainer">${renderShipmentsList(filtered)}</div>
       `;
     }
 
@@ -2451,8 +3086,11 @@
                 </div>
 
                 <div class="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
-                  <div class="flex items-center gap-2">
+                  <div class="flex items-center gap-1.5">
                     ${canUpdateMaintenanceOrParts() ? `
+                      <button type="button" onclick="printClientDocument('shipment', '${s.id}')" class="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">
+                        طباعة إيصال
+                      </button>
                       <button type="button" onclick="openEditShipmentModal('${s.id}')" class="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">
                         تعديل
                       </button>
@@ -2498,7 +3136,7 @@
     }
 
     // =========================================================================
-    // 7. MODALS & CRUD ACTIONS
+    // 9. MODALS & CRUD ACTIONS (INCLUDING EDIT CUSTOMER & EDIT MACHINE)
     // =========================================================================
     function openModal(title, htmlContent) {
       document.getElementById('modalTitle').textContent = title;
@@ -2507,8 +3145,10 @@
     }
 
     function closeModal() {
+      isTeamChatOpen = false;
       document.getElementById('modalBackdrop').classList.add('hidden');
       document.getElementById('modalBody').innerHTML = '';
+      updateChatBadgeCounts();
     }
 
     function openConfirmModal({ title, message, confirmText = 'تأكيد الحذف', onConfirm }) {
@@ -2602,6 +3242,7 @@
       const model = fd.get('model').trim();
       registerCatalogItem('model', model);
       const stamp = nowAuditStamp();
+      const nowIso = new Date().toISOString();
 
       state.customers.unshift({
         id: custId,
@@ -2609,7 +3250,8 @@
         contactPerson: (fd.get('contactPerson') || '').trim(),
         phone: (fd.get('phone') || '').trim(),
         city: (fd.get('city') || '').trim(),
-        registeredDate: fd.get('deliveryDate') || new Date().toISOString().split('T')[0],
+        registeredDate: fd.get('deliveryDate') || nowIso.split('T')[0],
+        updatedAt: nowIso,
         notes: (fd.get('notes') || '').trim(),
         audit: { createdBy: stamp, updatedBy: stamp }
       });
@@ -2621,6 +3263,7 @@
         serialNumber: fd.get('serialNumber').trim(),
         deliveryDate: fd.get('deliveryDate') || '',
         commissioningDate: fd.get('commissioningDate') || '',
+        updatedAt: nowIso,
         warrantyOverride: null,
         notes: '',
         audit: { createdBy: stamp, updatedBy: stamp }
@@ -2630,6 +3273,60 @@
       closeModal();
       navigate('customers', { customerId: custId, customerTab: 'machines' });
       showToast('تم إضافة العميل والماكينة بنجاح', 'success');
+    }
+
+    function openEditCustomerModal(customerId) {
+      if (!canEditCustomers()) return showToast('لا تملك صلاحية تعديل بيانات العميل', 'error');
+      const cust = getCustomer(customerId);
+      if (!cust) return;
+      openModal(`تعديل بيانات العميل — ${cust.name}`, `
+        <form onsubmit="handleUpdateCustomer(event, '${customerId}')" class="space-y-3.5">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">اسم الشركة / العميل *</label>
+              <input type="text" name="name" required value="${escapeHtml(cust.name)}" class="w-full px-3 py-2 border border-slate-300 rounded-xl" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">الشخص المسؤول</label>
+              <input type="text" name="contactPerson" value="${escapeHtml(cust.contactPerson || '')}" class="w-full px-3 py-2 border border-slate-300 rounded-xl" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">رقم الهاتف</label>
+              <input type="text" name="phone" value="${escapeHtml(cust.phone || '')}" class="w-full px-3 py-2 border border-slate-300 rounded-xl" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">المدينة / المنطقة الصناعية</label>
+              <input type="text" name="city" value="${escapeHtml(cust.city || '')}" class="w-full px-3 py-2 border border-slate-300 rounded-xl" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">ملاحظات</label>
+            <textarea name="notes" rows="2" class="w-full px-3 py-2 border border-slate-300 rounded-xl">${escapeHtml(cust.notes || '')}</textarea>
+          </div>
+          <div class="flex justify-end gap-2 pt-2">
+            <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">إلغاء</button>
+            <button type="submit" class="px-5 py-2 rounded-xl bg-[#1D4ED8] hover:bg-blue-800 text-white text-xs font-bold">حفظ التعديلات</button>
+          </div>
+        </form>
+      `);
+    }
+
+    function handleUpdateCustomer(e, customerId) {
+      e.preventDefault();
+      const cust = getCustomer(customerId);
+      if (!cust) return;
+      const fd = new FormData(e.target);
+      cust.name = fd.get('name').trim();
+      cust.contactPerson = (fd.get('contactPerson') || '').trim();
+      cust.phone = (fd.get('phone') || '').trim();
+      cust.city = (fd.get('city') || '').trim();
+      cust.notes = (fd.get('notes') || '').trim();
+      cust.updatedAt = new Date().toISOString();
+      cust.audit = { ...(cust.audit || {}), updatedBy: nowAuditStamp() };
+      saveState();
+      closeModal();
+      render();
+      showToast('تم تحديث بيانات العميل بنجاح', 'success');
     }
 
     function openAddMachineModal(customerId) {
@@ -2674,6 +3371,7 @@
       const model = fd.get('model').trim();
       registerCatalogItem('model', model);
       const stamp = nowAuditStamp();
+      const nowIso = new Date().toISOString();
 
       state.machines.unshift({
         id: 'MACH-' + Math.floor(10 + Math.random() * 890),
@@ -2682,6 +3380,7 @@
         serialNumber: fd.get('serialNumber').trim(),
         deliveryDate: fd.get('deliveryDate') || '',
         commissioningDate: fd.get('commissioningDate') || '',
+        updatedAt: nowIso,
         warrantyOverride: null,
         notes: (fd.get('notes') || '').trim(),
         audit: { createdBy: stamp, updatedBy: stamp }
@@ -2691,6 +3390,63 @@
       closeModal();
       render();
       showToast('تمت إضافة الماكينة بنجاح', 'success');
+    }
+
+    function openEditMachineModal(machineId) {
+      if (!canEditCustomers()) return showToast('لا تملك صلاحية تعديل بيانات الماكينة', 'error');
+      const m = getMachine(machineId);
+      if (!m) return;
+      openModal(`تعديل بيانات الماكينة — ${m.serialNumber}`, `
+        <form onsubmit="handleUpdateMachine(event, '${machineId}')" class="space-y-3.5">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">موديل الماكينة *</label>
+              <input type="text" name="model" list="machineModelsList" required value="${escapeHtml(m.model)}" class="w-full px-3 py-2 border border-slate-300 rounded-xl" />
+              <datalist id="machineModelsList">${renderDatalistOptions(state.catalogs.machineModels)}</datalist>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">الرقم التسلسلي *</label>
+              <input type="text" name="serialNumber" required value="${escapeHtml(m.serialNumber)}" class="w-full px-3 py-2 border border-slate-300 rounded-xl font-mono" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">تاريخ التسليم</label>
+              <input type="date" name="deliveryDate" value="${escapeHtml(m.deliveryDate || '')}" class="w-full px-3 py-2 border border-slate-300 rounded-xl" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">تاريخ التشغيل الفعلي</label>
+              <input type="date" name="commissioningDate" value="${escapeHtml(m.commissioningDate || '')}" class="w-full px-3 py-2 border border-slate-300 rounded-xl" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">ملاحظات</label>
+            <textarea name="notes" rows="2" class="w-full px-3 py-2 border border-slate-300 rounded-xl">${escapeHtml(m.notes || '')}</textarea>
+          </div>
+          <div class="flex justify-end gap-2 pt-2">
+            <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">إلغاء</button>
+            <button type="submit" class="px-5 py-2 rounded-xl bg-[#1D4ED8] hover:bg-blue-800 text-white text-xs font-bold">حفظ التعديلات</button>
+          </div>
+        </form>
+      `);
+    }
+
+    function handleUpdateMachine(e, machineId) {
+      e.preventDefault();
+      const m = getMachine(machineId);
+      if (!m) return;
+      const fd = new FormData(e.target);
+      const model = fd.get('model').trim();
+      registerCatalogItem('model', model);
+      m.model = model;
+      m.serialNumber = fd.get('serialNumber').trim();
+      m.deliveryDate = fd.get('deliveryDate') || '';
+      m.commissioningDate = fd.get('commissioningDate') || '';
+      m.notes = (fd.get('notes') || '').trim();
+      m.updatedAt = new Date().toISOString();
+      m.audit = { ...(m.audit || {}), updatedBy: nowAuditStamp() };
+      saveState();
+      closeModal();
+      render();
+      showToast('تم تحديث بيانات الماكينة بنجاح', 'success');
     }
 
     function openCommissionMachineModal(machineId) {
@@ -2736,6 +3492,7 @@
       const sup = (fd.get('supervisor') || '').trim();
       const n = (fd.get('notes') || '').trim();
       m.notes = [n, sup ? `المشرف: ${sup}` : ''].filter(Boolean).join(' • ');
+      m.updatedAt = new Date().toISOString();
       m.audit = { ...(m.audit || {}), updatedBy: nowAuditStamp() };
       saveState();
       closeModal();
@@ -2781,9 +3538,10 @@
     }
 
     // --- Maintenance Tickets ---
-    function openNewTicketModal(preselectedCustId = '', preselectedMachId = '') {
+    function openNewTicketModal(preselectedCustId = '', preselectedMachId = '', prefill = null) {
       if (!canUpdateMaintenanceOrParts()) return showToast('لا تملك صلاحية إنشاء تذكرة صيانة', 'error');
       const custOptions = state.customers.map(c => `<option value="${c.id}" ${c.id === preselectedCustId ? 'selected' : ''}>${escapeHtml(c.name)}</option>`).join('');
+      const initialParts = (prefill && prefill.parts && prefill.parts.length) ? prefill.parts : [{}];
 
       openModal('فتح تذكرة صيانة / متابعة جديدة', `
         <form onsubmit="handleCreateTicket(event)" class="space-y-3.5">
@@ -2831,15 +3589,14 @@
 
           <div>
             <label class="block text-xs font-bold text-slate-700 mb-1">وصف العطل / سبب الاتصال *</label>
-            <input type="text" name="callReason" required placeholder="مثال: توقف المحور أو اهتزاز أو رمز عطل..." class="w-full px-3 py-2 border border-slate-300 rounded-xl" />
+            <input type="text" name="callReason" required value="${escapeHtml(prefill?.callReason || '')}" placeholder="مثال: توقف المحور أو اهتزاز أو رمز عطل..." class="w-full px-3 py-2 border border-slate-300 rounded-xl" />
           </div>
 
           <div>
             <label class="block text-xs font-bold text-slate-700 mb-1">الحل / الإجراء المنفذ</label>
-            <textarea name="solutionApplied" rows="2" placeholder="اكتب خطوات التشخيص والمعالجة..." class="w-full px-3 py-2 border border-slate-300 rounded-xl"></textarea>
+            <textarea name="solutionApplied" rows="2" placeholder="اكتب خطوات التشخيص والمعالجة..." class="w-full px-3 py-2 border border-slate-300 rounded-xl">${escapeHtml(prefill?.solutionApplied || '')}</textarea>
           </div>
 
-          <!-- Multi-part Section -->
           <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5">
             <div class="flex items-center justify-between gap-2">
               <span class="text-xs font-extrabold text-[#0F172A]">القطع المستبدلة (يمكن إضافة أكثر من بند)</span>
@@ -2849,12 +3606,12 @@
             </div>
             <datalist id="partsCatalogList">${renderDatalistOptions(state.catalogs.spareParts)}</datalist>
             <div id="ticketPartsContainer" class="space-y-2">
-              ${buildPartRowHtml({}, true)}
+              ${initialParts.map(p => buildPartRowHtml(p, true)).join('')}
             </div>
           </div>
 
           <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">إرفاق صورة / مخطط (يُضغط تلقائياً للحفاظ على سرعة المزامنة)</label>
+            <label class="block text-xs font-bold text-slate-700 mb-1">إرفاق صورة / مخطط (يُضغط تلقائياً للحفاظ على الحصة اليومية)</label>
             <input type="file" name="attachment" accept="image/*" class="w-full text-xs text-slate-600" />
           </div>
 
@@ -2894,7 +3651,8 @@
       const reason = fd.get('callReason').trim();
       const sol = (fd.get('solutionApplied') || '').trim();
       const stamp = nowAuditStamp();
-      const today = new Date().toISOString().split('T')[0];
+      const nowIso = new Date().toISOString();
+      const today = nowIso.split('T')[0];
 
       const partsUsed = collectPartsFromContainer('ticketPartsContainer');
       partsUsed.forEach(p => registerCatalogItem('part', p.name));
@@ -2904,7 +3662,7 @@
       const file = fd.get('attachment');
       if (file && file.size > 0) {
         try {
-          imageDataUrl = await compressImage(file, 800, 0.72);
+          imageDataUrl = await compressImage(file, 600, 0.58);
           imageName = file.name;
         } catch (_) {}
       }
@@ -2914,6 +3672,7 @@
         customerId,
         machineId,
         date: today,
+        updatedAt: nowIso,
         status: fd.get('status'),
         technician: tech,
         durationValue: parseFloat(fd.get('durationValue')) || 0,
@@ -2943,6 +3702,7 @@
           carrier: isHand ? 'تسليم باليد أثناء الصيانة' : 'شركة شحن معتمدة',
           trackingNumber: refCode,
           dispatchDate: today,
+          updatedAt: nowIso,
           notes: `مرتبط بالتذكرة ${id}: ${reason}`,
           audit: { createdBy: stamp, updatedBy: stamp }
         });
@@ -3021,6 +3781,7 @@
       if (!t) return;
       const fd = new FormData(e.target);
       const stamp = nowAuditStamp();
+      const nowIso = new Date().toISOString();
 
       t.status = fd.get('status');
       t.technician = (fd.get('technician') || '').trim() || t.technician;
@@ -3028,6 +3789,7 @@
       t.durationUnit = fd.get('durationUnit') || 'ساعة';
       t.callReason = fd.get('callReason').trim();
       t.solutionApplied = (fd.get('solutionApplied') || '').trim();
+      t.updatedAt = nowIso;
       t.audit = { ...(t.audit || {}), updatedBy: stamp };
 
       const newParts = collectPartsFromContainer('editTicketPartsContainer');
@@ -3051,7 +3813,8 @@
             technician: t.technician,
             carrier: isHand ? 'تسليم باليد أثناء الصيانة' : 'شركة شحن معتمدة',
             trackingNumber: refCode,
-            dispatchDate: new Date().toISOString().split('T')[0],
+            dispatchDate: nowIso.split('T')[0],
+            updatedAt: nowIso,
             notes: `مرتبط بالتذكرة ${t.id}`,
             audit: { createdBy: stamp, updatedBy: stamp }
           });
@@ -3064,13 +3827,14 @@
       showToast(`تم تحديث التذكرة ${t.id}`, 'success');
     }
 
-    function saveTicketAsSolution(ticketId) {
+    function saveTicketAsSolution(ticketId, silent = false) {
       const t = state.tickets.find(x => x.id === ticketId);
       if (!t) return;
       const mach = getMachine(t.machineId);
       const exists = state.solutionsArchive.some(s => s.issueTitle === t.callReason && s.solutionSteps === t.solutionApplied);
       if (exists) {
-        return showToast('هذا الحل محفوظ مسبقاً في نظام الحلول', 'info');
+        if (!silent) showToast('هذا الحل محفوظ مسبقاً في نظام الحلول', 'info');
+        return;
       }
       state.solutionsArchive.unshift({
         id: 'SOL-' + Math.floor(110 + Math.random() * 880),
@@ -3084,7 +3848,19 @@
         imageName: t.imageName || ''
       });
       saveState();
-      showToast('تم حفظ التذكرة كحل معتمد في نظام الحلول', 'success');
+      if (!silent) showToast('تم حفظ التذكرة كحل معتمد في نظام الحلول', 'success');
+    }
+
+    function closeAndSaveTicketAsSolution(ticketId) {
+      const t = state.tickets.find(x => x.id === ticketId);
+      if (!t) return;
+      t.status = 'مغلقة';
+      t.updatedAt = new Date().toISOString();
+      t.audit = { ...(t.audit || {}), updatedBy: nowAuditStamp() };
+      saveTicketAsSolution(ticketId, true);
+      saveState();
+      render();
+      showToast(`تم إغلاق التذكرة ${t.id} وحفظها في قاعدة الحلول`, 'success');
     }
 
     function confirmDeleteTicket(ticketId) {
@@ -3113,6 +3889,7 @@
         message: `هل تريد حذف القطعة "${part.name}" (×${part.qty}) من التذكرة ${t.id}؟`,
         onConfirm: () => {
           t.partsUsed.splice(partIndex, 1);
+          t.updatedAt = new Date().toISOString();
           t.audit = { ...(t.audit || {}), updatedBy: nowAuditStamp() };
           saveState();
           render();
@@ -3147,7 +3924,6 @@
 
           <div id="shpWarrantyHint" class="hidden text-xs font-bold px-3 py-2 rounded-xl border"></div>
 
-          <!-- Multi-part Section -->
           <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5">
             <div class="flex items-center justify-between gap-2">
               <span class="text-xs font-extrabold text-[#0F172A]">القطع المرسلة / المستبدلة (يمكن إضافة أكثر من بند)</span>
@@ -3220,6 +3996,7 @@
       const deliveryMethod = fd.get('deliveryMethod') || 'شحن خارجي';
       const isHand = deliveryMethod === 'تسليم باليد';
       const stamp = nowAuditStamp();
+      const nowIso = new Date().toISOString();
 
       parts.forEach(p => {
         registerCatalogItem('part', p.name);
@@ -3238,6 +4015,7 @@
           carrier: (fd.get('carrier') || '').trim() || (isHand ? 'تسليم باليد للعميل' : 'شركة شحن'),
           trackingNumber: (fd.get('trackingNumber') || '').trim(),
           dispatchDate: fd.get('dispatchDate') || '',
+          updatedAt: nowIso,
           notes: (fd.get('notes') || '').trim(),
           audit: { createdBy: stamp, updatedBy: stamp }
         });
@@ -3302,6 +4080,7 @@
       s.classification = fd.get('classification');
       s.trackingNumber = (fd.get('trackingNumber') || '').trim();
       s.notes = (fd.get('notes') || '').trim();
+      s.updatedAt = new Date().toISOString();
       s.audit = { ...(s.audit || {}), updatedBy: nowAuditStamp() };
       saveState();
       closeModal();
@@ -3318,6 +4097,7 @@
         const idx = SHIPMENT_STATUSES.indexOf(s.status);
         s.status = (idx >= 0 && idx < SHIPMENT_STATUSES.length - 1) ? SHIPMENT_STATUSES[idx + 1] : 'وصلت للعميل';
       }
+      s.updatedAt = new Date().toISOString();
       s.audit = { ...(s.audit || {}), updatedBy: nowAuditStamp() };
       saveState();
       render();
@@ -3328,6 +4108,7 @@
       const s = state.shipments.find(x => x.id === shipmentId);
       if (!s) return;
       s.rmaStatus = 'تم استلام القطعة التالفة';
+      s.updatedAt = new Date().toISOString();
       s.audit = { ...(s.audit || {}), updatedBy: nowAuditStamp() };
       saveState();
       render();
@@ -3351,7 +4132,7 @@
     }
 
     // =========================================================================
-    // 8. SMART SOLUTIONS DATABASE
+    // 10. SMART SOLUTIONS DATABASE (WITH "USE IN TICKET/REPORT" INTEGRATION)
     // =========================================================================
     function openSolutionsModal(initialQuery = '') {
       openModal('نظام الحلول الذكي للأعطال — شركة دلتا', `
@@ -3370,6 +4151,21 @@
         </div>
       `);
       renderSolutionsResults();
+    }
+
+    function useSolutionInWork(solId) {
+      const s = state.solutionsArchive.find(x => x.id === solId);
+      if (!s) return;
+      const prefill = {
+        callReason: s.issueTitle || '',
+        solutionApplied: s.solutionSteps || '',
+        parts: s.recommendedPart ? [{ name: s.recommendedPart, qty: 1, classification: 'ضمن الكفالة', deliveryMethod: 'شحن خارجي', rmaStatus: 'لا تتطلب إرجاع' }] : []
+      };
+      if (canUpdateMaintenanceOrParts()) {
+        openNewTicketModal('', '', prefill);
+      } else {
+        openTempReportModal(null, prefill);
+      }
     }
 
     function renderSolutionsResults() {
@@ -3399,9 +4195,14 @@
               <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-blue-100 text-[#1D4ED8]">${escapeHtml(s.machineType || 'عام')}</span>
               <h4 class="text-sm font-extrabold text-[#0F172A] mt-1">${escapeHtml(s.issueTitle)}</h4>
             </div>
-            ${canDeleteRecords() ? `
-              <button type="button" onclick="deleteSolutionItem('${s.id}')" class="text-xs font-bold text-[#B91C1C] hover:underline">حذف</button>
-            ` : ''}
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="useSolutionInWork('${s.id}')" class="px-2.5 py-1 rounded-lg bg-[#1D4ED8] hover:bg-blue-800 text-white text-[11px] font-bold">
+                ${canUpdateMaintenanceOrParts() ? 'إنشاء تذكرة بهذا الحل' : 'استخدام في تقرير مؤقت'}
+              </button>
+              ${canDeleteRecords() ? `
+                <button type="button" onclick="deleteSolutionItem('${s.id}')" class="text-xs font-bold text-[#B91C1C] hover:underline">حذف</button>
+              ` : ''}
+            </div>
           </div>
           ${s.rootCause ? `<div class="text-xs text-slate-600"><strong>السبب المحتمل:</strong> ${escapeHtml(s.rootCause)}</div>` : ''}
           <div class="text-xs text-slate-800 whitespace-pre-line bg-white p-3 rounded-lg border border-slate-200/80">${escapeHtml(s.solutionSteps)}</div>
@@ -3466,7 +4267,7 @@
       const file = fd.get('solImage');
       if (file && file.size > 0) {
         try {
-          imageDataUrl = await compressImage(file, 800, 0.72);
+          imageDataUrl = await compressImage(file, 600, 0.58);
           imageName = file.name;
         } catch (_) {}
       }
@@ -3496,14 +4297,15 @@
     }
 
     // =========================================================================
-    // 9. ENHANCED 3-SHEET EXCEL REPORTS (.XLSX) & JSON BACKUP
+    // 11. ENHANCED 3-SHEET EXCEL REPORTS (.XLSX), ARCHIVE RESET & JSON BACKUP
     // =========================================================================
-    function openMonthlyReportModal() {
+    function openMonthlyReportModal(defaultYm = '') {
       if (!canExportExcel()) return showToast('تصدير التقارير غير متاح لهذا المستوى', 'error');
       const now = new Date();
-      const ym = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
+      const ym = defaultYm || `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
+      const [yNum, mNum] = ym.split('-').map(Number);
       const firstDay = `${ym}-01`;
-      const lastDayDate = new Date(now.getFullYear(), now.getMonth() + 1, 0);
+      const lastDayDate = new Date(yNum, mNum, 0);
       const lastDay = `${ym}-${String(lastDayDate.getDate()).padStart(2, '0')}`;
 
       openModal('تقارير Excel الشهرية المنسقة — شركة دلتا', `
@@ -3542,6 +4344,18 @@
               تحميل ملف Excel الشامل الآن (.xlsx)
             </button>
           </div>
+
+          ${currentUserRole === 'manager' ? `
+            <div id="resetExportedPeriodBox" class="hidden p-4 rounded-2xl bg-rose-50 border border-rose-200 space-y-2">
+              <div class="text-xs font-extrabold text-[#B91C1C]">تصفير وأرشفة سجلات الفترة المصدّرة (لتفريغ مساحة السحابة)</div>
+              <p class="text-[11px] text-slate-700 leading-relaxed">
+                سيتم حذف <strong>التذاكر المغلقة، الشحنات المكتملة، والتقارير المؤقتة المعتمدة</strong> الواقعة ضمن الفترة المصدّرة فقط، مع الإبقاء الكامل على العملاء والماكينات والتذاكر المفتوحة والمرتجعات المعلقة.
+              </p>
+              <button type="button" onclick="confirmResetExportedPeriod()" class="w-full py-2.5 rounded-xl bg-[#B91C1C] hover:bg-red-800 text-white text-xs font-extrabold">
+                تصفير سجلات الفترة المصدّرة الآن
+              </button>
+            </div>
+          ` : ''}
         </div>
       `);
     }
@@ -3556,6 +4370,8 @@
         fromInput.value = `${y}-${String(m).padStart(2, '0')}-01`;
         toInput.value = `${y}-${String(m).padStart(2, '0')}-${String(last).padStart(2, '0')}`;
       }
+      const resetBox = document.getElementById('resetExportedPeriodBox');
+      if (resetBox) resetBox.classList.add('hidden');
     }
 
     function isDateInRange(dateStr, fromStr, toStr) {
@@ -3645,7 +4461,6 @@
         .sort((a, b) => b[1] - a[1])
         .map(([name, qty], idx) => [idx + 1, name, qty]);
 
-      // Sheet 1: Executive Summary
       const summaryAoA = [
         ['تقرير قسم الدعم الفني والصيانة — شركة دلتا الصناعية'],
         [`الفترة الزمنية: من ${fromStr} إلى ${toStr}`],
@@ -3662,20 +4477,10 @@
         ...(topPartsSummary.length ? topPartsSummary : [['-', 'لا توجد قطع مسجلة في هذه الفترة', 0]])
       ];
 
-      // Sheet 2: Detailed Maintenance Log
       const maintHeaders = [
-        'التاريخ',
-        'رقم التذكرة',
-        'اسم العميل',
-        'نوع الماكينة',
-        'الرقم التسلسلي',
-        'حالة كفالة الماكينة',
-        'وصف العطل',
-        'الحل والإجراء المنفذ',
-        'مدة الصيانة',
-        'القطع المستبدلة',
-        'الفني / المهندس المسؤول',
-        'حالة التذكرة'
+        'التاريخ', 'رقم التذكرة', 'اسم العميل', 'نوع الماكينة', 'الرقم التسلسلي',
+        'حالة كفالة الماكينة', 'وصف العطل', 'الحل والإجراء المنفذ', 'مدة الصيانة',
+        'القطع المستبدلة', 'الفني / المهندس المسؤول', 'حالة التذكرة'
       ];
       const maintRows = ticketsInPeriod.map(t => {
         const cust = getCustomer(t.customerId);
@@ -3685,36 +4490,18 @@
           .map(p => `${p.name} (×${p.qty}) [${p.classification}]`)
           .join(' | ');
         return [
-          t.date || '',
-          t.id,
-          cust ? cust.name : '',
-          mach ? mach.model : '',
-          mach ? mach.serialNumber : '',
-          w.shortLabel,
-          t.callReason || '',
-          t.solutionApplied || '',
-          formatDuration(t.durationValue, t.durationUnit),
-          partsText || 'بدون قطع',
-          t.technician || '',
-          t.status || ''
+          t.date || '', t.id, cust ? cust.name : '', mach ? mach.model : '',
+          mach ? mach.serialNumber : '', w.shortLabel, t.callReason || '',
+          t.solutionApplied || '', formatDuration(t.durationValue, t.durationUnit),
+          partsText || 'بدون قطع', t.technician || '', t.status || ''
         ];
       });
       const maintAoA = [maintHeaders, ...maintRows];
 
-      // Sheet 3: Spare Parts Inventory & Accounting
       const partsHeaders = [
-        'التاريخ',
-        'مصدر الحركة',
-        'المرجع',
-        'العميل',
-        'نوع الماكينة',
-        'الرقم التسلسلي',
-        'اسم القطعة',
-        'الكمية',
-        'حالة الكفالة / التصنيف',
-        'طريقة التسليم',
-        'حالة المرتجع (RMA)',
-        'المسؤول'
+        'التاريخ', 'مصدر الحركة', 'المرجع', 'العميل', 'نوع الماكينة', 'الرقم التسلسلي',
+        'اسم القطعة', 'الكمية', 'حالة الكفالة / التصنيف', 'طريقة التسليم',
+        'حالة المرتجع (RMA)', 'المسؤول'
       ];
       const partsAoA = [partsHeaders, ...partsRows];
 
@@ -3735,10 +4522,56 @@
         window.XLSX.utils.book_append_sheet(wb, ws3, 'جرد القطع المستبدلة');
 
         window.XLSX.writeFile(wb, `تقرير_دلتا_الصيانة_والقطع_${periodLabel}.xlsx`);
+
+        lastExportedRange = { fromStr, toStr, periodLabel };
+        const prevInfo = getLastMonthInfo();
+        if (periodLabel === prevInfo.ym) {
+          localStorage.setItem(EXCEL_REMINDER_DISMISSED_KEY, prevInfo.ym);
+        }
+        const resetBox = document.getElementById('resetExportedPeriodBox');
+        if (resetBox) resetBox.classList.remove('hidden');
+
         showToast('تم تصدير ملف Excel الشامل (3 أوراق عمل) بنجاح', 'success');
       } else {
         showToast('مكتبة Excel غير محملة؛ تحقق من الاتصال بالإنترنت', 'error');
       }
+    }
+
+    function confirmResetExportedPeriod() {
+      if (currentUserRole !== 'manager' || !lastExportedRange) return;
+      const { fromStr, toStr } = lastExportedRange;
+
+      const closedTickets = state.tickets.filter(t => t.status === 'مغلقة' && isDateInRange(t.date, fromStr, toStr));
+      const completedShipments = state.shipments.filter(s =>
+        (s.status === 'وصلت للعميل' || s.status === 'تم التسليم باليد') &&
+        s.rmaStatus !== 'بانتظار إرجاعها من العميل' &&
+        isDateInRange(s.dispatchDate, fromStr, toStr)
+      );
+      const approvedReports = state.tempReports.filter(r => r.status === 'approved' && isDateInRange(r.date, fromStr, toStr));
+
+      const totalToRemove = closedTickets.length + completedShipments.length + approvedReports.length;
+      if (totalToRemove === 0) {
+        return showToast('لا توجد سجلات مكتملة قابلة للتصفير في هذه الفترة', 'info');
+      }
+
+      openConfirmModal({
+        title: 'تأكيد تصفير سجلات الفترة المصدّرة',
+        confirmText: `نعم، صفّر ${totalToRemove} سجل مكتمل`,
+        message: `سيتم حذف (${closedTickets.length} تذكرة مغلقة، ${completedShipments.length} شحنة مكتملة، ${approvedReports.length} تقرير موثق) للفترة من ${fromStr} إلى ${toStr}. لن تُمس التذاكر المفتوحة أو المرتجعات أو العملاء.`,
+        onConfirm: () => {
+          const closedIds = new Set(closedTickets.map(t => t.id));
+          const completedShpIds = new Set(completedShipments.map(s => s.id));
+          const approvedRepIds = new Set(approvedReports.map(r => r.id));
+
+          state.tickets = state.tickets.filter(t => !closedIds.has(t.id));
+          state.shipments = state.shipments.filter(s => !completedShpIds.has(s.id));
+          state.tempReports = state.tempReports.filter(r => !approvedRepIds.has(r.id));
+
+          saveState();
+          render();
+          showToast(`تم تصفير ${totalToRemove} سجل مؤرشف وتوفير مساحة السحابة`, 'success');
+        }
+      });
     }
 
     function exportJsonBackup() {
@@ -3769,6 +4602,7 @@
             passwords: { ...DEFAULT_PASSWORDS, ...(parsed.passwords || {}) },
             tempReports: Array.isArray(parsed.tempReports) ? parsed.tempReports : [],
             teamMembers: Array.isArray(parsed.teamMembers) ? parsed.teamMembers : [],
+            chatMessages: Array.isArray(parsed.chatMessages) ? parsed.chatMessages : [],
             sequenceCounters: { ...def.sequenceCounters, ...(parsed.sequenceCounters || {}) },
             catalogs: { ...def.catalogs, ...(parsed.catalogs || {}) }
           };
@@ -3784,7 +4618,7 @@
     }
 
     // =========================================================================
-    // 10. CLOUD SYNC MODAL (OPTIONAL MANUAL OVERRIDE FOR MANAGER)
+    // 12. CLOUD SYNC MODAL & PWA INSTALL / AUTO-UPDATE
     // =========================================================================
     function openCloudSyncModal() {
       if (!canManageCloud()) return showToast('إعدادات المزامنة السحابية متاحة للمدير العام فقط', 'error');
@@ -3841,7 +4675,47 @@
       closeModal();
       showToast('تمت العودة إلى الوضع المحلي', 'info');
     }
-// حماية فورية ضد فتح DevTools والتلاعب بعناصر الصفحة
+
+    // Inline PWA Manifest + Network-First Service Worker
+    (function setupDeltaPwa() {
+      try {
+        const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#1D4ED8"/><text x="50%" y="56%" dominant-baseline="middle" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-weight="bold" font-size="180">Δ</text></svg>`;
+        const iconUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgIcon);
+        const manifestObj = {
+          name: 'مساعد الدعم الفني — شركة دلتا',
+          short_name: 'Delta ERP',
+          start_url: location.href,
+          display: 'standalone',
+          background_color: '#0F172A',
+          theme_color: '#1D4ED8',
+          icons: [{ src: iconUrl, sizes: '512x512', type: 'image/svg+xml' }]
+        };
+        const manifestLink = document.createElement('link');
+        manifestLink.rel = 'manifest';
+        manifestLink.href = 'data:application/manifest+json;charset=utf-8,' + encodeURIComponent(JSON.stringify(manifestObj));
+        document.head.appendChild(manifestLink);
+
+        window.addEventListener('beforeinstallprompt', (e) => {
+          e.preventDefault();
+          deferredInstallPrompt = e;
+          const btn = document.getElementById('pwaInstallBtn');
+          if (btn) btn.classList.remove('hidden');
+        });
+      } catch (_) {}
+    })();
+
+    async function triggerPwaInstall() {
+      if (!deferredInstallPrompt) return;
+      deferredInstallPrompt.prompt();
+      const { outcome } = await deferredInstallPrompt.userChoice;
+      if (outcome === 'accepted') {
+        const btn = document.getElementById('pwaInstallBtn');
+        if (btn) btn.classList.add('hidden');
+      }
+      deferredInstallPrompt = null;
+    }
+
+    // حماية فورية ضد فتح DevTools والتلاعب بعناصر الصفحة
     (function enableAntiDevTools() {
       const wipeWorkspace = () => {
         if (window.cloudSyncInstance) window.cloudSyncInstance = null;
@@ -3854,7 +4728,6 @@
           </div>`;
       };
 
-      // 1. منع اختصارات لوحة المفاتيح الشائعة (F12, Ctrl+Shift+I/J/C, Ctrl+U)
       document.addEventListener('keydown', (e) => {
         if (
           e.key === 'F12' ||
@@ -3866,7 +4739,6 @@
         }
       });
 
-      // 2. مراقبة تغيّر أبعاد النافذة على أجهزة الكمبيوتر فقط مع هامش أمان للشريط الجانبي
       setInterval(() => {
         if (window.innerWidth < 768) return;
         const widthGap = window.outerWidth - window.innerWidth > 320;
@@ -3876,7 +4748,7 @@
         }
       }, 1000);
     })();
-    
+
     // Periodic UI refresh every 30s to update 2-hour countdown badges automatically
     setInterval(() => {
       if (currentUserRole && (activeRoute === 'tech_reports' || activeRoute === 'pending_reports')) {
@@ -3908,7 +4780,6 @@
     const TEAM_VERIFIED_KEY = 'delta_erp_team_verified_v1';
     const DOC_PATH = ['artifacts', 'industrial-support-erp', 'public', 'data', 'shared_workspace_v1', 'main'];
 
-    // Encrypted Firebase configuration for delta-a23c9 (decrypted via one-time passcode 0123)
     const ENCRYPTED_FIREBASE_CFG = "SxNTQ1l6V0oSCxByeUtTYElwQmRGZGVsUQYHSXsFB114a1FFZ2NGeW9wREpeXXplSXAQHxJQR0dYdV1eUVhcEQoTVlZcRVMeUQMBUAkfVFpCVFBSQ1RTQ0AfUVxdEx4RQENdWVVSRnpUEwgRVFReR1EcUwEDUgsRHBNBR19DU1RVc0dQW1RGEQoTVlZcRVMeUQMBUAkfVFpCVFBSQ1RBR19DU1RVH1NDQBMeEV1UQUBRVltdV2JXXVRUQHpUEwgRBgQHAgAFAAUGCAYDEh0QUkBBe1cSCxACCgcHBgEBBgEGBwsHAAtFVlILVFFTBQYKVlBUBAhQAAQEBwtXAwdQChIdEF5VUEFGQlRfVl5Fe1cSCxB0HQMCBgdpegd1AAARTQ==";
 
     function xorCipher(text, key) {
@@ -3917,6 +4788,25 @@
         res += String.fromCharCode(text.charCodeAt(i) ^ key.charCodeAt(i % key.length));
       }
       return res;
+    }
+
+    function mergeByIdAndTimestamp(remoteArr = [], localArr = []) {
+      const map = new Map();
+      (remoteArr || []).forEach(item => { if (item && item.id) map.set(item.id, item); });
+      (localArr || []).forEach(localItem => {
+        if (!localItem || !localItem.id) return;
+        if (!map.has(localItem.id)) {
+          map.set(localItem.id, localItem);
+        } else {
+          const remItem = map.get(localItem.id);
+          const localTime = localItem.updatedAt || '';
+          const remTime = remItem.updatedAt || '';
+          if (localTime > remTime) {
+            map.set(localItem.id, localItem);
+          }
+        }
+      });
+      return Array.from(map.values());
     }
 
     window.unlockCloudWithPasscode = function(passcode) {
@@ -3953,12 +4843,17 @@
           userEmail: auth.currentUser?.uid ? `عضو (${auth.currentUser.uid.slice(0, 6)})` : 'متصل بالسحابة',
           pushState: async (nextState) => {
             try {
+              const payloadStr = JSON.stringify(nextState);
+              if (new Blob([payloadStr]).size > 1000 * 1024) {
+                showToast('تنبيه: حجم البيانات اقترب من الحد اليومي 1MB — يُرجى تصدير Excel وتصفير السجلات القديمة', 'error');
+              }
               await setDoc(refDoc, {
-                payload: JSON.stringify(nextState),
+                payload: payloadStr,
                 updatedAt: new Date().toISOString()
               }, { merge: true });
             } catch (e) {
               console.error('Cloud push failed:', e);
+              showToast('تعذر الرفع للسحابة (ربما تم استهلاك حصة 1MB اليومية)', 'error');
             }
           }
         };
@@ -3981,9 +4876,39 @@
                       mergedMembers[idx] = localM;
                     }
                   });
-                  state = { ...state, ...remoteState, teamMembers: mergedMembers };
+
+                  const msgMap = new Map();
+                  (remoteState.chatMessages || []).forEach(m => msgMap.set(m.id, m));
+                  (state.chatMessages || []).forEach(localM => {
+                    if (!msgMap.has(localM.id)) {
+                      msgMap.set(localM.id, localM);
+                    } else {
+                      const remM = msgMap.get(localM.id);
+                      const mergedReactions = { ...(remM.reactions || {}), ...(localM.reactions || {}) };
+                      msgMap.set(localM.id, { ...remM, reactions: mergedReactions });
+                    }
+                  });
+                  const mergedChat = Array.from(msgMap.values())
+                    .sort((a, b) => (a.timestamp || '').localeCompare(b.timestamp || ''))
+                    .slice(-100);
+
+                  state = {
+                    ...state,
+                    ...remoteState,
+                    customers: mergeByIdAndTimestamp(remoteState.customers, state.customers),
+                    machines: mergeByIdAndTimestamp(remoteState.machines, state.machines),
+                    tickets: mergeByIdAndTimestamp(remoteState.tickets, state.tickets),
+                    tempReports: mergeByIdAndTimestamp(remoteState.tempReports, state.tempReports),
+                    shipments: mergeByIdAndTimestamp(remoteState.shipments, state.shipments),
+                    teamMembers: mergedMembers,
+                    chatMessages: mergedChat
+                  };
+
                   localStorage.setItem('delta_erp_support_v2', JSON.stringify(state));
                   render();
+                  if (typeof isTeamChatOpen !== 'undefined' && isTeamChatOpen && typeof renderTeamChatMessages === 'function') {
+                    renderTeamChatMessages();
+                  }
                 }
               } catch (_) {}
             }
@@ -3995,7 +4920,6 @@
         if (dot) dot.className = 'w-2 h-2 rounded-full bg-blue-600 inline-block';
         if (txt) txt.textContent = 'مزامنة سحابية نشطة';
         if (badge) badge.textContent = 'سحابي';
-        // مزامنة العضو الحالي فوراً بعد اكتمال الاتصال السحابي
         if (typeof currentUserRole !== 'undefined' && (currentUserRole === 'technician' || currentUserRole === 'supervisor')) {
           recordTeamMemberLogin(currentUserRole, typeof getActiveOperatorName === 'function' ? getActiveOperatorName() : currentUserName);
         }
