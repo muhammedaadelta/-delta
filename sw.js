@@ -1,6 +1,3 @@
-
-sw.js
-100‎%‎
 const CACHE_NAME = 'delta-erp-cache-v2026-1';
 const CORE_ASSETS = [
   './',
@@ -68,4 +65,3 @@ self.addEventListener('fetch', (event) => {
     })
   );
 });
-جارٍ عرض sw.js.
