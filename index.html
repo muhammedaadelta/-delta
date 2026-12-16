@@ -1,26 +1,46 @@
+
+delta_index_final.txt
+100‎%‎
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#1D4ED8" />
+  <meta name="theme-color" content="#0B1120" />
   <title>مساعد الدعم الفني | شركة دلتا</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
   <style>
-    * { font-family: 'Cairo', sans-serif; }
+    * { font-family: 'Cairo', 'Tahoma', sans-serif; }
     body {
-      background-color: #F4F6F8;
+      background-color: #F8FAFC;
       color: #0F172A;
       overflow-x: hidden;
     }
     .card-surface {
       background-color: #FFFFFF;
-      border: 1px solid #E2E8F0;
-      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+      border: 1px solid rgba(15, 23, 42, 0.07);
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03), 0 4px 12px rgba(15, 23, 42, 0.02);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .card-surface:hover {
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+    }
+    .exec-sidebar {
+      background: linear-gradient(180deg, #0B1120 0%, #0F172A 100%);
+      color: #F8FAFC;
+      box-shadow: 0 10px 30px rgba(11, 17, 32, 0.16);
+    }
+    .modal-enter {
+      animation: modalPop 0.18s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes modalPop {
+      from { opacity: 0; transform: scale(0.97) translateY(6px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
     }
     @keyframes fadeOutSplash {
       0% { opacity: 1; }
@@ -39,35 +59,92 @@
 <body class="min-h-screen flex flex-col">
 
   <!-- Splash Screen -->
-  <div id="splashScreen" class="splash-animate fixed inset-0 z-50 bg-[#0F172A] text-white flex flex-col items-center justify-center p-6 text-center select-none">
-    <div class="w-24 h-24 rounded-3xl bg-[#1D4ED8] flex items-center justify-center shadow-2xl mb-6 border border-blue-400/30">
-      <svg class="w-12 h-12 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
-        <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-      </svg>
+  <div id="splashScreen" class="splash-animate fixed inset-0 z-50 bg-[#0B1120] text-white flex flex-col items-center justify-center p-6 text-center select-none">
+    <div class="w-64 sm:w-72 mb-4 text-white">
+      <svg viewBox="0 0 360 175" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
+  <defs>
+    <linearGradient id="deltaRedGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FF2A2A"/>
+      <stop offset="50%" stop-color="#DC2626"/>
+      <stop offset="100%" stop-color="#991B1B"/>
+    </linearGradient>
+    <filter id="deltaShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#000000" flood-opacity="0.35"/>
+    </filter>
+  </defs>
+  <g filter="url(#deltaShadow)">
+    <!-- Segmented Pyramid Peak -->
+    <polygon points="180,10 144,34 216,34" fill="url(#deltaRedGrad)"/>
+    <polygon points="136,40 224,40 242,52 118,52" fill="url(#deltaRedGrad)"/>
+    <polygon points="110,58 250,58 268,70 92,70" fill="url(#deltaRedGrad)"/>
+    <!-- Geometric DELTA Letters -->
+    <!-- D -->
+    <path d="M40,78 H76 C92,78 100,87 100,102 C100,117 92,126 76,126 H40 Z M55,90 V114 H74 C82,114 85,109 85,102 C85,95 82,90 74,90 Z" fill="url(#deltaRedGrad)"/>
+    <!-- E (3 horizontal bars) -->
+    <rect x="108" y="78" width="46" height="11" rx="2" fill="url(#deltaRedGrad)"/>
+    <rect x="108" y="96" width="42" height="11" rx="2" fill="url(#deltaRedGrad)"/>
+    <rect x="108" y="115" width="46" height="11" rx="2" fill="url(#deltaRedGrad)"/>
+    <!-- L -->
+    <path d="M162,78 H177 V114 H206 V126 H162 Z" fill="url(#deltaRedGrad)"/>
+    <!-- T -->
+    <path d="M204,78 H254 V90 H236.5 V126 H221.5 V90 H204 Z" fill="url(#deltaRedGrad)"/>
+    <!-- A -->
+    <path d="M282,78 H298 L322,126 H305 L300,115 H280 L275,126 H258 Z M290,93 L284,105 H296 Z" fill="url(#deltaRedGrad)"/>
+  </g>
+  <text x="180" y="154" text-anchor="middle" fill="currentColor" font-family="Cairo, Arial, sans-serif" font-weight="800" font-size="16.5" letter-spacing="2.2">MECHANICAL ENGINEERING</text>
+</svg>
     </div>
-    <span class="px-3.5 py-1 rounded-full bg-blue-500/20 border border-blue-400/30 text-blue-200 text-xs font-extrabold tracking-wide mb-3">شركة دلتا الصناعية</span>
-    <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight mb-3 leading-snug">مساعدك الذكي لقسم الدعم الفني في شركة دلتا</h1>
-    <p class="text-slate-300 text-sm sm:text-base font-semibold">إدارة الماكينات • الصيانة الميدانية • قطع الغيار</p>
+    <span class="px-3.5 py-1 rounded-full bg-red-500/15 border border-red-400/30 text-red-200 text-xs font-extrabold tracking-wide mb-3">منظومة الدعم الفني والصيانة الصناعية</span>
+    <h1 class="text-xl sm:text-3xl font-extrabold tracking-tight mb-2 leading-snug">مساعدك الذكي لقسم الدعم الفني — شركة دلتا</h1>
+    <p class="text-slate-400 text-xs sm:text-sm font-semibold">إدارة الماكينات • الصيانة الميدانية • قطع الغيار والمرتجعات</p>
   </div>
 
   <!-- Login Auth Gate -->
-  <div id="authGate" class="fixed inset-0 z-40 bg-slate-900/95 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
-    <div class="bg-white rounded-3xl shadow-2xl border border-slate-200 w-full max-w-md p-6 sm:p-8 space-y-5 my-auto">
-      <div class="text-center space-y-2">
-        <div class="w-14 h-14 rounded-2xl bg-[#1D4ED8] text-white flex items-center justify-center mx-auto shadow-md">
-          <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
-          </svg>
+  <div id="authGate" class="fixed inset-0 z-40 bg-[#0B1120]/95 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white rounded-3xl shadow-2xl border border-slate-200/80 w-full max-w-md p-6 sm:p-8 space-y-5 my-auto relative overflow-hidden">
+      <div class="text-center space-y-2 relative">
+        <div class="w-48 h-24 mx-auto text-[#0B1120] bg-[#0B1120] rounded-2xl p-2.5 shadow-md flex items-center justify-center">
+          <div class="w-full h-full text-white"><svg viewBox="0 0 360 175" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
+  <defs>
+    <linearGradient id="deltaRedGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FF2A2A"/>
+      <stop offset="50%" stop-color="#DC2626"/>
+      <stop offset="100%" stop-color="#991B1B"/>
+    </linearGradient>
+    <filter id="deltaShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#000000" flood-opacity="0.35"/>
+    </filter>
+  </defs>
+  <g filter="url(#deltaShadow)">
+    <!-- Segmented Pyramid Peak -->
+    <polygon points="180,10 144,34 216,34" fill="url(#deltaRedGrad)"/>
+    <polygon points="136,40 224,40 242,52 118,52" fill="url(#deltaRedGrad)"/>
+    <polygon points="110,58 250,58 268,70 92,70" fill="url(#deltaRedGrad)"/>
+    <!-- Geometric DELTA Letters -->
+    <!-- D -->
+    <path d="M40,78 H76 C92,78 100,87 100,102 C100,117 92,126 76,126 H40 Z M55,90 V114 H74 C82,114 85,109 85,102 C85,95 82,90 74,90 Z" fill="url(#deltaRedGrad)"/>
+    <!-- E (3 horizontal bars) -->
+    <rect x="108" y="78" width="46" height="11" rx="2" fill="url(#deltaRedGrad)"/>
+    <rect x="108" y="96" width="42" height="11" rx="2" fill="url(#deltaRedGrad)"/>
+    <rect x="108" y="115" width="46" height="11" rx="2" fill="url(#deltaRedGrad)"/>
+    <!-- L -->
+    <path d="M162,78 H177 V114 H206 V126 H162 Z" fill="url(#deltaRedGrad)"/>
+    <!-- T -->
+    <path d="M204,78 H254 V90 H236.5 V126 H221.5 V90 H204 Z" fill="url(#deltaRedGrad)"/>
+    <!-- A -->
+    <path d="M282,78 H298 L322,126 H305 L300,115 H280 L275,126 H258 Z M290,93 L284,105 H296 Z" fill="url(#deltaRedGrad)"/>
+  </g>
+  <text x="180" y="154" text-anchor="middle" fill="currentColor" font-family="Cairo, Arial, sans-serif" font-weight="800" font-size="16.5" letter-spacing="2.2">MECHANICAL ENGINEERING</text>
+</svg></div>
         </div>
-        <h2 class="text-xl font-extrabold text-[#0F172A]">تسجيل الدخول للنظام</h2>
-        <p class="text-xs text-slate-500 font-semibold">مساعدك الذكي لقسم الدعم الفني في شركة دلتا</p>
+        <h2 class="text-xl font-extrabold text-[#0F172A] pt-1">تسجيل الدخول للنظام</h2>
+        <p class="text-xs text-slate-500 font-semibold">نظام الدعم الفني وإدارة الصيانة • شركة دلتا</p>
       </div>
 
       <form onsubmit="handleLoginSubmit(event)" class="space-y-4">
         <div>
           <label class="block text-xs font-extrabold text-slate-700 mb-1.5">المستوى الوظيفي</label>
-          <select id="loginRoleSelect" onchange="updateLoginFieldsVisibility()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-bold text-[#0F172A] focus:outline-none focus:border-[#1D4ED8]">
+          <select id="loginRoleSelect" onchange="updateLoginFieldsVisibility()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-bold text-[#0F172A] focus:outline-none focus:border-[#DC2626]">
             <option value="technician">المستوى الأول: فني الصيانة</option>
             <option value="supervisor">المستوى الثاني: مشرف فني</option>
             <option value="manager">المستوى الثالث: مسؤول الدعم الفني / المدير العام</option>
@@ -76,64 +153,103 @@
 
         <!-- User Name Field -->
         <div id="loginUserNameWrapper">
-          <label class="block text-xs font-extrabold text-slate-700 mb-1.5">الاسم الكامل (يُحفظ لمرة واحدة لتوثيق أعمالك) *</label>
+          <label class="block text-xs font-extrabold text-slate-700 mb-1.5">الاسم الكامل (يُحفظ لتوثيق أعمالك) *</label>
           <input type="text" id="loginUserNameInput" placeholder="مثال: م. أحمد الدالاتي"
-            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-bold focus:outline-none focus:border-[#1D4ED8]" />
+            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-bold focus:outline-none focus:border-[#DC2626]" />
         </div>
 
         <!-- One-time Team Passcode (0123) -->
         <div id="teamPasscodeWrapper">
           <label class="block text-xs font-extrabold text-slate-700 mb-1.5">رمز الفريق السري (يُطلب لمرة واحدة لتفعيل المزامنة) *</label>
           <input type="password" id="teamPasscodeInput" inputmode="numeric" placeholder="أدخل رمز تفعيل الفريق..."
-            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-bold focus:outline-none focus:border-[#1D4ED8]" />
+            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-bold focus:outline-none focus:border-[#DC2626]" />
         </div>
 
         <div>
           <label class="block text-xs font-extrabold text-slate-700 mb-1.5">كلمة المرور الخاصة بالمستوى</label>
           <input type="password" id="loginPasswordInput" required autocomplete="current-password" placeholder="أدخل كلمة المرور..."
-            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-bold focus:outline-none focus:border-[#1D4ED8]" />
+            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-bold focus:outline-none focus:border-[#DC2626]" />
         </div>
 
         <div id="loginErrorMsg" class="hidden p-2.5 rounded-xl bg-rose-50 border border-rose-200 text-[#B91C1C] text-xs font-bold text-center">
           بيانات الدخول غير صحيحة
         </div>
 
-        <button type="submit" class="w-full py-3 rounded-xl bg-[#1D4ED8] hover:bg-blue-800 text-white text-sm font-extrabold shadow-md transition">
-          دخول إلى النظام
+        <button type="submit" class="w-full py-3 rounded-xl bg-[#DC2626] hover:bg-[#B91C1C] text-white text-sm font-extrabold shadow-md transition flex items-center justify-center gap-2">
+          <i data-lucide="log-in" class="w-4 h-4"></i>
+          <span>دخول إلى النظام</span>
         </button>
       </form>
     </div>
   </div>
 
   <!-- Top Header -->
-  <header class="sticky top-0 z-30 bg-white border-b border-slate-200 px-3 sm:px-6 py-2.5">
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200/80 px-3 sm:px-6 py-2.5">
     <div class="max-w-[1440px] mx-auto flex flex-wrap items-center justify-between gap-2">
       <!-- Brand & Active User/Role Badge -->
       <div class="flex items-center gap-2.5">
-        <button type="button" onclick="navigate('dashboard')" class="flex items-center gap-2.5 text-right focus:outline-none">
-          <div class="w-10 h-10 rounded-xl bg-[#1D4ED8] text-white flex items-center justify-center font-extrabold shadow-sm shrink-0">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M11 4a2 2 0 114 0v1a1 1 0 001 1h3a1 1 0 011 1v3a1 1 0 01-1 1h-1a2 2 0 100 4h1a1 1 0 011 1v3a1 1 0 01-1 1h-3a1 1 0 01-1-1v-1a2 2 0 10-4 0v1a1 1 0 01-1 1H7a1 1 0 01-1-1v-3a1 1 0 00-1-1H4a2 2 0 110-4h1a1 1 0 001-1V7a1 1 0 011-1h3a1 1 0 001-1V4z" />
-            </svg>
-          </div>
-          <div>
-            <div class="text-sm sm:text-base font-extrabold text-[#0F172A] leading-tight">دعم دلتا الفني</div>
-            <div class="flex items-center gap-1.5 text-[11px] text-slate-500 font-semibold">
-              <span id="syncStatusDot" class="w-2 h-2 rounded-full bg-emerald-500 inline-block"></span>
-              <span id="syncStatusText">وضع العمل المحلي الفوري</span>
-            </div>
+        <button type="button" onclick="navigate('dashboard')" class="flex items-center gap-2.5 text-right focus:outline-none lg:hidden">
+          <div class="w-16 h-10 rounded-xl bg-[#0B1120] text-white p-1 flex items-center justify-center shadow-sm shrink-0">
+            <svg viewBox="0 0 360 175" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
+  <defs>
+    <linearGradient id="deltaRedGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FF2A2A"/>
+      <stop offset="50%" stop-color="#DC2626"/>
+      <stop offset="100%" stop-color="#991B1B"/>
+    </linearGradient>
+    <filter id="deltaShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#000000" flood-opacity="0.35"/>
+    </filter>
+  </defs>
+  <g filter="url(#deltaShadow)">
+    <!-- Segmented Pyramid Peak -->
+    <polygon points="180,10 144,34 216,34" fill="url(#deltaRedGrad)"/>
+    <polygon points="136,40 224,40 242,52 118,52" fill="url(#deltaRedGrad)"/>
+    <polygon points="110,58 250,58 268,70 92,70" fill="url(#deltaRedGrad)"/>
+    <!-- Geometric DELTA Letters -->
+    <!-- D -->
+    <path d="M40,78 H76 C92,78 100,87 100,102 C100,117 92,126 76,126 H40 Z M55,90 V114 H74 C82,114 85,109 85,102 C85,95 82,90 74,90 Z" fill="url(#deltaRedGrad)"/>
+    <!-- E (3 horizontal bars) -->
+    <rect x="108" y="78" width="46" height="11" rx="2" fill="url(#deltaRedGrad)"/>
+    <rect x="108" y="96" width="42" height="11" rx="2" fill="url(#deltaRedGrad)"/>
+    <rect x="108" y="115" width="46" height="11" rx="2" fill="url(#deltaRedGrad)"/>
+    <!-- L -->
+    <path d="M162,78 H177 V114 H206 V126 H162 Z" fill="url(#deltaRedGrad)"/>
+    <!-- T -->
+    <path d="M204,78 H254 V90 H236.5 V126 H221.5 V90 H204 Z" fill="url(#deltaRedGrad)"/>
+    <!-- A -->
+    <path d="M282,78 H298 L322,126 H305 L300,115 H280 L275,126 H258 Z M290,93 L284,105 H296 Z" fill="url(#deltaRedGrad)"/>
+  </g>
+  <text x="180" y="154" text-anchor="middle" fill="currentColor" font-family="Cairo, Arial, sans-serif" font-weight="800" font-size="16.5" letter-spacing="2.2">MECHANICAL ENGINEERING</text>
+</svg>
           </div>
         </button>
 
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="text-sm sm:text-base font-extrabold text-[#0F172A] leading-tight">دلتا | الدعم الفني</span>
+            <span id="offlineNetworkPill" class="hidden items-center gap-1 px-2.5 py-0.5 rounded-full bg-amber-100 border border-amber-300 text-[#B45309] text-[11px] font-extrabold">
+              <i data-lucide="wifi-off" class="w-3 h-3"></i>
+              <span>وضع أوفلاين — البيانات محفوظة محلياً</span>
+            </span>
+          </div>
+          <div class="flex items-center gap-1.5 text-[11px] text-slate-500 font-semibold mt-0.5">
+            <span id="syncStatusDot" class="w-2 h-2 rounded-full bg-emerald-500 inline-block"></span>
+            <span id="syncStatusText">وضع العمل المحلي الفوري</span>
+          </div>
+        </div>
+
         <!-- Current User & Role Pill + Edit Name + Logout -->
-        <div class="flex items-center gap-1.5 mr-1 sm:mr-2 bg-slate-100 rounded-xl px-2.5 py-1 border border-slate-200">
-          <span id="activeRoleBadge" class="text-[11px] sm:text-xs font-extrabold text-[#1D4ED8]">-</span>
+        <div class="flex items-center gap-1.5 mr-1 sm:mr-2 bg-slate-100/90 rounded-xl px-2.5 py-1 border border-slate-200/80">
+          <i data-lucide="user-check" class="w-3.5 h-3.5 text-[#0F172A] hidden sm:inline"></i>
+          <span id="activeRoleBadge" class="text-[11px] sm:text-xs font-extrabold text-[#0F172A]">-</span>
           <button type="button" onclick="openChangeUserNameModal()" title="تعديل الاسم المسجل" class="text-[11px] font-bold text-slate-600 hover:text-[#1D4ED8] px-1.5 py-0.5 rounded-lg hover:bg-white transition">
             تعديل الاسم
           </button>
           <span class="text-slate-300">|</span>
-          <button type="button" onclick="logoutSession()" title="تبديل المستخدم / خروج" class="text-[11px] font-bold text-slate-500 hover:text-[#B91C1C] px-1.5 py-0.5 rounded-lg hover:bg-white transition">
-            خروج
+          <button type="button" onclick="logoutSession()" title="تبديل المستخدم / خروج" class="inline-flex items-center gap-1 text-[11px] font-bold text-slate-500 hover:text-[#DC2626] px-1.5 py-0.5 rounded-lg hover:bg-white transition">
+            <i data-lucide="log-out" class="w-3 h-3"></i>
+            <span>خروج</span>
           </button>
         </div>
       </div>
@@ -141,89 +257,76 @@
       <!-- Quick Actions -->
       <div class="flex items-center gap-1.5 sm:gap-2 relative flex-wrap">
         <!-- PWA Install App Button -->
-        <button type="button" id="pwaInstallBtn" onclick="triggerPwaInstall()" class="hidden inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-extrabold shadow-sm transition min-h-[40px]">
+        <button type="button" id="pwaInstallBtn" onclick="triggerPwaInstall()" class="hidden inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#0B1120] hover:bg-slate-800 text-white text-xs font-extrabold shadow-sm transition min-h-[40px]">
+          <i data-lucide="smartphone" class="w-4 h-4 text-red-400"></i>
           <span>تثبيت التطبيق</span>
         </button>
 
         <!-- Technician: Temporary Maintenance Report Icon -->
-        <button type="button" id="techTempReportBtn" onclick="openTempReportModal()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-300 text-xs sm:text-sm font-bold transition min-h-[40px]">
-          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-          </svg>
+        <button type="button" id="techTempReportBtn" onclick="openTempReportModal()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-900 border border-indigo-200 text-xs sm:text-sm font-bold transition min-h-[40px]">
+          <i data-lucide="file-plus-2" class="w-4 h-4 shrink-0 text-indigo-600"></i>
           <span>ملف صيانة مؤقت</span>
         </button>
 
         <!-- Supervisor & Manager: Pending Notes Notification Icon -->
-        <button type="button" id="pendingNotesBtn" onclick="navigate('pending_reports')" class="hidden relative inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-[#B91C1C] border border-rose-300 text-xs sm:text-sm font-bold transition min-h-[40px]">
-          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
-          </svg>
+        <button type="button" id="pendingNotesBtn" onclick="navigate('pending_reports')" class="hidden relative inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-[#B91C1C] border border-rose-200 text-xs sm:text-sm font-bold transition min-h-[40px]">
+          <i data-lucide="bell-ring" class="w-4 h-4 shrink-0"></i>
           <span>ملاحظات الفنيين</span>
-          <span id="pendingNotesBadge" class="hidden px-2 py-0.5 text-[11px] font-extrabold rounded-full bg-[#B91C1C] text-white">0</span>
+          <span id="pendingNotesBadge" class="hidden px-2 py-0.5 text-[11px] font-extrabold rounded-full bg-[#DC2626] text-white">0</span>
         </button>
 
         <!-- Team Group Chat Button -->
-        <button type="button" id="teamChatBtn" onclick="openTeamChatModal()" class="relative inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-300 text-xs sm:text-sm font-bold transition min-h-[40px]">
-          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
-          </svg>
+        <button type="button" id="teamChatBtn" onclick="openTeamChatModal()" class="relative inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-900 border border-sky-200 text-xs sm:text-sm font-bold transition min-h-[40px]">
+          <i data-lucide="messages-square" class="w-4 h-4 shrink-0 text-sky-600"></i>
           <span class="hidden sm:inline">محادثة الفريق</span>
-          <span id="chatUnreadBadge" class="hidden px-1.5 py-0.5 text-[10px] font-extrabold rounded-full bg-[#1D4ED8] text-white">0</span>
-          <span id="chatMentionBadge" class="hidden px-1.5 py-0.5 text-[10px] font-extrabold rounded-full bg-[#B91C1C] text-white animate-pulse">@</span>
+          <span id="chatUnreadBadge" class="hidden px-1.5 py-0.5 text-[10px] font-extrabold rounded-full bg-[#0F172A] text-white">0</span>
+          <span id="chatMentionBadge" class="hidden px-1.5 py-0.5 text-[10px] font-extrabold rounded-full bg-[#DC2626] text-white animate-pulse">@</span>
         </button>
 
         <!-- Smart Solutions -->
-        <button type="button" onclick="openSolutionsModal()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-[#92400E] border border-amber-300 text-xs sm:text-sm font-bold transition min-h-[40px]">
-          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
-          </svg>
+        <button type="button" onclick="openSolutionsModal()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-[#92400E] border border-amber-200 text-xs sm:text-sm font-bold transition min-h-[40px]">
+          <i data-lucide="lightbulb" class="w-4 h-4 shrink-0 text-amber-600"></i>
           <span class="hidden sm:inline">نظام الحلول</span>
         </button>
 
         <!-- Manager Only: Passwords Settings Icon -->
-        <button type="button" id="managerPasswordsBtn" onclick="openPasswordsModal()" title="إدارة كلمات المرور" class="hidden inline-flex items-center justify-center w-10 h-10 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 transition">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z" />
-          </svg>
+        <button type="button" id="managerPasswordsBtn" onclick="openPasswordsModal()" title="إدارة كلمات المرور" class="hidden inline-flex items-center justify-center w-10 h-10 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 transition">
+          <i data-lucide="key-round" class="w-4 h-4"></i>
         </button>
 
         <!-- Monthly Excel (Supervisor & Manager) -->
         <button type="button" id="headerExcelBtn" onclick="openMonthlyReportModal()" class="hidden md:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-[#15803D] border border-emerald-200 text-xs sm:text-sm font-bold transition min-h-[40px]">
-          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-          </svg>
+          <i data-lucide="file-spreadsheet" class="w-4 h-4 shrink-0"></i>
           <span>تقارير Excel</span>
         </button>
 
         <!-- Quick Add Menu (Supervisor & Manager) -->
         <div class="relative" id="quickAddWrapper">
-          <button type="button" id="quickAddBtn" onclick="toggleQuickAddMenu(event)" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#1D4ED8] hover:bg-blue-800 text-white text-xs sm:text-sm font-bold shadow-sm transition min-h-[40px]">
-            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
-            </svg>
+          <button type="button" id="quickAddBtn" onclick="toggleQuickAddMenu(event)" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#DC2626] hover:bg-[#B91C1C] text-white text-xs sm:text-sm font-bold shadow-sm transition min-h-[40px]">
+            <i data-lucide="plus" class="w-4 h-4 shrink-0"></i>
             <span>إضافة جديد</span>
           </button>
 
           <div id="quickAddMenu" class="hidden absolute left-0 mt-2 w-64 bg-white rounded-2xl shadow-xl border border-slate-200 py-1.5 z-40 text-right">
-            <button type="button" onclick="closeQuickAddMenu(); openNewCustomerModal();" class="w-full px-4 py-2.5 text-xs sm:text-sm font-bold text-slate-700 hover:bg-blue-50 hover:text-[#1D4ED8] flex items-center justify-between">
-              <span>عميل وماكينة جديدة</span>
+            <button type="button" onclick="closeQuickAddMenu(); openNewCustomerModal();" class="w-full px-4 py-2.5 text-xs sm:text-sm font-bold text-slate-700 hover:bg-slate-50 hover:text-[#0F172A] flex items-center justify-between">
+              <span class="flex items-center gap-2"><i data-lucide="building-2" class="w-4 h-4 text-slate-500"></i> عميل وماكينة جديدة</span>
               <span class="text-[11px] text-slate-400">CRUD</span>
             </button>
-            <button type="button" onclick="closeQuickAddMenu(); openNewTicketModal();" class="w-full px-4 py-2.5 text-xs sm:text-sm font-bold text-slate-700 hover:bg-blue-50 hover:text-[#1D4ED8] flex items-center justify-between">
-              <span>تذكرة صيانة جديدة</span>
+            <button type="button" onclick="closeQuickAddMenu(); openNewTicketModal();" class="w-full px-4 py-2.5 text-xs sm:text-sm font-bold text-slate-700 hover:bg-slate-50 hover:text-[#0F172A] flex items-center justify-between">
+              <span class="flex items-center gap-2"><i data-lucide="wrench" class="w-4 h-4 text-red-600"></i> تذكرة صيانة جديدة</span>
               <span class="text-[11px] font-mono text-slate-400">MNT</span>
             </button>
-            <button type="button" onclick="closeQuickAddMenu(); openNewShipmentModal('شحن خارجي');" class="w-full px-4 py-2.5 text-xs sm:text-sm font-bold text-slate-700 hover:bg-blue-50 hover:text-[#1D4ED8] flex items-center justify-between">
-              <span>شحنة قطع خارجية</span>
+            <button type="button" onclick="closeQuickAddMenu(); openNewShipmentModal('شحن خارجي');" class="w-full px-4 py-2.5 text-xs sm:text-sm font-bold text-slate-700 hover:bg-slate-50 hover:text-[#0F172A] flex items-center justify-between">
+              <span class="flex items-center gap-2"><i data-lucide="truck" class="w-4 h-4 text-sky-600"></i> شحنة قطع خارجية</span>
               <span class="text-[11px] font-mono text-slate-400">SHP</span>
             </button>
             <button type="button" onclick="closeQuickAddMenu(); openNewShipmentModal('تسليم باليد');" class="w-full px-4 py-2.5 text-xs sm:text-sm font-bold text-slate-700 hover:bg-purple-50 hover:text-purple-800 flex items-center justify-between">
-              <span>تسليم قطعة باليد للعميل</span>
+              <span class="flex items-center gap-2"><i data-lucide="hand-helping" class="w-4 h-4 text-purple-600"></i> تسليم قطعة باليد للعميل</span>
               <span class="text-[11px] font-mono text-purple-500">HND</span>
             </button>
             <div class="my-1 border-t border-slate-100"></div>
             <button type="button" onclick="closeQuickAddMenu(); openMonthlyReportModal();" class="w-full px-4 py-2.5 text-xs sm:text-sm font-bold text-[#15803D] hover:bg-emerald-50 flex items-center justify-between">
-              <span>تصدير تقارير Excel</span>
+              <span class="flex items-center gap-2"><i data-lucide="download" class="w-4 h-4"></i> تصدير تقارير Excel</span>
               <span class="text-[11px]">XLSX</span>
             </button>
           </div>
@@ -232,43 +335,89 @@
     </div>
   </header>
 
-  <!-- Main Shell: Sidebar (Desktop) + Content + Bottom Bar (Mobile) -->
+  <!-- Main Shell: Executive Dark Sidebar (Desktop) + Content + Bottom Bar (Mobile) -->
   <div class="flex-1 max-w-[1440px] w-full mx-auto flex gap-5 px-3 sm:px-6 pt-4 pb-24 lg:pb-8">
-    <!-- Desktop Sidebar -->
+    <!-- Desktop Executive Sidebar -->
     <aside class="hidden lg:flex lg:flex-col lg:w-64 shrink-0 space-y-4">
-      <nav class="card-surface rounded-2xl p-2.5 space-y-1 sticky top-20" id="desktopNav"></nav>
-
-      <!-- Cloud Sync, 1MB Daily Storage Meter & Backup Card (Manager Only) -->
-      <div id="sidebarBackupCard" class="card-surface rounded-2xl p-4 space-y-3">
-        <div class="flex items-center justify-between">
-          <span class="text-xs font-extrabold text-[#0F172A]">المزامنة والسعة اليومية</span>
-          <span id="cloudBadge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">محلي</span>
-        </div>
-
-        <!-- 1MB Daily Storage Meter -->
-        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
-          <div class="flex items-center justify-between text-[11px] font-bold">
-            <span class="text-slate-600">حجم البيانات الفعلي:</span>
-            <span id="storageSizeText" class="font-mono text-[#0F172A]">0 KB / 1024 KB</span>
+      <div class="exec-sidebar rounded-2xl p-3.5 space-y-3 sticky top-20">
+        <!-- Official Delta Logo Header -->
+        <div class="px-2 py-2 border-b border-slate-800/90 flex flex-col items-center">
+          <div class="w-44 h-20 text-white">
+            <svg viewBox="0 0 360 175" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
+  <defs>
+    <linearGradient id="deltaRedGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FF2A2A"/>
+      <stop offset="50%" stop-color="#DC2626"/>
+      <stop offset="100%" stop-color="#991B1B"/>
+    </linearGradient>
+    <filter id="deltaShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#000000" flood-opacity="0.35"/>
+    </filter>
+  </defs>
+  <g filter="url(#deltaShadow)">
+    <!-- Segmented Pyramid Peak -->
+    <polygon points="180,10 144,34 216,34" fill="url(#deltaRedGrad)"/>
+    <polygon points="136,40 224,40 242,52 118,52" fill="url(#deltaRedGrad)"/>
+    <polygon points="110,58 250,58 268,70 92,70" fill="url(#deltaRedGrad)"/>
+    <!-- Geometric DELTA Letters -->
+    <!-- D -->
+    <path d="M40,78 H76 C92,78 100,87 100,102 C100,117 92,126 76,126 H40 Z M55,90 V114 H74 C82,114 85,109 85,102 C85,95 82,90 74,90 Z" fill="url(#deltaRedGrad)"/>
+    <!-- E (3 horizontal bars) -->
+    <rect x="108" y="78" width="46" height="11" rx="2" fill="url(#deltaRedGrad)"/>
+    <rect x="108" y="96" width="42" height="11" rx="2" fill="url(#deltaRedGrad)"/>
+    <rect x="108" y="115" width="46" height="11" rx="2" fill="url(#deltaRedGrad)"/>
+    <!-- L -->
+    <path d="M162,78 H177 V114 H206 V126 H162 Z" fill="url(#deltaRedGrad)"/>
+    <!-- T -->
+    <path d="M204,78 H254 V90 H236.5 V126 H221.5 V90 H204 Z" fill="url(#deltaRedGrad)"/>
+    <!-- A -->
+    <path d="M282,78 H298 L322,126 H305 L300,115 H280 L275,126 H258 Z M290,93 L284,105 H296 Z" fill="url(#deltaRedGrad)"/>
+  </g>
+  <text x="180" y="154" text-anchor="middle" fill="currentColor" font-family="Cairo, Arial, sans-serif" font-weight="800" font-size="16.5" letter-spacing="2.2">MECHANICAL ENGINEERING</text>
+</svg>
           </div>
-          <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
-            <div id="storageSizeBar" class="h-full bg-[#1D4ED8] transition-all" style="width: 5%"></div>
-          </div>
-          <div class="text-[10px] text-slate-400">الحد اليومي 1MB يتجدد كل 24 ساعة</div>
         </div>
 
-        <div class="grid grid-cols-2 gap-2">
-          <button type="button" onclick="exportJsonBackup()" class="px-2.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold transition">
-            حفظ JSON
-          </button>
-          <button type="button" onclick="document.getElementById('jsonRestoreInput').click()" class="px-2.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold transition">
-            استعادة JSON
+        <nav class="space-y-1" id="desktopNav"></nav>
+
+        <!-- Cloud Sync, 1MB Daily Storage Meter & Backup Card (Manager Only) -->
+        <div id="sidebarBackupCard" class="pt-3 border-t border-slate-800/90 space-y-3">
+          <div class="flex items-center justify-between px-1">
+            <span class="text-xs font-extrabold text-slate-200 flex items-center gap-1.5">
+              <i data-lucide="database" class="w-3.5 h-3.5 text-red-400"></i>
+              <span>المزامنة والسعة</span>
+            </span>
+            <span id="cloudBadge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700">محلي</span>
+          </div>
+
+          <!-- 1MB Daily Storage Meter -->
+          <div class="p-2.5 rounded-xl bg-slate-900/90 border border-slate-800 space-y-1.5">
+            <div class="flex items-center justify-between text-[11px] font-bold">
+              <span class="text-slate-400">الحجم الفعلي:</span>
+              <span id="storageSizeText" class="font-mono text-slate-200">0 KB / 1024 KB</span>
+            </div>
+            <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+              <div id="storageSizeBar" class="h-full bg-emerald-500 transition-all" style="width: 5%"></div>
+            </div>
+            <div class="text-[10px] text-slate-500">الحد اليومي 1MB يتجدد كل 24 ساعة</div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" onclick="exportJsonBackup()" class="px-2.5 py-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-slate-200 text-xs font-bold transition flex items-center justify-center gap-1">
+              <i data-lucide="download" class="w-3.5 h-3.5"></i>
+              <span>حفظ JSON</span>
+            </button>
+            <button type="button" onclick="document.getElementById('jsonRestoreInput').click()" class="px-2.5 py-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-slate-200 text-xs font-bold transition flex items-center justify-center gap-1">
+              <i data-lucide="upload" class="w-3.5 h-3.5"></i>
+              <span>استعادة</span>
+            </button>
+          </div>
+          <input type="file" id="jsonRestoreInput" accept=".json,application/json" class="hidden" onchange="importJsonBackup(event)" />
+          <button type="button" id="sidebarCloudBtn" onclick="openCloudSyncModal()" class="w-full px-3 py-2 rounded-xl bg-[#DC2626] hover:bg-[#B91C1C] text-white text-xs font-bold transition flex items-center justify-center gap-1.5">
+            <i data-lucide="cloud" class="w-3.5 h-3.5"></i>
+            <span>إعداد المزامنة السحابية</span>
           </button>
         </div>
-        <input type="file" id="jsonRestoreInput" accept=".json,application/json" class="hidden" onchange="importJsonBackup(event)" />
-        <button type="button" id="sidebarCloudBtn" onclick="openCloudSyncModal()" class="w-full px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition">
-          إعداد المزامنة السحابية (Firebase)
-        </button>
       </div>
     </aside>
 
@@ -281,7 +430,7 @@
 
   <!-- Generic Modal Container -->
   <div id="modalBackdrop" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-[1px] flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
-    <div id="modalDialog" class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-2xl max-h-[90vh] flex flex-col overflow-hidden my-auto">
+    <div id="modalDialog" class="modal-enter bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-2xl max-h-[90vh] flex flex-col overflow-hidden my-auto">
       <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between gap-3 bg-slate-50/70">
         <h3 id="modalTitle" class="text-base sm:text-lg font-extrabold text-[#0F172A]"></h3>
         <button type="button" onclick="closeModal()" class="w-9 h-9 rounded-xl bg-white hover:bg-slate-100 border border-slate-200 text-slate-600 flex items-center justify-center font-bold">✕</button>
@@ -896,6 +1045,7 @@
           }
         }, 3000);
         sessionStorage.setItem(SESSION_ROLE_KEY, selectedRole);
+        try { localStorage.setItem(SESSION_ROLE_KEY, selectedRole); } catch (_) {}
         errBox.classList.add('hidden');
         document.getElementById('loginPasswordInput').value = '';
         document.getElementById('authGate').classList.add('hidden');
@@ -911,6 +1061,7 @@
     function logoutSession() {
       currentUserRole = null;
       sessionStorage.removeItem(SESSION_ROLE_KEY);
+      try { localStorage.removeItem(SESSION_ROLE_KEY); } catch (_) {}
       document.getElementById('loginPasswordInput').value = '';
       document.getElementById('loginErrorMsg').classList.add('hidden');
       updateLoginFieldsVisibility();
@@ -1015,7 +1166,7 @@
         .replace(/'/g, '&#39;');
     }
 
-    // Annual auto-reset sequence counter
+    // Annual auto-reset sequence counter + collision guard across synced devices
     function nextSequentialCode(prefix, counterKey) {
       const currentYear = new Date().getFullYear();
       if (!state.sequenceCounters.year || state.sequenceCounters.year !== currentYear) {
@@ -1027,7 +1178,22 @@
           tempReport: 0
         };
       }
-      const nextNum = (state.sequenceCounters[counterKey] || 0) + 1;
+      let maxExisting = state.sequenceCounters[counterKey] || 0;
+      const yearPrefix = `${prefix}-${currentYear}-`;
+      const pools = [
+        ...(state.tickets || []),
+        ...(state.shipments || []),
+        ...(state.tempReports || [])
+      ];
+      pools.forEach(item => {
+        if (item && typeof item.id === 'string' && item.id.startsWith(yearPrefix)) {
+          const numPart = parseInt(item.id.slice(yearPrefix.length), 10);
+          if (!isNaN(numPart) && numPart > maxExisting) {
+            maxExisting = numPart;
+          }
+        }
+      });
+      const nextNum = maxExisting + 1;
       state.sequenceCounters[counterKey] = nextNum;
       return `${prefix}-${currentYear}-${String(nextNum).padStart(3, '0')}`;
     }
@@ -1534,9 +1700,45 @@
             <button onclick="window.print()" style="padding:8px 18px;background:#1d4ed8;color:#fff;border:none;border-radius:8px;font-family:Cairo;font-weight:bold;cursor:pointer;">طباعة / حفظ PDF</button>
           </div>
           <div class="header">
-            <div>
-              <div class="brand">شركة دلتا الصناعية</div>
-              <div class="sub">قسم الدعم الفني وخدمات ما بعد البيع</div>
+            <div style="display:flex;align-items:center;gap:14px;">
+              <div style="width:130px;height:64px;background:#0B1120;color:#fff;padding:6px 10px;border-radius:10px;">
+                <svg viewBox="0 0 360 175" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
+  <defs>
+    <linearGradient id="deltaRedGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FF2A2A"/>
+      <stop offset="50%" stop-color="#DC2626"/>
+      <stop offset="100%" stop-color="#991B1B"/>
+    </linearGradient>
+    <filter id="deltaShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#000000" flood-opacity="0.35"/>
+    </filter>
+  </defs>
+  <g filter="url(#deltaShadow)">
+    <!-- Segmented Pyramid Peak -->
+    <polygon points="180,10 144,34 216,34" fill="url(#deltaRedGrad)"/>
+    <polygon points="136,40 224,40 242,52 118,52" fill="url(#deltaRedGrad)"/>
+    <polygon points="110,58 250,58 268,70 92,70" fill="url(#deltaRedGrad)"/>
+    <!-- Geometric DELTA Letters -->
+    <!-- D -->
+    <path d="M40,78 H76 C92,78 100,87 100,102 C100,117 92,126 76,126 H40 Z M55,90 V114 H74 C82,114 85,109 85,102 C85,95 82,90 74,90 Z" fill="url(#deltaRedGrad)"/>
+    <!-- E (3 horizontal bars) -->
+    <rect x="108" y="78" width="46" height="11" rx="2" fill="url(#deltaRedGrad)"/>
+    <rect x="108" y="96" width="42" height="11" rx="2" fill="url(#deltaRedGrad)"/>
+    <rect x="108" y="115" width="46" height="11" rx="2" fill="url(#deltaRedGrad)"/>
+    <!-- L -->
+    <path d="M162,78 H177 V114 H206 V126 H162 Z" fill="url(#deltaRedGrad)"/>
+    <!-- T -->
+    <path d="M204,78 H254 V90 H236.5 V126 H221.5 V90 H204 Z" fill="url(#deltaRedGrad)"/>
+    <!-- A -->
+    <path d="M282,78 H298 L322,126 H305 L300,115 H280 L275,126 H258 Z M290,93 L284,105 H296 Z" fill="url(#deltaRedGrad)"/>
+  </g>
+  <text x="180" y="154" text-anchor="middle" fill="currentColor" font-family="Cairo, Arial, sans-serif" font-weight="800" font-size="16.5" letter-spacing="2.2">MECHANICAL ENGINEERING</text>
+</svg>
+              </div>
+              <div>
+                <div class="brand" style="color:#0B1120;">شركة دلتا للهندسة الميكانيكية</div>
+                <div class="sub">قسم الدعم الفني وخدمات ما بعد البيع</div>
+              </div>
             </div>
             <div style="text-align:left;font-size:13px;">
               <div><strong>رقم المستند:</strong> ${escapeHtml(docNumber)}</div>
@@ -1666,13 +1868,16 @@
     // =========================================================================
     // 6. TEMPORARY TECH REPORTS & 2-HOUR EDIT WINDOW LOGIC
     // =========================================================================
-    function getTempReportEditState(rep) {
+    let activeEditingTempReportId = null;
+
+    function getTempReportEditState(rep, allowGracePeriod = false) {
       if (!rep) return { canTechEdit: false, isCompleted: true, remainingText: 'مكتمل', expiringSoon: false };
       if (rep.forceLockedBySupervisor || rep.status === 'approved') {
         return { canTechEdit: false, isCompleted: true, remainingText: 'مغلق / موثق', expiringSoon: false };
       }
       const createdMs = new Date(rep.submittedAt).getTime();
-      const deadlineMs = createdMs + TWO_HOURS_MS;
+      const graceMs = allowGracePeriod ? (5 * 60 * 1000) : 0;
+      const deadlineMs = createdMs + TWO_HOURS_MS + graceMs;
       const remMs = deadlineMs - Date.now();
       if (remMs <= 0) {
         return { canTechEdit: false, isCompleted: true, remainingText: 'تقرير مكتمل', expiringSoon: false };
@@ -1714,7 +1919,8 @@
     function openTempReportModal(editReportId = null, prefillData = null) {
       const existing = editReportId ? state.tempReports.find(r => r.id === editReportId) : null;
       if (existing && currentUserRole === 'technician') {
-        const st = getTempReportEditState(existing);
+        const st = getTempReportEditState(existing, activeEditingTempReportId === editReportId);
+        if (st.canTechEdit) activeEditingTempReportId = editReportId;
         if (!st.canTechEdit) {
           return showToast('انتهت مهلة التعديل (ساعتان) وأصبح التقرير مكتملاً', 'error');
         }
@@ -2160,18 +2366,18 @@
     function getNavItemsForRole() {
       if (currentUserRole === 'technician') {
         return [
-          { id: 'tech_reports', label: 'تقاريري المؤقتة', shortLabel: 'تقاريري' },
-          { id: 'customers', label: 'العملاء والماكينات (مشاهدة)', shortLabel: 'العملاء' },
-          { id: 'tickets', label: 'سجل الصيانة (مشاهدة)', shortLabel: 'الصيانة' }
+          { id: 'tech_reports', label: 'تقاريري المؤقتة', shortLabel: 'تقاريري', icon: 'file-clock' },
+          { id: 'customers', label: 'العملاء والماكينات', shortLabel: 'العملاء', icon: 'users' },
+          { id: 'tickets', label: 'سجل الصيانة', shortLabel: 'الصيانة', icon: 'wrench' }
         ];
       }
       return [
-        { id: 'dashboard', label: 'لوحة المتابعة', shortLabel: 'المتابعة' },
-        { id: 'pending_reports', label: 'ملاحظات الفنيين', shortLabel: 'الملاحظات' },
-        { id: 'customers', label: 'العملاء والماكينات', shortLabel: 'العملاء' },
-        { id: 'commissioning', label: 'بانتظار التشغيل', shortLabel: 'التشغيل' },
-        { id: 'tickets', label: 'الصيانة والتواصل', shortLabel: 'الصيانة' },
-        { id: 'shipments', label: 'الشحنات والقطع', shortLabel: 'القطع' }
+        { id: 'dashboard', label: 'لوحة المتابعة', shortLabel: 'المتابعة', icon: 'layout-dashboard' },
+        { id: 'pending_reports', label: 'ملاحظات الفنيين', shortLabel: 'الملاحظات', icon: 'bell-ring' },
+        { id: 'customers', label: 'العملاء والماكينات', shortLabel: 'العملاء', icon: 'users' },
+        { id: 'commissioning', label: 'بانتظار التشغيل', shortLabel: 'التشغيل', icon: 'clock' },
+        { id: 'tickets', label: 'الصيانة والتواصل', shortLabel: 'الصيانة', icon: 'wrench' },
+        { id: 'shipments', label: 'الشحنات والقطع', shortLabel: 'القطع', icon: 'package-check' }
       ];
     }
 
@@ -2228,10 +2434,13 @@
           <button type="button" onclick="navigate('${item.id}')"
             class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-bold transition ${
               active
-                ? 'bg-[#EFF6FF] text-[#1D4ED8] border border-blue-200'
-                : 'text-slate-600 hover:bg-slate-50 hover:text-[#0F172A]'
+                ? 'bg-[#1E293B] text-white border-r-4 border-[#DC2626] shadow-sm'
+                : 'text-slate-300 hover:bg-slate-800/70 hover:text-white'
             }">
-            <span>${item.label}</span>
+            <span class="flex items-center gap-2.5">
+              <i data-lucide="${item.icon}" class="w-4 h-4 ${active ? 'text-red-400' : 'text-slate-400'}"></i>
+              <span>${item.label}</span>
+            </span>
             ${badgeFor(item.id)}
           </button>
         `;
@@ -2241,9 +2450,10 @@
         const active = activeRoute === item.id;
         return `
           <button type="button" onclick="navigate('${item.id}')"
-            class="flex-1 flex flex-col items-center justify-center py-1.5 px-1 rounded-xl text-[11px] font-bold transition min-h-[46px] ${
-              active ? 'text-[#1D4ED8] bg-[#EFF6FF]' : 'text-slate-500'
+            class="flex-1 flex flex-col items-center justify-center gap-0.5 py-1.5 px-1 rounded-xl text-[11px] font-bold transition min-h-[48px] ${
+              active ? 'text-[#DC2626] bg-red-50/80' : 'text-slate-500'
             }">
+            <i data-lucide="${item.icon}" class="w-4 h-4"></i>
             <span>${item.shortLabel}</span>
           </button>
         `;
@@ -2676,7 +2886,19 @@
         <div class="card-surface rounded-2xl p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-3">
           <div class="space-y-1">
             <h1 class="text-lg sm:text-xl font-extrabold text-[#0F172A]">${escapeHtml(cust.name)}</h1>
-            <p class="text-xs text-slate-600">المسؤول: <strong>${escapeHtml(cust.contactPerson || '-')}</strong> • الهاتف: <span class="font-mono">${escapeHtml(cust.phone || '-')}</span> • الموقع: ${escapeHtml(cust.city || '-')}</p>
+            <div class="flex flex-wrap items-center gap-2 text-xs text-slate-600 pt-0.5">
+              <span>المسؤول: <strong>${escapeHtml(cust.contactPerson || '-')}</strong></span>
+              <span>• الموقع: ${escapeHtml(cust.city || '-')}</span>
+              ${cust.phone ? `
+                <span>• الهاتف: <span class="font-mono font-bold text-[#0F172A]">${escapeHtml(cust.phone)}</span></span>
+                <a href="tel:${escapeHtml(cust.phone.replace(/\s+/g, ''))}" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-[#0F172A] font-bold transition">
+                  <i data-lucide="phone" class="w-3 h-3"></i> اتصال
+                </a>
+                <a href="https://wa.me/${escapeHtml(cust.phone.replace(/[^0-9]/g, '').replace(/^0/, '963'))}" target="_blank" rel="noopener" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-[#15803D] border border-emerald-200 font-bold transition">
+                  <i data-lucide="message-circle" class="w-3 h-3"></i> واتساب
+                </a>
+              ` : ''}
+            </div>
             ${cust.notes ? `<p class="text-xs text-slate-500">${escapeHtml(cust.notes)}</p>` : ''}
             <p class="text-[11px] text-slate-400">أنشئ بواسطة: ${escapeHtml(cust.audit?.createdBy || '-')} • آخر تعديل: ${escapeHtml(cust.audit?.updatedBy || '-')}</p>
           </div>
@@ -3133,6 +3355,7 @@
       else if (activeRoute === 'tickets') container.innerHTML = renderTicketsView();
       else if (activeRoute === 'shipments') container.innerHTML = renderShipmentsView();
       else container.innerHTML = renderDashboard();
+      if (window.lucide) window.lucide.createIcons();
     }
 
     // =========================================================================
@@ -3142,9 +3365,11 @@
       document.getElementById('modalTitle').textContent = title;
       document.getElementById('modalBody').innerHTML = htmlContent;
       document.getElementById('modalBackdrop').classList.remove('hidden');
+      if (window.lucide) window.lucide.createIcons();
     }
 
     function closeModal() {
+      activeEditingTempReportId = null;
       isTeamChatOpen = false;
       document.getElementById('modalBackdrop').classList.add('hidden');
       document.getElementById('modalBody').innerHTML = '';
@@ -4623,327 +4848,5 @@
     function openCloudSyncModal() {
       if (!canManageCloud()) return showToast('إعدادات المزامنة السحابية متاحة للمدير العام فقط', 'error');
       let savedCfg = '';
-      try { savedCfg = localStorage.getItem(CLOUD_CFG_KEY) || ''; } catch (_) {}
-      openModal('إعداد المزامنة السحابية للفريق (Firebase)', `
-        <div class="space-y-3.5">
-          <p class="text-xs text-slate-600 leading-relaxed">
-            التطبيق مدمج فيه إعدادات مشروع دلتا مشفّرة برمز الفريق السري (0123). يمكنك أيضاً تعديل كائن الإعدادات يدوياً هنا إذا لزم الأمر.
-          </p>
-          <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">Firebase Config JSON</label>
-            <textarea id="firebaseCfgTextarea" rows="5" placeholder='{"apiKey":"...","projectId":"..."}' class="w-full px-3 py-2 border border-slate-300 rounded-xl font-mono text-xs">${escapeHtml(savedCfg)}</textarea>
-          </div>
-          <div class="flex flex-wrap items-center justify-between gap-2 pt-2">
-            <button type="button" onclick="disableCloudSync()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">
-              العودة للوضع المحلي
-            </button>
-            <button type="button" onclick="enableCloudSyncFromModal()" class="px-4 py-2 rounded-xl bg-[#1D4ED8] hover:bg-blue-800 text-white text-xs font-bold">
-              تفعيل المزامنة السحابية
-            </button>
-          </div>
-        </div>
-      `);
-    }
-
-    function enableCloudSyncFromModal() {
-      const raw = (document.getElementById('firebaseCfgTextarea')?.value || '').trim();
-      try {
-        const cfg = JSON.parse(raw);
-        if (!cfg.apiKey || !cfg.projectId) {
-          return showToast('يرجى إدخال apiKey و projectId صحيحين', 'error');
-        }
-        localStorage.setItem(CLOUD_CFG_KEY, JSON.stringify(cfg));
-        localStorage.setItem(TEAM_VERIFIED_KEY, 'true');
-        closeModal();
-        if (window.__connectFirebaseErp) {
-          window.__connectFirebaseErp(cfg);
-        } else {
-          showToast('تم حفظ الإعدادات؛ أعد تحميل الصفحة لتفعيل الاتصال', 'info');
-        }
-      } catch (_) {
-        showToast('صيغة JSON غير صحيحة', 'error');
-      }
-    }
-
-    function disableCloudSync() {
-      localStorage.removeItem(CLOUD_CFG_KEY);
-      localStorage.removeItem(TEAM_VERIFIED_KEY);
-      cloudSyncInstance = null;
-      document.getElementById('syncStatusDot').className = 'w-2 h-2 rounded-full bg-emerald-500 inline-block';
-      document.getElementById('syncStatusText').textContent = 'وضع العمل المحلي الفوري';
-      document.getElementById('cloudBadge').textContent = 'محلي';
-      closeModal();
-      showToast('تمت العودة إلى الوضع المحلي', 'info');
-    }
-
-    // Inline PWA Manifest + Network-First Service Worker
-    (function setupDeltaPwa() {
-      try {
-        const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#1D4ED8"/><text x="50%" y="56%" dominant-baseline="middle" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-weight="bold" font-size="180">Δ</text></svg>`;
-        const iconUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgIcon);
-        const manifestObj = {
-          name: 'مساعد الدعم الفني — شركة دلتا',
-          short_name: 'Delta ERP',
-          start_url: location.href,
-          display: 'standalone',
-          background_color: '#0F172A',
-          theme_color: '#1D4ED8',
-          icons: [{ src: iconUrl, sizes: '512x512', type: 'image/svg+xml' }]
-        };
-        const manifestLink = document.createElement('link');
-        manifestLink.rel = 'manifest';
-        manifestLink.href = 'data:application/manifest+json;charset=utf-8,' + encodeURIComponent(JSON.stringify(manifestObj));
-        document.head.appendChild(manifestLink);
-
-        window.addEventListener('beforeinstallprompt', (e) => {
-          e.preventDefault();
-          deferredInstallPrompt = e;
-          const btn = document.getElementById('pwaInstallBtn');
-          if (btn) btn.classList.remove('hidden');
-        });
-      } catch (_) {}
-    })();
-
-    async function triggerPwaInstall() {
-      if (!deferredInstallPrompt) return;
-      deferredInstallPrompt.prompt();
-      const { outcome } = await deferredInstallPrompt.userChoice;
-      if (outcome === 'accepted') {
-        const btn = document.getElementById('pwaInstallBtn');
-        if (btn) btn.classList.add('hidden');
-      }
-      deferredInstallPrompt = null;
-    }
-
-    // حماية فورية ضد فتح DevTools والتلاعب بعناصر الصفحة
-    (function enableAntiDevTools() {
-      const wipeWorkspace = () => {
-        if (window.cloudSyncInstance) window.cloudSyncInstance = null;
-        document.body.innerHTML = `
-          <div dir="rtl" style="min-height:100vh;display:flex;align-items:center;justify-content:center;background:#0F172A;color:#fff;font-family:Cairo,sans-serif;text-align:center;padding:24px;">
-            <div>
-              <h2 style="font-size:20px;font-weight:800;margin-bottom:8px;">تم إيقاف الجلسة لأسباب أمنية</h2>
-              <p style="font-size:13px;color:#CBD5E1;">غير مسموح بفتح أدوات المطورين أثناء تشغيل نظام شركة دلتا. أعد تحميل الصفحة للمتابعة.</p>
-            </div>
-          </div>`;
-      };
-
-      document.addEventListener('keydown', (e) => {
-        if (
-          e.key === 'F12' ||
-          (e.ctrlKey && e.shiftKey && ['I', 'J', 'C', 'i', 'j', 'c'].includes(e.key)) ||
-          (e.ctrlKey && ['U', 'u'].includes(e.key))
-        ) {
-          e.preventDefault();
-          wipeWorkspace();
-        }
-      });
-
-      setInterval(() => {
-        if (window.innerWidth < 768) return;
-        const widthGap = window.outerWidth - window.innerWidth > 320;
-        const heightGap = window.outerHeight - window.innerHeight > 260;
-        if (widthGap || heightGap) {
-          wipeWorkspace();
-        }
-      }, 1000);
-    })();
-
-    // Periodic UI refresh every 30s to update 2-hour countdown badges automatically
-    setInterval(() => {
-      if (currentUserRole && (activeRoute === 'tech_reports' || activeRoute === 'pending_reports')) {
-        render();
-      }
-    }, 30000);
-
-    // Boot
-    loadState();
-    currentUserName = localStorage.getItem(USER_NAME_KEY) || '';
-    updateLoginFieldsVisibility();
-
-    const savedSessionRole = sessionStorage.getItem(SESSION_ROLE_KEY);
-    if (savedSessionRole && ROLES[savedSessionRole]) {
-      currentUserRole = savedSessionRole;
-      document.getElementById('authGate').classList.add('hidden');
-      if (savedSessionRole === 'technician') activeRoute = 'tech_reports';
-      render();
-    }
-  </script>
-
-  <!-- Encrypted Firebase Cloud Sync Module (Unlocks with Team Passcode 0123) -->
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-    import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-    import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
-
-    const CLOUD_CFG_KEY = 'industrial_erp_firebase_cfg_v1';
-    const TEAM_VERIFIED_KEY = 'delta_erp_team_verified_v1';
-    const DOC_PATH = ['artifacts', 'industrial-support-erp', 'public', 'data', 'shared_workspace_v1', 'main'];
-
-    const ENCRYPTED_FIREBASE_CFG = "SxNTQ1l6V0oSCxByeUtTYElwQmRGZGVsUQYHSXsFB114a1FFZ2NGeW9wREpeXXplSXAQHxJQR0dYdV1eUVhcEQoTVlZcRVMeUQMBUAkfVFpCVFBSQ1RTQ0AfUVxdEx4RQENdWVVSRnpUEwgRVFReR1EcUwEDUgsRHBNBR19DU1RVc0dQW1RGEQoTVlZcRVMeUQMBUAkfVFpCVFBSQ1RBR19DU1RVH1NDQBMeEV1UQUBRVltdV2JXXVRUQHpUEwgRBgQHAgAFAAUGCAYDEh0QUkBBe1cSCxACCgcHBgEBBgEGBwsHAAtFVlILVFFTBQYKVlBUBAhQAAQEBwtXAwdQChIdEF5VUEFGQlRfVl5Fe1cSCxB0HQMCBgdpegd1AAARTQ==";
-
-    function xorCipher(text, key) {
-      let res = '';
-      for (let i = 0; i < text.length; i++) {
-        res += String.fromCharCode(text.charCodeAt(i) ^ key.charCodeAt(i % key.length));
-      }
-      return res;
-    }
-
-    function mergeByIdAndTimestamp(remoteArr = [], localArr = []) {
-      const map = new Map();
-      (remoteArr || []).forEach(item => { if (item && item.id) map.set(item.id, item); });
-      (localArr || []).forEach(localItem => {
-        if (!localItem || !localItem.id) return;
-        if (!map.has(localItem.id)) {
-          map.set(localItem.id, localItem);
-        } else {
-          const remItem = map.get(localItem.id);
-          const localTime = localItem.updatedAt || '';
-          const remTime = remItem.updatedAt || '';
-          if (localTime > remTime) {
-            map.set(localItem.id, localItem);
-          }
-        }
-      });
-      return Array.from(map.values());
-    }
-
-    window.unlockCloudWithPasscode = function(passcode) {
-      if (!ENCRYPTED_FIREBASE_CFG || !passcode) return false;
-      try {
-        const decoded = decodeURIComponent(escape(xorCipher(atob(ENCRYPTED_FIREBASE_CFG), passcode)));
-        const cfg = JSON.parse(decoded);
-        if (cfg && cfg.apiKey && cfg.projectId) {
-          localStorage.setItem(CLOUD_CFG_KEY, JSON.stringify(cfg));
-          connectFirebase(cfg);
-          return true;
-        }
-      } catch (_) {}
-      return false;
-    };
-
-    async function connectFirebase(cfg) {
-      try {
-        const dot = document.getElementById('syncStatusDot');
-        const txt = document.getElementById('syncStatusText');
-        const badge = document.getElementById('cloudBadge');
-
-        if (dot) dot.className = 'w-2 h-2 rounded-full bg-amber-400 inline-block';
-        if (txt) txt.textContent = 'جاري الاتصال بالسحابة...';
-
-        const app = initializeApp(cfg, 'support-erp-' + Date.now());
-        const auth = getAuth(app);
-        const db = getFirestore(app);
-        const refDoc = doc(db, DOC_PATH[0], DOC_PATH[1], DOC_PATH[2], DOC_PATH[3], DOC_PATH[4], DOC_PATH[5]);
-
-        await signInAnonymously(auth);
-
-        window.cloudSyncInstance = {
-          userEmail: auth.currentUser?.uid ? `عضو (${auth.currentUser.uid.slice(0, 6)})` : 'متصل بالسحابة',
-          pushState: async (nextState) => {
-            try {
-              const payloadStr = JSON.stringify(nextState);
-              if (new Blob([payloadStr]).size > 1000 * 1024) {
-                showToast('تنبيه: حجم البيانات اقترب من الحد اليومي 1MB — يُرجى تصدير Excel وتصفير السجلات القديمة', 'error');
-              }
-              await setDoc(refDoc, {
-                payload: payloadStr,
-                updatedAt: new Date().toISOString()
-              }, { merge: true });
-            } catch (e) {
-              console.error('Cloud push failed:', e);
-              showToast('تعذر الرفع للسحابة (ربما تم استهلاك حصة 1MB اليومية)', 'error');
-            }
-          }
-        };
-
-        onSnapshot(refDoc, (snap) => {
-          if (snap.exists()) {
-            const data = snap.data();
-            if (data && data.payload) {
-              try {
-                const remoteState = JSON.parse(data.payload);
-                if (remoteState && Array.isArray(remoteState.customers)) {
-                  const mergedMembers = [...(remoteState.teamMembers || [])];
-                  (state.teamMembers || []).forEach(localM => {
-                    const idx = mergedMembers.findIndex(
-                      m => m.name.toLowerCase() === localM.name.toLowerCase() && m.role === localM.role
-                    );
-                    if (idx === -1) {
-                      mergedMembers.push(localM);
-                    } else if ((localM.lastLoginAt || '') > (mergedMembers[idx].lastLoginAt || '')) {
-                      mergedMembers[idx] = localM;
-                    }
-                  });
-
-                  const msgMap = new Map();
-                  (remoteState.chatMessages || []).forEach(m => msgMap.set(m.id, m));
-                  (state.chatMessages || []).forEach(localM => {
-                    if (!msgMap.has(localM.id)) {
-                      msgMap.set(localM.id, localM);
-                    } else {
-                      const remM = msgMap.get(localM.id);
-                      const mergedReactions = { ...(remM.reactions || {}), ...(localM.reactions || {}) };
-                      msgMap.set(localM.id, { ...remM, reactions: mergedReactions });
-                    }
-                  });
-                  const mergedChat = Array.from(msgMap.values())
-                    .sort((a, b) => (a.timestamp || '').localeCompare(b.timestamp || ''))
-                    .slice(-100);
-
-                  state = {
-                    ...state,
-                    ...remoteState,
-                    customers: mergeByIdAndTimestamp(remoteState.customers, state.customers),
-                    machines: mergeByIdAndTimestamp(remoteState.machines, state.machines),
-                    tickets: mergeByIdAndTimestamp(remoteState.tickets, state.tickets),
-                    tempReports: mergeByIdAndTimestamp(remoteState.tempReports, state.tempReports),
-                    shipments: mergeByIdAndTimestamp(remoteState.shipments, state.shipments),
-                    teamMembers: mergedMembers,
-                    chatMessages: mergedChat
-                  };
-
-                  localStorage.setItem('delta_erp_support_v2', JSON.stringify(state));
-                  render();
-                  if (typeof isTeamChatOpen !== 'undefined' && isTeamChatOpen && typeof renderTeamChatMessages === 'function') {
-                    renderTeamChatMessages();
-                  }
-                }
-              } catch (_) {}
-            }
-          }
-        }, (err) => {
-          console.error('Snapshot listener error:', err);
-        });
-
-        if (dot) dot.className = 'w-2 h-2 rounded-full bg-blue-600 inline-block';
-        if (txt) txt.textContent = 'مزامنة سحابية نشطة';
-        if (badge) badge.textContent = 'سحابي';
-        if (typeof currentUserRole !== 'undefined' && (currentUserRole === 'technician' || currentUserRole === 'supervisor')) {
-          recordTeamMemberLogin(currentUserRole, typeof getActiveOperatorName === 'function' ? getActiveOperatorName() : currentUserName);
-        }
-        showToast('تم تفعيل المزامنة السحابية للفريق', 'success');
-      } catch (err) {
-        console.error('Firebase init failed:', err);
-        const dot = document.getElementById('syncStatusDot');
-        const txt = document.getElementById('syncStatusText');
-        if (dot) dot.className = 'w-2 h-2 rounded-full bg-emerald-500 inline-block';
-        if (txt) txt.textContent = 'وضع العمل المحلي الفوري';
-        showToast('تعذر الاتصال بـ Firebase، تم الإبقاء على الوضع المحلي', 'error');
-      }
-    }
-
-    window.__connectFirebaseErp = connectFirebase;
-
-    try {
-      const saved = localStorage.getItem(CLOUD_CFG_KEY);
-      if (saved) {
-        connectFirebase(JSON.parse(saved));
-      } else if (localStorage.getItem(TEAM_VERIFIED_KEY) === 'true') {
-        window.unlockCloudWithPasscode('0123');
-      }
-    } catch (_) {}
-  </script>
-</body>
-</html>
+      try { savedCfg = localStorage.
+جارٍ عرض sw.js.
