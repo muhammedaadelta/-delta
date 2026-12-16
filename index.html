@@ -4846,4 +4846,373 @@
       if (!canManageCloud()) return showToast('إعدادات المزامنة السحابية متاحة للمدير العام فقط', 'error');
       let savedCfg = '';
       try { savedCfg = localStorage.
-جارٍ عرض sw.js.
+getItem(CLOUD_CFG_KEY) || ''; } catch (_) {}
+      openModal('إعداد المزامنة السحابية للفريق (Firebase)', `
+        <div class="space-y-3.5">
+          <p class="text-xs text-slate-600 leading-relaxed">
+            التطبيق مدمج فيه إعدادات مشروع دلتا مشفّرة برمز الفريق السري (0123). يمكنك أيضاً تعديل كائن الإعدادات يدوياً هنا إذا لزم الأمر.
+          </p>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Firebase Config JSON</label>
+            <textarea id="firebaseCfgTextarea" rows="5" placeholder='{"apiKey":"...","projectId":"..."}' class="w-full px-3 py-2 border border-slate-300 rounded-xl font-mono text-xs">${escapeHtml(savedCfg)}</textarea>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-2">
+            <button type="button" onclick="disableCloudSync()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">
+              العودة للوضع المحلي
+            </button>
+            <button type="button" onclick="enableCloudSyncFromModal()" class="px-4 py-2 rounded-xl bg-[#1D4ED8] hover:bg-blue-800 text-white text-xs font-bold">
+              تفعيل المزامنة السحابية
+            </button>
+          </div>
+        </div>
+      `);
+    }
+
+    function enableCloudSyncFromModal() {
+      const raw = (document.getElementById('firebaseCfgTextarea')?.value || '').trim();
+      try {
+        const cfg = JSON.parse(raw);
+        if (!cfg.apiKey || !cfg.projectId) {
+          return showToast('يرجى إدخال apiKey و projectId صحيحين', 'error');
+        }
+        localStorage.setItem(CLOUD_CFG_KEY, JSON.stringify(cfg));
+        localStorage.setItem(TEAM_VERIFIED_KEY, 'true');
+        closeModal();
+        if (window.__connectFirebaseErp) {
+          window.__connectFirebaseErp(cfg);
+        } else {
+          showToast('تم حفظ الإعدادات؛ أعد تحميل الصفحة لتفعيل الاتصال', 'info');
+        }
+      } catch (_) {
+        showToast('صيغة JSON غير صحيحة', 'error');
+      }
+    }
+
+    function disableCloudSync() {
+      localStorage.removeItem(CLOUD_CFG_KEY);
+      localStorage.removeItem(TEAM_VERIFIED_KEY);
+      cloudSyncInstance = null;
+      document.getElementById('syncStatusDot').className = 'w-2 h-2 rounded-full bg-emerald-500 inline-block';
+      document.getElementById('syncStatusText').textContent = 'وضع العمل المحلي الفوري';
+      document.getElementById('cloudBadge').textContent = 'محلي';
+      closeModal();
+      showToast('تمت العودة إلى الوضع المحلي', 'info');
+    }
+
+    // Inline PWA Manifest + Service Worker Registration + Persistent Storage + Online/Offline Monitor
+    (function setupDeltaPwa() {
+      try {
+        const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="112" fill="#0B1120"/>
+  <polygon points="256,72 178,128 334,128" fill="#EF4444"/>
+  <polygon points="162,144 350,144 388,172 124,172" fill="#DC2626"/>
+  <polygon points="108,188 404,188 442,216 70,216" fill="#B91C1C"/>
+  <text x="256" y="345" text-anchor="middle" fill="#FFFFFF" font-family="Arial, sans-serif" font-weight="900" font-size="126" letter-spacing="4">DELTA</text>
+  <text x="256" y="405" text-anchor="middle" fill="#94A3B8" font-family="Arial, sans-serif" font-weight="700" font-size="24" letter-spacing="3">MECHANICAL ENG.</text>
+</svg>`;
+        const iconUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgIcon);
+        const manifestObj = {
+          name: 'مساعد الدعم الفني — شركة دلتا',
+          short_name: 'Delta ERP',
+          start_url: location.href,
+          display: 'standalone',
+          background_color: '#0B1120',
+          theme_color: '#0B1120',
+          icons: [{ src: iconUrl, sizes: '512x512', type: 'image/svg+xml' }]
+        };
+        const manifestLink = document.createElement('link');
+        manifestLink.rel = 'manifest';
+        manifestLink.href = 'data:application/manifest+json;charset=utf-8,' + encodeURIComponent(JSON.stringify(manifestObj));
+        document.head.appendChild(manifestLink);
+
+        if ('serviceWorker' in navigator) {
+          navigator.serviceWorker.register('./sw.js').catch(() => {});
+        }
+
+        if (navigator.storage && navigator.storage.persist) {
+          navigator.storage.persist().catch(() => {});
+        }
+
+        const updateNetworkIndicator = () => {
+          const pill = document.getElementById('offlineNetworkPill');
+          const dot = document.getElementById('syncStatusDot');
+          const txt = document.getElementById('syncStatusText');
+          if (!navigator.onLine) {
+            if (pill) { pill.classList.remove('hidden'); pill.classList.add('inline-flex'); }
+            if (dot) dot.className = 'w-2 h-2 rounded-full bg-amber-500 inline-block';
+            if (txt) txt.textContent = 'وضع أوفلاين — البيانات محفوظة محلياً';
+          } else {
+            if (pill) { pill.classList.add('hidden'); pill.classList.remove('inline-flex'); }
+            if (window.cloudSyncInstance) {
+              if (dot) dot.className = 'w-2 h-2 rounded-full bg-blue-600 inline-block';
+              if (txt) txt.textContent = 'مزامنة سحابية نشطة';
+            } else {
+              if (dot) dot.className = 'w-2 h-2 rounded-full bg-emerald-500 inline-block';
+              if (txt) txt.textContent = 'وضع العمل المحلي الفوري';
+            }
+          }
+          if (window.lucide) window.lucide.createIcons();
+        };
+        window.addEventListener('online', () => {
+          updateNetworkIndicator();
+          showToast('عاد الاتصال بالإنترنت — جاري مزامنة البيانات', 'success');
+          if (window.cloudSyncInstance && typeof saveState === 'function') saveState(true);
+        });
+        window.addEventListener('offline', () => {
+          updateNetworkIndicator();
+          showToast('انقطع الاتصال بالإنترنت — التطبيق يعمل أوفلاين ويحفظ بياناتك محلياً', 'info');
+        });
+        setTimeout(updateNetworkIndicator, 300);
+
+        window.addEventListener('beforeinstallprompt', (e) => {
+          e.preventDefault();
+          deferredInstallPrompt = e;
+          const btn = document.getElementById('pwaInstallBtn');
+          if (btn) btn.classList.remove('hidden');
+        });
+      } catch (_) {}
+    })();
+
+    async function triggerPwaInstall() {
+      if (!deferredInstallPrompt) return;
+      deferredInstallPrompt.prompt();
+      const { outcome } = await deferredInstallPrompt.userChoice;
+      if (outcome === 'accepted') {
+        const btn = document.getElementById('pwaInstallBtn');
+        if (btn) btn.classList.add('hidden');
+      }
+      deferredInstallPrompt = null;
+    }
+
+    // حماية فورية ضد فتح DevTools والتلاعب بعناصر الصفحة
+    (function enableAntiDevTools() {
+      const wipeWorkspace = () => {
+        if (window.cloudSyncInstance) window.cloudSyncInstance = null;
+        document.body.innerHTML = `
+          <div dir="rtl" style="min-height:100vh;display:flex;align-items:center;justify-content:center;background:#0F172A;color:#fff;font-family:Cairo,sans-serif;text-align:center;padding:24px;">
+            <div>
+              <h2 style="font-size:20px;font-weight:800;margin-bottom:8px;">تم إيقاف الجلسة لأسباب أمنية</h2>
+              <p style="font-size:13px;color:#CBD5E1;">غير مسموح بفتح أدوات المطورين أثناء تشغيل نظام شركة دلتا. أعد تحميل الصفحة للمتابعة.</p>
+            </div>
+          </div>`;
+      };
+
+      document.addEventListener('keydown', (e) => {
+        if (
+          e.key === 'F12' ||
+          (e.ctrlKey && e.shiftKey && ['I', 'J', 'C', 'i', 'j', 'c'].includes(e.key)) ||
+          (e.ctrlKey && ['U', 'u'].includes(e.key))
+        ) {
+          e.preventDefault();
+          wipeWorkspace();
+        }
+      });
+
+      // Prevent context menu inspection on production while avoiding false positives on split-screen laptops
+      document.addEventListener('contextmenu', (e) => {
+        if (e.target && ['INPUT', 'TEXTAREA'].includes(e.target.tagName)) return;
+        e.preventDefault();
+      });
+    })();
+
+    // Periodic UI refresh every 30s to update 2-hour countdown badges automatically
+    setInterval(() => {
+      if (currentUserRole && (activeRoute === 'tech_reports' || activeRoute === 'pending_reports')) {
+        render();
+      }
+    }, 30000);
+
+    if (window.lucide) window.lucide.createIcons();
+
+    // Boot
+    loadState();
+    currentUserName = localStorage.getItem(USER_NAME_KEY) || '';
+    updateLoginFieldsVisibility();
+
+    const savedSessionRole = sessionStorage.getItem(SESSION_ROLE_KEY) || localStorage.getItem(SESSION_ROLE_KEY);
+    if (savedSessionRole && ROLES[savedSessionRole]) {
+      currentUserRole = savedSessionRole;
+      document.getElementById('authGate').classList.add('hidden');
+      if (savedSessionRole === 'technician') activeRoute = 'tech_reports';
+      render();
+    }
+  </script>
+
+  <!-- Encrypted Firebase Cloud Sync Module (Unlocks with Team Passcode 0123) -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, setDoc, onSnapshot, enableIndexedDbPersistence } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    const CLOUD_CFG_KEY = 'industrial_erp_firebase_cfg_v1';
+    const TEAM_VERIFIED_KEY = 'delta_erp_team_verified_v1';
+    const DOC_PATH = ['artifacts', 'industrial-support-erp', 'public', 'data', 'shared_workspace_v1', 'main'];
+
+    const ENCRYPTED_FIREBASE_CFG = "SxNTQ1l6V0oSCxByeUtTYElwQmRGZGVsUQYHSXsFB114a1FFZ2NGeW9wREpeXXplSXAQHxJQR0dYdV1eUVhcEQoTVlZcRVMeUQMBUAkfVFpCVFBSQ1RTQ0AfUVxdEx4RQENdWVVSRnpUEwgRVFReR1EcUwEDUgsRHBNBR19DU1RVc0dQW1RGEQoTVlZcRVMeUQMBUAkfVFpCVFBSQ1RBR19DU1RVH1NDQBMeEV1UQUBRVltdV2JXXVRUQHpUEwgRBgQHAgAFAAUGCAYDEh0QUkBBe1cSCxACCgcHBgEBBgEGBwsHAAtFVlILVFFTBQYKVlBUBAhQAAQEBwtXAwdQChIdEF5VUEFGQlRfVl5Fe1cSCxB0HQMCBgdpegd1AAARTQ==";
+
+    function xorCipher(text, key) {
+      let res = '';
+      for (let i = 0; i < text.length; i++) {
+        res += String.fromCharCode(text.charCodeAt(i) ^ key.charCodeAt(i % key.length));
+      }
+      return res;
+    }
+
+    function mergeByIdAndTimestamp(remoteArr = [], localArr = []) {
+      const map = new Map();
+      (remoteArr || []).forEach(item => { if (item && item.id) map.set(item.id, item); });
+      (localArr || []).forEach(localItem => {
+        if (!localItem || !localItem.id) return;
+        if (!map.has(localItem.id)) {
+          map.set(localItem.id, localItem);
+        } else {
+          const remItem = map.get(localItem.id);
+          const localTime = localItem.updatedAt || '';
+          const remTime = remItem.updatedAt || '';
+          if (localTime > remTime) {
+            map.set(localItem.id, localItem);
+          }
+        }
+      });
+      return Array.from(map.values());
+    }
+
+    window.unlockCloudWithPasscode = function(passcode) {
+      if (!ENCRYPTED_FIREBASE_CFG || !passcode) return false;
+      try {
+        const decoded = decodeURIComponent(escape(xorCipher(atob(ENCRYPTED_FIREBASE_CFG), passcode)));
+        const cfg = JSON.parse(decoded);
+        if (cfg && cfg.apiKey && cfg.projectId) {
+          localStorage.setItem(CLOUD_CFG_KEY, JSON.stringify(cfg));
+          connectFirebase(cfg);
+          return true;
+        }
+      } catch (_) {}
+      return false;
+    };
+
+    async function connectFirebase(cfg) {
+      try {
+        const dot = document.getElementById('syncStatusDot');
+        const txt = document.getElementById('syncStatusText');
+        const badge = document.getElementById('cloudBadge');
+
+        if (dot) dot.className = 'w-2 h-2 rounded-full bg-amber-400 inline-block';
+        if (txt) txt.textContent = 'جاري الاتصال بالسحابة...';
+
+        const app = initializeApp(cfg, 'support-erp-' + Date.now());
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+        enableIndexedDbPersistence(db).catch(() => {});
+        const refDoc = doc(db, DOC_PATH[0], DOC_PATH[1], DOC_PATH[2], DOC_PATH[3], DOC_PATH[4], DOC_PATH[5]);
+
+        await signInAnonymously(auth);
+
+        window.cloudSyncInstance = {
+          userEmail: auth.currentUser?.uid ? `عضو (${auth.currentUser.uid.slice(0, 6)})` : 'متصل بالسحابة',
+          pushState: async (nextState) => {
+            try {
+              const payloadStr = JSON.stringify(nextState);
+              if (new Blob([payloadStr]).size > 1000 * 1024) {
+                showToast('تنبيه: حجم البيانات اقترب من الحد اليومي 1MB — يُرجى تصدير Excel وتصفير السجلات القديمة', 'error');
+              }
+              await setDoc(refDoc, {
+                payload: payloadStr,
+                updatedAt: new Date().toISOString()
+              }, { merge: true });
+            } catch (e) {
+              console.error('Cloud push failed:', e);
+              showToast('تعذر الرفع للسحابة (ربما تم استهلاك حصة 1MB اليومية)', 'error');
+            }
+          }
+        };
+
+        onSnapshot(refDoc, (snap) => {
+          if (snap.exists()) {
+            const data = snap.data();
+            if (data && data.payload) {
+              try {
+                const remoteState = JSON.parse(data.payload);
+                if (remoteState && Array.isArray(remoteState.customers)) {
+                  const mergedMembers = [...(remoteState.teamMembers || [])];
+                  (state.teamMembers || []).forEach(localM => {
+                    const idx = mergedMembers.findIndex(
+                      m => m.name.toLowerCase() === localM.name.toLowerCase() && m.role === localM.role
+                    );
+                    if (idx === -1) {
+                      mergedMembers.push(localM);
+                    } else if ((localM.lastLoginAt || '') > (mergedMembers[idx].lastLoginAt || '')) {
+                      mergedMembers[idx] = localM;
+                    }
+                  });
+
+                  const msgMap = new Map();
+                  (remoteState.chatMessages || []).forEach(m => msgMap.set(m.id, m));
+                  (state.chatMessages || []).forEach(localM => {
+                    if (!msgMap.has(localM.id)) {
+                      msgMap.set(localM.id, localM);
+                    } else {
+                      const remM = msgMap.get(localM.id);
+                      const mergedReactions = { ...(remM.reactions || {}), ...(localM.reactions || {}) };
+                      msgMap.set(localM.id, { ...remM, reactions: mergedReactions });
+                    }
+                  });
+                  const mergedChat = Array.from(msgMap.values())
+                    .sort((a, b) => (a.timestamp || '').localeCompare(b.timestamp || ''))
+                    .slice(-100);
+
+                  state = {
+                    ...state,
+                    ...remoteState,
+                    customers: mergeByIdAndTimestamp(remoteState.customers, state.customers),
+                    machines: mergeByIdAndTimestamp(remoteState.machines, state.machines),
+                    tickets: mergeByIdAndTimestamp(remoteState.tickets, state.tickets),
+                    tempReports: mergeByIdAndTimestamp(remoteState.tempReports, state.tempReports),
+                    shipments: mergeByIdAndTimestamp(remoteState.shipments, state.shipments),
+                    teamMembers: mergedMembers,
+                    chatMessages: mergedChat
+                  };
+
+                  localStorage.setItem('delta_erp_support_v2', JSON.stringify(state));
+                  render();
+                  if (typeof isTeamChatOpen !== 'undefined' && isTeamChatOpen && typeof renderTeamChatMessages === 'function') {
+                    renderTeamChatMessages();
+                  }
+                }
+              } catch (_) {}
+            }
+          }
+        }, (err) => {
+          console.error('Snapshot listener error:', err);
+        });
+
+        if (dot) dot.className = 'w-2 h-2 rounded-full bg-blue-600 inline-block';
+        if (txt) txt.textContent = 'مزامنة سحابية نشطة';
+        if (badge) badge.textContent = 'سحابي';
+        if (typeof currentUserRole !== 'undefined' && (currentUserRole === 'technician' || currentUserRole === 'supervisor')) {
+          recordTeamMemberLogin(currentUserRole, typeof getActiveOperatorName === 'function' ? getActiveOperatorName() : currentUserName);
+        }
+        showToast('تم تفعيل المزامنة السحابية للفريق', 'success');
+      } catch (err) {
+        console.error('Firebase init failed:', err);
+        const dot = document.getElementById('syncStatusDot');
+        const txt = document.getElementById('syncStatusText');
+        if (dot) dot.className = 'w-2 h-2 rounded-full bg-emerald-500 inline-block';
+        if (txt) txt.textContent = 'وضع العمل المحلي الفوري';
+        showToast('تعذر الاتصال بـ Firebase، تم الإبقاء على الوضع المحلي', 'error');
+      }
+    }
+
+    window.__connectFirebaseErp = connectFirebase;
+
+    try {
+      const saved = localStorage.getItem(CLOUD_CFG_KEY);
+      if (saved) {
+        connectFirebase(JSON.parse(saved));
+      } else if (localStorage.getItem(TEAM_VERIFIED_KEY) === 'true') {
+        window.unlockCloudWithPasscode('0123');
+      }
+    } catch (_) {}
+  </script>
+</body>
+</html>
