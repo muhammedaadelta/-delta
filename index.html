@@ -169,7 +169,10 @@
 
       <!-- Right/End: Streamlined Action Buttons -->
       <div class="flex items-center gap-1.5 relative shrink-0">
-        <!-- Mobile Logout/Profile Quick Button -->
+        <!-- Mobile Profile Name Edit & Logout Quick Buttons -->
+        <button type="button" onclick="openChangeUserNameModal()" title="تعديل الاسم المسجل" class="sm:hidden inline-flex items-center justify-center w-9 h-9 rounded-xl bg-slate-100 hover:bg-blue-50 text-slate-600 hover:text-[#1D4ED8] border border-slate-200 transition">
+          <i data-lucide="user-pen" class="w-4 h-4"></i>
+        </button>
         <button type="button" onclick="logoutSession()" title="تبديل المستخدم / خروج" class="sm:hidden inline-flex items-center justify-center w-9 h-9 rounded-xl bg-slate-100 hover:bg-rose-50 text-slate-600 hover:text-[#DC2626] border border-slate-200 transition">
           <i data-lucide="log-out" class="w-4 h-4"></i>
         </button>
@@ -416,13 +419,18 @@
     const DURATION_UNITS = ['ساعة', 'دقيقة', 'يوم'];
     const SHIPMENT_STATUSES = ['قيد التجهيز في المستودع', 'جاهزة للشحن', 'تم الإرسال', 'وصلت للعميل', 'تم التسليم باليد'];
     const TICKET_STATUSES = ['مفتوحة', 'قيد المتابعة', 'مغلقة'];
-    const TEAM_ENGINEERS = ['م. أحمد الدالاتي', 'م. عمر الشامي', 'م. سامر الحسن', 'م. لينا العلي'];
+    const MACHINE_OP_STATUSES = ['تعمل بكفاءة', 'بانتظار التشغيل', 'تحت المتابعة الفنية', 'متوقفة للصيانة / بانتظار قطعة'];
+    const DELIVERY_CONDITIONS = ['سليمة ومكتملة عند التسليم', 'نواقص عند التسليم — قيد الاستكمال', 'بانتظار تجهيز الموقع لدى العميل'];
+    const TRANSPORT_OPTIONS = ['نعم', 'لا'];
+    const WARRANTY_VISIT_TYPES = ['ضمن الكفالة', 'خارج الكفالة'];
 
     let state = null;
     let currentUserRole = null;
     let currentUserName = '';
     let activeRoute = 'dashboard';
     let selectedCustomerId = null;
+    let selectedMachineId = null;
+    let machineCodeQuickQuery = '';
     let customerDetailTab = 'machines';
     let customerSearchQuery = '';
     let ticketStatusFilter = 'ALL';
@@ -442,6 +450,18 @@
       if (currentUserName && currentUserName.trim()) return currentUserName.trim();
       if (currentUserRole === 'manager') return 'المدير العام';
       return ROLES[currentUserRole]?.label || 'مستخدم';
+    }
+
+    function getTeamEngineersList() {
+      const names = new Set();
+      if (currentUserName && currentUserName.trim()) names.add(currentUserName.trim());
+      if (state) {
+        (state.teamMembers || []).forEach(m => { if (m && m.name && m.name.trim()) names.add(m.name.trim()); });
+        (state.tickets || []).forEach(t => { if (t && !t._isSeed && t.technician && t.technician.trim()) names.add(t.technician.trim()); });
+        (state.tempReports || []).forEach(r => { if (r && r.technicianName && r.technicianName.trim()) names.add(r.technicianName.trim()); });
+        (state.shipments || []).forEach(s => { if (s && !s._isSeed && s.technician && s.technician.trim()) names.add(s.technician.trim()); });
+      }
+      return Array.from(names);
     }
 
     function nowAuditStamp() {
@@ -1174,7 +1194,147 @@
     function formatDuration(val, unit) {
       const n = Number(val);
       if (!n || n <= 0) return '-';
-      return `${n} ${unit || 'ساعة'}`;
+      const u = unit || 'ساعة';
+      if (n === 1 && u === 'يوم') return 'يوم';
+      return `${n} ${u}`;
+    }
+
+    function parsePartNumericQty(q) {
+      if (typeof q === 'number' && !isNaN(q)) return q;
+      const m = String(q || '').trim().match(/^([0-9]+(?:\.[0-9]+)?)/);
+      return m ? parseFloat(m[1]) : 1;
+    }
+
+    function formatPartQtyForExcel(q) {
+      const s = String(q ?? '1').trim();
+      if (!s) return 1;
+      if (/^[0-9]+(?:\.[0-9]+)?$/.test(s)) return Number(s);
+      return s;
+    }
+
+    function isShipmentLinkedToTicket(s) {
+      if (!s) return false;
+      if (s.linkedTicketId) return true;
+      const n = s.notes || '';
+      return n.startsWith('مرتبط بالتذكرة ') || n.startsWith('موثق من التقرير ');
+    }
+
+    function getMachineOperationalStatus(machine) {
+      if (!machine) return { label: 'غير محدد', badgeClass: 'bg-slate-100 text-slate-600 border-slate-200' };
+      let st = machine.operationalStatus || '';
+      if (!st) {
+        if (!machine.commissioningDate) {
+          st = 'بانتظار التشغيل';
+        } else {
+          const hasOpenTicket = (state.tickets || []).some(t => t.machineId === machine.id && t.status !== 'مغلقة');
+          st = hasOpenTicket ? 'تحت المتابعة الفنية' : 'تعمل بكفاءة';
+        }
+      }
+      const map = {
+        'تعمل بكفاءة': 'bg-[#DCFCE7] text-[#15803D] border-emerald-200',
+        'بانتظار التشغيل': 'bg-indigo-50 text-indigo-800 border-indigo-200',
+        'تحت المتابعة الفنية': 'bg-[#FEF3C7] text-[#B45309] border-amber-300',
+        'متوقفة للصيانة / بانتظار قطعة': 'bg-[#FEE2E2] text-[#B91C1C] border-rose-200'
+      };
+      return {
+        label: st,
+        badgeClass: map[st] || 'bg-slate-100 text-slate-700 border-slate-200'
+      };
+    }
+
+    function openMachineDossier(machineId) {
+      const m = getMachine(machineId);
+      if (!m) return showToast('لم يتم العثور على الماكينة المطلوبة', 'error');
+      selectedMachineId = m.id;
+      selectedCustomerId = m.customerId;
+      activeRoute = 'machine_dossier';
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderMachineCodeLookupBar() {
+      const allMachines = state.machines || [];
+      const datalistOpts = allMachines.map(m => {
+        const c = getCustomer(m.customerId);
+        return `<option value="${escapeHtml(m.serialNumber)}">${escapeHtml(m.model)} — ${escapeHtml(c ? c.name : '')}</option>`;
+      }).join('');
+
+      return `
+        <form onsubmit="handleQuickMachineCodeLookup(event)" class="card-surface rounded-2xl p-3.5 bg-gradient-to-l from-slate-900 to-[#041022] text-white flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 shadow-sm">
+          <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-xl bg-red-500/20 border border-red-400/30 flex items-center justify-center shrink-0">
+              <i data-lucide="cpu" class="w-4 h-4 text-red-300"></i>
+            </div>
+            <div>
+              <div class="text-xs sm:text-sm font-extrabold">وصول سريع لملف المكنة برمزها / رقمها</div>
+              <div class="text-[11px] text-slate-300">أدخل رمز المكنة (مثال: C015 أو D069 أو S022) لعرض حالتها وسجلها الكامل منذ التسليم</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 sm:w-80">
+            <input type="text" id="quickMachineCodeInput" list="allMachineCodesDatalist" value="${escapeHtml(machineCodeQuickQuery)}"
+              placeholder="أدخل رقم / رمز المكنة..."
+              class="flex-1 px-3.5 py-2 rounded-xl bg-white/95 text-[#0F172A] placeholder-slate-400 font-mono text-xs sm:text-sm font-extrabold focus:outline-none" />
+            <datalist id="allMachineCodesDatalist">${datalistOpts}</datalist>
+            <button type="submit" class="px-4 py-2 rounded-xl bg-[#DC2626] hover:bg-[#B91C1C] text-white text-xs font-extrabold shrink-0 transition">
+              فتح الملف
+            </button>
+          </div>
+        </form>
+      `;
+    }
+
+    function handleQuickMachineCodeLookup(e) {
+      if (e) e.preventDefault();
+      const input = document.getElementById('quickMachineCodeInput');
+      const raw = (input ? input.value : '').trim();
+      if (!raw) return showToast('يرجى إدخال رقم أو رمز المكنة أولاً', 'info');
+      machineCodeQuickQuery = raw;
+      const q = raw.toLowerCase();
+
+      const exactMatches = state.machines.filter(m => (m.serialNumber || '').trim().toLowerCase() === q);
+      if (exactMatches.length === 1) {
+        machineCodeQuickQuery = '';
+        return openMachineDossier(exactMatches[0].id);
+      }
+      const partialMatches = exactMatches.length > 1
+        ? exactMatches
+        : state.machines.filter(m =>
+            (m.serialNumber || '').toLowerCase().includes(q) ||
+            (m.model || '').toLowerCase().includes(q)
+          );
+
+      if (partialMatches.length === 0) {
+        return showToast(`لا توجد مكنة مسجلة بالرمز "${raw}"`, 'error');
+      }
+      if (partialMatches.length === 1) {
+        machineCodeQuickQuery = '';
+        return openMachineDossier(partialMatches[0].id);
+      }
+
+      openModal(`نتائج البحث عن رمز المكنة (${raw})`, `
+        <div class="space-y-2.5">
+          <p class="text-xs text-slate-600 font-bold">وُجدت (${partialMatches.length}) ماكينات مطابقة لهذا الرمز، اختر المكنة المطلوبة لفتح ملفها:</p>
+          <div class="space-y-2 max-h-80 overflow-y-auto">
+            ${partialMatches.map(m => {
+              const cust = getCustomer(m.customerId);
+              const op = getMachineOperationalStatus(m);
+              return `
+                <button type="button" onclick="closeModal(); openMachineDossier('${m.id}');"
+                  class="w-full text-right p-3.5 rounded-xl bg-slate-50 hover:bg-blue-50 border border-slate-200 hover:border-blue-300 transition flex items-center justify-between gap-3">
+                  <div>
+                    <div class="text-xs sm:text-sm font-extrabold text-[#0F172A]">
+                      <span class="font-mono px-2 py-0.5 rounded bg-slate-900 text-white ml-1.5">${escapeHtml(m.serialNumber)}</span>
+                      ${escapeHtml(m.model)}
+                    </div>
+                    <div class="text-xs text-slate-600 mt-1">الشركة / العميل: <strong>${escapeHtml(cust ? cust.name : '-')}</strong> • التسليم: ${escapeHtml(m.deliveryDate || '-')}</div>
+                  </div>
+                  <span class="px-2.5 py-1 rounded-lg text-[11px] font-bold border shrink-0 ${op.badgeClass}">${escapeHtml(op.label)}</span>
+                </button>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `);
     }
 
     function getMachineWarrantyInfo(machine) {
@@ -1233,7 +1393,7 @@
       const recentTickets = state.tickets.filter(t => t.machineId === machineId && (!t.date || t.date >= cutoffStr));
       const partFreq = {};
       recentTickets.forEach(t => (t.partsUsed || []).forEach(p => {
-        partFreq[p.name] = (partFreq[p.name] || 0) + Number(p.qty || 1);
+        partFreq[p.name] = (partFreq[p.name] || 0) + parsePartNumericQty(p.qty);
       }));
       const repeatedPart = Object.entries(partFreq).find(([, cnt]) => cnt >= 2);
 
@@ -1314,7 +1474,7 @@
     function getChatParticipantsList() {
       const names = new Set(['الجميع', 'المدير العام']);
       (state.teamMembers || []).forEach(m => { if (m.name) names.add(m.name.trim()); });
-      TEAM_ENGINEERS.forEach(n => names.add(n));
+      getTeamEngineersList().forEach(n => names.add(n));
       return Array.from(names);
     }
 
@@ -1720,16 +1880,17 @@
     // =========================================================================
     function buildPartRowHtml(part = {}, showDeliveryAndRma = true) {
       const pName = part.name || '';
-      const pQty = part.qty || 1;
+      const pQty = part.qty ?? 1;
       const pClass = part.classification || 'ضمن الكفالة';
       const pDeliv = part.deliveryMethod || 'شحن خارجي';
       const pRma = part.rmaStatus || 'لا تتطلب إرجاع';
+      const pNote = part.note || '';
 
       return `
         <div class="part-item-row p-2.5 rounded-xl bg-white border border-slate-200 space-y-2 relative">
           <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 items-center">
-            <input type="text" data-field="name" list="partsCatalogList" value="${escapeHtml(pName)}" placeholder="اختر أو اكتب اسم القطعة..." class="sm:col-span-6 px-3 py-2 bg-slate-50 border border-slate-300 rounded-lg text-xs" />
-            <input type="number" data-field="qty" value="${pQty}" min="1" title="الكمية" class="sm:col-span-2 px-2 py-2 bg-slate-50 border border-slate-300 rounded-lg text-xs text-center font-bold" />
+            <input type="text" data-field="name" list="partsCatalogList" value="${escapeHtml(pName)}" placeholder="وصف / اسم القطعة..." class="sm:col-span-5 px-3 py-2 bg-slate-50 border border-slate-300 rounded-lg text-xs" />
+            <input type="text" data-field="qty" value="${escapeHtml(pQty)}" placeholder="العدد (مثال: 2 أو 43.5 متر)" title="الكمية / العدد" class="sm:col-span-3 px-2 py-2 bg-slate-50 border border-slate-300 rounded-lg text-xs text-center font-bold" />
             <select data-field="classification" class="sm:col-span-3 px-2.5 py-2 bg-slate-50 border border-slate-300 rounded-lg text-xs font-bold">
               ${PART_CLASSIFICATIONS.map(cl => `<option value="${cl}" ${pClass === cl ? 'selected' : ''}>${cl}</option>`).join('')}
             </select>
@@ -1738,15 +1899,20 @@
             </button>
           </div>
           ${showDeliveryAndRma ? `
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
               <select data-field="deliveryMethod" class="px-2.5 py-1.5 bg-slate-50 border border-slate-300 rounded-lg text-xs font-bold">
                 ${DELIVERY_METHODS.map(dm => `<option value="${dm}" ${pDeliv === dm ? 'selected' : ''}>${dm}</option>`).join('')}
               </select>
               <select data-field="rmaStatus" class="px-2.5 py-1.5 bg-slate-50 border border-slate-300 rounded-lg text-xs font-bold">
                 ${RMA_STATUSES.map(rm => `<option value="${rm}" ${pRma === rm ? 'selected' : ''}>${rm}</option>`).join('')}
               </select>
+              <input type="text" data-field="note" value="${escapeHtml(pNote)}" placeholder="ملاحظة للقطعة (اختياري)..." class="px-2.5 py-1.5 bg-slate-50 border border-slate-300 rounded-lg text-xs" />
             </div>
-          ` : ''}
+          ` : `
+            <div>
+              <input type="text" data-field="note" value="${escapeHtml(pNote)}" placeholder="ملاحظة خاصة بهذه القطعة (اختياري)..." class="w-full px-2.5 py-1.5 bg-slate-50 border border-slate-300 rounded-lg text-xs" />
+            </div>
+          `}
         </div>
       `;
     }
@@ -1779,11 +1945,13 @@
       rows.forEach(r => {
         const name = (r.querySelector('[data-field="name"]')?.value || '').trim();
         if (!name) return;
-        const qty = parseInt(r.querySelector('[data-field="qty"]')?.value, 10) || 1;
+        const rawQty = (r.querySelector('[data-field="qty"]')?.value || '').trim();
+        const qty = formatPartQtyForExcel(rawQty || '1');
         const classification = r.querySelector('[data-field="classification"]')?.value || 'ضمن الكفالة';
         const deliveryMethod = r.querySelector('[data-field="deliveryMethod"]')?.value || 'شحن خارجي';
         const rmaStatus = r.querySelector('[data-field="rmaStatus"]')?.value || 'لا تتطلب إرجاع';
-        parts.push({ name, qty, classification, deliveryMethod, rmaStatus });
+        const note = (r.querySelector('[data-field="note"]')?.value || '').trim();
+        parts.push({ name, qty, classification, deliveryMethod, rmaStatus, note });
       });
       return parts;
     }
@@ -1825,6 +1993,9 @@
         customerId: fd.get('customerId') || '',
         machineId: fd.get('machineId') || '',
         technicianName: fd.get('technicianName') || '',
+        recipientName: fd.get('recipientName') || '',
+        warrantyStatus: fd.get('warrantyStatus') || 'ضمن الكفالة',
+        withTransport: fd.get('withTransport') || 'نعم',
         durationValue: fd.get('durationValue') || '1',
         durationUnit: fd.get('durationUnit') || 'ساعة',
         callReason: fd.get('callReason') || '',
@@ -1860,9 +2031,13 @@
       const data = existing || prefillData || draft || {};
       const selCust = data.customerId || '';
       const selMach = data.machineId || '';
+      const custObj = selCust ? getCustomer(selCust) : null;
       const custOptions = state.customers.map(c => `<option value="${c.id}" ${c.id === selCust ? 'selected' : ''}>${escapeHtml(c.name)}</option>`).join('');
       const initialParts = (data.parts && data.parts.length) ? data.parts : [{}];
       const defaultTechName = data.technicianName || getActiveOperatorName();
+      const defaultRecipient = data.recipientName || (custObj && custObj.contactPerson) || '';
+      const defaultWarranty = data.warrantyStatus || 'ضمن الكفالة';
+      const defaultTransport = data.withTransport || 'نعم';
 
       const modalTitle = existing
         ? (currentUserRole === 'technician' ? `تعديل تقرير الصيانة المؤقت (${existing.id})` : `مراجعة وتعديل التقرير قبل التوثيق (${existing.id})`)
@@ -1879,15 +2054,15 @@
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1">العميل *</label>
-              <select name="customerId" id="tempCustSelect" required onchange="filterMachinesByCustomer('tempCustSelect', 'tempMachSelect', 'tempWarrantyHint')" class="w-full px-3 py-2 border border-slate-300 rounded-xl bg-white">
+              <label class="block text-xs font-bold text-slate-700 mb-1">الشركة / العميل *</label>
+              <select name="customerId" id="tempCustSelect" required onchange="filterMachinesByCustomer('tempCustSelect', 'tempMachSelect', 'tempWarrantyHint', '', 'tempRecipientInput')" class="w-full px-3 py-2 border border-slate-300 rounded-xl bg-white">
                 <option value="">اختر العميل...</option>
                 ${custOptions}
               </select>
             </div>
             <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1">الماكينة المسجلة للعميل *</label>
-              <select name="machineId" id="tempMachSelect" required onchange="updateMachineWarrantyHint('tempMachSelect', 'tempWarrantyHint')" class="w-full px-3 py-2 border border-slate-300 rounded-xl bg-white">
+              <label class="block text-xs font-bold text-slate-700 mb-1">رقم ومعلومات المكنة *</label>
+              <select name="machineId" id="tempMachSelect" required onchange="updateMachineWarrantyHint('tempMachSelect', 'tempWarrantyHint', 'tempWarrantySelect')" class="w-full px-3 py-2 border border-slate-300 rounded-xl bg-white">
                 <option value="">اختر العميل أولاً...</option>
               </select>
             </div>
@@ -1897,29 +2072,48 @@
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1">اسم الفني المنفّذ *</label>
+              <label class="block text-xs font-bold text-slate-700 mb-1">منفذ الصيانة (الفني) *</label>
               <input type="text" name="technicianName" list="tempTechList" required value="${escapeHtml(defaultTechName)}" class="w-full px-3 py-2 border border-slate-300 rounded-xl font-bold" />
-              <datalist id="tempTechList">${renderDatalistOptions(TEAM_ENGINEERS)}</datalist>
+              <datalist id="tempTechList">${renderDatalistOptions(getTeamEngineersList())}</datalist>
             </div>
             <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1">مدة العمل الميداني</label>
+              <label class="block text-xs font-bold text-slate-700 mb-1">مستلم الصيانة لدى العميل</label>
+              <input type="text" name="recipientName" id="tempRecipientInput" value="${escapeHtml(defaultRecipient)}" placeholder="مثال: عامل ماكينة / اسم المسؤول..." class="w-full px-3 py-2 border border-slate-300 rounded-xl" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">مدة الصيانة</label>
               <div class="flex gap-1.5">
-                <input type="number" step="0.5" min="0" name="durationValue" value="${escapeHtml(data.durationValue || '1')}" class="w-24 px-2.5 py-2 border border-slate-300 rounded-xl text-center" />
+                <input type="number" step="0.5" min="0" name="durationValue" value="${escapeHtml(data.durationValue || '1')}" class="w-20 px-2 py-2 border border-slate-300 rounded-xl text-center" />
                 <select name="durationUnit" class="flex-1 px-2 py-2 border border-slate-300 rounded-xl font-bold bg-white text-xs">
                   ${DURATION_UNITS.map(u => `<option value="${u}" ${(data.durationUnit || 'ساعة') === u ? 'selected' : ''}>${u}</option>`).join('')}
                 </select>
               </div>
             </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">ضمن الكفالة</label>
+              <select name="warrantyStatus" id="tempWarrantySelect" class="w-full px-3 py-2 border border-slate-300 rounded-xl font-bold bg-white text-xs">
+                ${WARRANTY_VISIT_TYPES.map(w => `<option value="${w}" ${defaultWarranty === w ? 'selected' : ''}>${w}</option>`).join('')}
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">مع المواصلات</label>
+              <select name="withTransport" class="w-full px-3 py-2 border border-slate-300 rounded-xl font-bold bg-white text-xs">
+                ${TRANSPORT_OPTIONS.map(tr => `<option value="${tr}" ${defaultTransport === tr ? 'selected' : ''}>${tr}</option>`).join('')}
+              </select>
+            </div>
           </div>
 
           <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">وصف العطل / سبب الزيارة *</label>
-            <input type="text" name="callReason" required value="${escapeHtml(data.callReason || '')}" placeholder="اشرح المشكلة التي تم فحصها..." class="w-full px-3 py-2 border border-slate-300 rounded-xl" />
+            <label class="block text-xs font-bold text-slate-700 mb-1">سبب العطل / الزيارة *</label>
+            <input type="text" name="callReason" required value="${escapeHtml(data.callReason || '')}" placeholder="مثال: رطوبة شديدة / اختلاف الوزن / تحديث..." class="w-full px-3 py-2 border border-slate-300 rounded-xl" />
           </div>
 
           <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">ما تم إنجازه والحل المنفذ *</label>
-            <textarea name="solutionApplied" rows="3" required placeholder="اكتب تفاصيل الإصلاح والاختبار..." class="w-full px-3 py-2 border border-slate-300 rounded-xl">${escapeHtml(data.solutionApplied || '')}</textarea>
+            <label class="block text-xs font-bold text-slate-700 mb-1">الصيانة المنفذة *</label>
+            <textarea name="solutionApplied" rows="3" required placeholder="اكتب تفاصيل الصيانة والإصلاح المنفذ..." class="w-full px-3 py-2 border border-slate-300 rounded-xl">${escapeHtml(data.solutionApplied || '')}</textarea>
           </div>
 
           <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5">
@@ -1945,7 +2139,8 @@
       `);
 
       if (selCust) {
-        filterMachinesByCustomer('tempCustSelect', 'tempMachSelect', 'tempWarrantyHint', selMach);
+        filterMachinesByCustomer('tempCustSelect', 'tempMachSelect', 'tempWarrantyHint', selMach, 'tempRecipientInput');
+        if (!existing && !data.warrantyStatus) updateMachineWarrantyHint('tempMachSelect', 'tempWarrantyHint', 'tempWarrantySelect');
       }
     }
 
@@ -1954,7 +2149,11 @@
       const fd = new FormData(e.target);
       const customerId = fd.get('customerId');
       const machineId = fd.get('machineId');
+      const custObj = getCustomer(customerId);
       const technicianName = (fd.get('technicianName') || '').trim() || getActiveOperatorName();
+      const recipientName = (fd.get('recipientName') || '').trim() || (custObj && custObj.contactPerson) || 'عامل ماكينة';
+      const warrantyStatus = fd.get('warrantyStatus') || 'ضمن الكفالة';
+      const withTransport = fd.get('withTransport') || 'نعم';
       const durationValue = parseFloat(fd.get('durationValue')) || 0;
       const durationUnit = fd.get('durationUnit') || 'ساعة';
       const callReason = fd.get('callReason').trim();
@@ -1971,6 +2170,9 @@
         rep.customerId = customerId;
         rep.machineId = machineId;
         rep.technicianName = technicianName;
+        rep.recipientName = recipientName;
+        rep.warrantyStatus = warrantyStatus;
+        rep.withTransport = withTransport;
         rep.durationValue = durationValue;
         rep.durationUnit = durationUnit;
         rep.callReason = callReason;
@@ -2000,6 +2202,9 @@
         status: 'pending',
         forceLockedBySupervisor: false,
         technicianName,
+        recipientName,
+        warrantyStatus,
+        withTransport,
         durationValue,
         durationUnit,
         callReason,
@@ -2024,6 +2229,7 @@
       const nowIso = new Date().toISOString();
       const ticketId = nextSequentialCode('MNT', 'ticket');
       const today = rep.date || nowIso.split('T')[0];
+      const custObj = getCustomer(rep.customerId);
 
       state.tickets.unshift({
         id: ticketId,
@@ -2033,6 +2239,9 @@
         updatedAt: nowIso,
         status: 'مغلقة',
         technician: rep.technicianName,
+        recipientName: rep.recipientName || (custObj && custObj.contactPerson) || 'عامل ماكينة',
+        warrantyStatus: rep.warrantyStatus || 'ضمن الكفالة',
+        withTransport: rep.withTransport || 'نعم',
         durationValue: rep.durationValue,
         durationUnit: rep.durationUnit,
         callReason: rep.callReason,
@@ -2051,6 +2260,7 @@
         const refCode = isHand ? nextSequentialCode('HND', 'handover') : nextSequentialCode('SHP', 'shipment');
         state.shipments.unshift({
           id: refCode,
+          linkedTicketId: ticketId,
           customerId: rep.customerId,
           machineId: rep.machineId,
           partName: p.name,
@@ -2060,11 +2270,13 @@
           rmaStatus: p.rmaStatus,
           status: isHand ? 'تم التسليم باليد' : 'جاهزة للشحن',
           technician: rep.technicianName,
+          recipientName: rep.recipientName || (custObj && custObj.contactPerson) || 'عامل ماكينة',
+          faultReason: rep.callReason,
           carrier: isHand ? 'تسليم باليد أثناء الصيانة' : 'شركة شحن معتمدة',
           trackingNumber: refCode,
           dispatchDate: today,
           updatedAt: nowIso,
-          notes: `موثق من التقرير ${rep.id} -> تذكرة ${ticketId}`,
+          notes: p.note ? `${p.note} (تذكرة ${ticketId})` : `موثق من التقرير ${rep.id} -> تذكرة ${ticketId}`,
           audit: { createdBy: stamp, updatedBy: stamp }
         });
       });
@@ -2101,6 +2313,7 @@
       const approvedList = state.tempReports.filter(r => r.status === 'approved');
 
       return `
+        ${renderMachineCodeLookupBar()}
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <h1 class="text-xl sm:text-2xl font-extrabold text-[#0F172A]">ملاحظات وتقارير الفنيين الميدانية</h1>
@@ -2163,8 +2376,11 @@
               </div>
 
               <h3 class="text-sm sm:text-base font-extrabold text-[#0F172A]">${escapeHtml(r.callReason)}</h3>
-              <div class="text-xs text-slate-600">
-                العميل: <strong>${cust ? escapeHtml(cust.name) : '-'}</strong> • الماكينة: <span class="font-mono font-bold">${mach ? `${escapeHtml(mach.model)} (${escapeHtml(mach.serialNumber)})` : '-'}</span>
+              <div class="text-xs text-slate-600 flex flex-wrap items-center gap-1.5">
+                <span>العميل: <strong>${cust ? escapeHtml(cust.name) : '-'}</strong></span>
+                ${mach ? `• <button type="button" onclick="openMachineDossier('${mach.id}')" class="inline-flex items-center gap-1 font-mono font-extrabold text-[#1D4ED8] hover:underline">[${escapeHtml(mach.serialNumber)}] ${escapeHtml(mach.model)}</button>` : ''}
+                ${r.recipientName ? `• المستلم: <strong>${escapeHtml(r.recipientName)}</strong>` : ''}
+                ${r.withTransport ? `• مواصلات: <strong>${escapeHtml(r.withTransport)}</strong>` : ''}
               </div>
 
               <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/80 text-xs text-slate-700 whitespace-pre-line">
@@ -2221,13 +2437,21 @@
     // =========================================================================
     // 7. NAVIGATION & CUSTOMER-MACHINE FILTERING HELPERS
     // =========================================================================
-    function filterMachinesByCustomer(custSelectId, machSelectId, warrantyHintId, preselectMachId = '') {
+    function filterMachinesByCustomer(custSelectId, machSelectId, warrantyHintId, preselectMachId = '', recipientInputId = '') {
       const custId = document.getElementById(custSelectId)?.value || '';
       const machSel = document.getElementById(machSelectId);
       const hintBox = document.getElementById(warrantyHintId);
       if (!machSel) return;
 
       if (hintBox) hintBox.classList.add('hidden');
+
+      if (custId && recipientInputId) {
+        const recEl = document.getElementById(recipientInputId);
+        const cust = getCustomer(custId);
+        if (recEl && !recEl.value.trim() && cust && cust.contactPerson) {
+          recEl.value = cust.contactPerson;
+        }
+      }
 
       if (!custId) {
         machSel.innerHTML = `<option value="">اختر العميل أولاً...</option>`;
@@ -2240,16 +2464,17 @@
         return;
       }
 
+      const autoMachId = preselectMachId || (custMachines.length === 1 ? custMachines[0].id : '');
       machSel.innerHTML = `<option value="">اختر الماكينة...</option>` + custMachines.map(m =>
-        `<option value="${m.id}" ${m.id === preselectMachId ? 'selected' : ''}>${escapeHtml(m.model)} (${escapeHtml(m.serialNumber)})</option>`
+        `<option value="${m.id}" ${m.id === autoMachId ? 'selected' : ''}>[${escapeHtml(m.serialNumber)}] ${escapeHtml(m.model)}</option>`
       ).join('');
 
-      if (preselectMachId) {
+      if (autoMachId) {
         updateMachineWarrantyHint(machSelectId, warrantyHintId);
       }
     }
 
-    function updateMachineWarrantyHint(machSelectId, warrantyHintId) {
+    function updateMachineWarrantyHint(machSelectId, warrantyHintId, warrantySelectId = '') {
       const machId = document.getElementById(machSelectId)?.value || '';
       const hintBox = document.getElementById(warrantyHintId);
       if (!hintBox) return;
@@ -2259,9 +2484,17 @@
       }
       const m = getMachine(machId);
       const w = getMachineWarrantyInfo(m);
+      const op = getMachineOperationalStatus(m);
       hintBox.className = `text-xs font-bold px-3 py-2 rounded-xl border ${w.badgeClass}`;
-      hintBox.textContent = `حالة كفالة الماكينة المختارة: ${w.label}`;
+      hintBox.textContent = `رقم المكنة (${m.serialNumber}) — الكفالة: ${w.label} • الحالة: ${op.label}`;
       hintBox.classList.remove('hidden');
+
+      if (warrantySelectId) {
+        const wSel = document.getElementById(warrantySelectId);
+        if (wSel) {
+          wSel.value = w.status === 'in_warranty' ? 'ضمن الكفالة' : 'خارج الكفالة';
+        }
+      }
     }
 
     function toggleQuickAddMenu(e) {
@@ -2274,13 +2507,18 @@
     document.addEventListener('click', () => closeQuickAddMenu());
 
     function navigate(route, opts = {}) {
-      if (currentUserRole === 'technician' && !['tech_reports', 'customers', 'tickets'].includes(route)) {
+      if (currentUserRole === 'technician' && !['tech_reports', 'customers', 'tickets', 'machine_dossier'].includes(route)) {
         route = 'tech_reports';
       }
       activeRoute = route;
+      if (opts.machineId !== undefined) {
+        selectedMachineId = opts.machineId;
+      } else if (route !== 'machine_dossier') {
+        selectedMachineId = null;
+      }
       if (opts.customerId !== undefined) {
         selectedCustomerId = opts.customerId;
-      } else if (route !== 'customers') {
+      } else if (route !== 'customers' && route !== 'machine_dossier') {
         selectedCustomerId = null;
       }
       if (opts.customerTab) {
@@ -2378,7 +2616,7 @@
       };
 
       document.getElementById('desktopNav').innerHTML = navItems.map(item => {
-        const active = activeRoute === item.id;
+        const active = activeRoute === item.id || (activeRoute === 'machine_dossier' && item.id === 'customers');
         return `
           <button type="button" onclick="navigate('${item.id}')"
             class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-bold transition ${
@@ -2396,7 +2634,7 @@
       }).join('');
 
       document.getElementById('mobileNav').innerHTML = navItems.map(item => {
-        const active = activeRoute === item.id;
+        const active = activeRoute === item.id || (activeRoute === 'machine_dossier' && item.id === 'customers');
         return `
           <button type="button" onclick="navigate('${item.id}')"
             class="flex-1 flex flex-col items-center justify-center gap-0.5 py-1.5 px-1 rounded-xl text-[11px] font-bold transition min-h-[48px] ${
@@ -2453,13 +2691,13 @@
           techMonthlyCounts[t.technician] = (techMonthlyCounts[t.technician] || 0) + 1;
         }
         (t.partsUsed || []).forEach(p => {
-          partUsageCounts[p.name] = (partUsageCounts[p.name] || 0) + Number(p.qty || 1);
+          partUsageCounts[p.name] = (partUsageCounts[p.name] || 0) + parsePartNumericQty(p.qty);
         });
       });
 
       state.shipments.forEach(s => {
-        if (s.partName) {
-          partUsageCounts[s.partName] = (partUsageCounts[s.partName] || 0) + Number(s.qty || 1);
+        if (s.partName && !isShipmentLinkedToTicket(s)) {
+          partUsageCounts[s.partName] = (partUsageCounts[s.partName] || 0) + parsePartNumericQty(s.qty);
         }
       });
 
@@ -2522,6 +2760,8 @@
           </div>
         ` : ''}
 
+        ${renderMachineCodeLookupBar()}
+
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <h1 class="text-xl sm:text-2xl font-extrabold text-[#0F172A]">لوحة المتابعة والتحليلات — شركة دلتا</h1>
@@ -2570,7 +2810,7 @@
                     <div class="text-xs font-extrabold text-[#0F172A]">${escapeHtml(item.machine.model)} <span class="font-mono text-slate-500">(${escapeHtml(item.machine.serialNumber)})</span></div>
                     <div class="text-[11px] text-slate-600">${item.customer ? escapeHtml(item.customer.name) : ''} • متبقي <strong>${item.warranty.remainingDays}</strong> يوم</div>
                   </div>
-                  ${item.customer ? `<button type="button" onclick="navigate('customers', {customerId: '${item.customer.id}'})" class="px-2.5 py-1 rounded-lg bg-amber-100 hover:bg-amber-200 text-[#92400E] text-xs font-bold shrink-0">عرض</button>` : ''}
+                  <button type="button" onclick="openMachineDossier('${item.machine.id}')" class="px-2.5 py-1 rounded-lg bg-amber-100 hover:bg-amber-200 text-[#92400E] text-xs font-bold shrink-0">ملف المكنة</button>
                 </div>
               `).join('')}
             </div>
@@ -2586,13 +2826,13 @@
             ${topFaultyMachines.length === 0 ? `<p class="text-xs text-slate-400 py-4 text-center">لا توجد بلاغات صيانة بعد.</p>` : `
               <div class="space-y-2.5">
                 ${topFaultyMachines.map((m, idx) => `
-                  <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/80 flex items-center justify-between gap-3">
+                  <button type="button" onclick="openMachineDossier('${m.machineId}')" class="w-full text-right p-3 rounded-xl bg-slate-50 hover:bg-blue-50 border border-slate-200/80 hover:border-blue-300 transition flex items-center justify-between gap-3">
                     <div class="min-w-0">
                       <div class="text-xs sm:text-sm font-bold text-[#0F172A] truncate">${idx + 1}. ${escapeHtml(m.model)}</div>
-                      <div class="text-[11px] text-slate-500 font-mono">${escapeHtml(m.serial)} • ${escapeHtml(m.customerName)}</div>
+                      <div class="text-[11px] text-slate-500 font-mono">رمز المكنة: ${escapeHtml(m.serial)} • ${escapeHtml(m.customerName)}</div>
                     </div>
                     <span class="px-2.5 py-1 rounded-lg bg-[#FEE2E2] text-[#B91C1C] text-xs font-extrabold shrink-0">${m.count} بلاغ</span>
-                  </div>
+                  </button>
                 `).join('')}
               </div>
             `}
@@ -2737,6 +2977,17 @@
                 <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-bold shrink-0">${machines.length} ماكينة</span>
               </div>
               <div class="text-xs text-slate-600">المسؤول: <strong>${escapeHtml(c.contactPerson || '-')}</strong></div>
+              ${machines.length ? `
+                <div class="flex flex-wrap gap-1.5 pt-1">
+                  ${machines.map(m => `
+                    <button type="button" onclick="openMachineDossier('${m.id}')" title="فتح ملف المكنة منذ التسليم"
+                      class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-slate-900 hover:bg-[#1D4ED8] text-white font-mono text-[11px] font-extrabold transition">
+                      <span>${escapeHtml(m.serialNumber)}</span>
+                      <span class="font-sans font-normal text-slate-300 text-[10px]">(${escapeHtml(m.model)})</span>
+                    </button>
+                  `).join('')}
+                </div>
+              ` : ''}
               ${hasRecurring ? `<div class="text-[11px] font-bold text-[#B91C1C] bg-[#FEE2E2] border border-rose-200 rounded-lg px-2.5 py-1">تنبيه: عطل متكرر على هذه الماكينة خلال 30 يوماً، يرجى مراجعة السبب الجذري</div>` : ''}
             </div>
             <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
@@ -2768,6 +3019,8 @@
       }
 
       return `
+        ${renderMachineCodeLookupBar()}
+
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <h1 class="text-xl sm:text-2xl font-extrabold text-[#0F172A]">العملاء والماكينات</h1>
@@ -2872,7 +3125,9 @@
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
             ${machines.map(m => {
               const w = getMachineWarrantyInfo(m);
+              const op = getMachineOperationalStatus(m);
               const rec = getRecurringFaultAlert(m.id);
+              const mTicketsCount = state.tickets.filter(t => t.machineId === m.id).length;
               return `
                 <div class="card-surface rounded-2xl p-5 flex flex-col justify-between gap-3">
                   <div class="space-y-2">
@@ -2881,29 +3136,38 @@
                         تنبيه: عطل متكرر على هذه الماكينة (${rec.count} بلاغات خلال 30 يوماً)${rec.repeatedPart ? ` — القطعة: ${escapeHtml(rec.repeatedPart)}` : ''}، يرجى مراجعة السبب الجذري.
                       </div>
                     ` : ''}
-                    <div class="flex items-start justify-between gap-2">
+                    <div class="flex flex-wrap items-start justify-between gap-2">
                       <div>
-                        <h3 class="text-sm sm:text-base font-extrabold text-[#0F172A]">${escapeHtml(m.model)}</h3>
-                        <div class="text-xs font-mono text-slate-500 mt-0.5">الرقم التسلسلي: ${escapeHtml(m.serialNumber)}</div>
+                        <div class="flex items-center gap-2">
+                          <span class="px-2.5 py-0.5 rounded-lg bg-[#041022] text-white font-mono text-xs font-extrabold">${escapeHtml(m.serialNumber)}</span>
+                          <h3 class="text-sm sm:text-base font-extrabold text-[#0F172A]">${escapeHtml(m.model)}</h3>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-1.5 mt-1.5">
+                          <span class="inline-flex items-center px-2 py-0.5 rounded-lg text-[11px] font-bold border ${op.badgeClass}">الحالة: ${escapeHtml(op.label)}</span>
+                          <span class="inline-flex items-center px-2 py-0.5 rounded-lg text-[11px] font-bold border ${w.badgeClass}">${escapeHtml(w.shortLabel)}</span>
+                        </div>
                       </div>
-                      <span class="inline-flex items-center px-2.5 py-1 rounded-lg text-[11px] font-bold border ${w.badgeClass}">${escapeHtml(w.label)}</span>
+                      <span class="text-[11px] font-bold px-2 py-1 rounded-lg bg-slate-100 text-slate-700">${mTicketsCount} صيانة</span>
                     </div>
-                    <div class="text-xs text-slate-600 space-y-0.5">
-                      <div>تاريخ التسليم: <span class="font-mono">${escapeHtml(m.deliveryDate || '-')}</span></div>
-                      <div>تاريخ التشغيل: <span class="font-mono">${escapeHtml(m.commissioningDate || 'لم يُفعّل بعد')}</span></div>
+                    <div class="text-xs text-slate-600 space-y-0.5 pt-1">
+                      <div>تاريخ التسليم: <span class="font-mono font-bold">${escapeHtml(m.deliveryDate || '-')}</span> ${m.deliveryCondition ? `• <span>${escapeHtml(m.deliveryCondition)}</span>` : ''}</div>
+                      <div>تاريخ التشغيل: <span class="font-mono font-bold">${escapeHtml(m.commissioningDate || 'لم يُفعّل بعد')}</span></div>
                     </div>
                     ${m.notes ? `<p class="text-xs text-slate-500">${escapeHtml(m.notes)}</p>` : ''}
                     <div class="text-[11px] text-slate-400">آخر تحديث: ${escapeHtml(m.audit?.updatedBy || '-')}</div>
                   </div>
                   <div class="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
-                    <div class="flex items-center gap-1.5">
+                    <div class="flex flex-wrap items-center gap-1.5">
+                      <button type="button" onclick="openMachineDossier('${m.id}')" class="px-3 py-1.5 rounded-xl bg-[#041022] hover:bg-slate-800 text-white text-xs font-extrabold">
+                        ملف المكنة منذ التسليم
+                      </button>
                       ${!m.commissioningDate && canUpdateMaintenanceOrParts() ? `
                         <button type="button" onclick="openCommissionMachineModal('${m.id}')" class="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">
-                          تفعيل التشغيل الآن
+                          تفعيل التشغيل
                         </button>
                       ` : (canUpdateMaintenanceOrParts() ? `
-                        <button type="button" onclick="openNewTicketModal('${cust.id}', '${m.id}')" class="px-3 py-1.5 rounded-xl bg-[#EFF6FF] hover:bg-blue-100 text-[#1D4ED8] text-xs font-bold">
-                          + تذكرة صيانة
+                        <button type="button" onclick="openNewTicketModal('${cust.id}', '${m.id}')" class="px-2.5 py-1.5 rounded-xl bg-[#EFF6FF] hover:bg-blue-100 text-[#1D4ED8] text-xs font-bold">
+                          + صيانة
                         </button>
                       ` : '')}
                       ${canEditCustomers() ? `
@@ -2913,8 +3177,8 @@
                       ` : ''}
                     </div>
                     ${canDeleteRecords() ? `
-                      <button type="button" onclick="confirmDeleteMachine('${m.id}')" class="px-2.5 py-1.5 rounded-xl text-xs font-bold text-[#B91C1C] hover:bg-rose-50">
-                        حذف الماكينة
+                      <button type="button" onclick="confirmDeleteMachine('${m.id}')" class="px-2 py-1.5 rounded-xl text-xs font-bold text-[#B91C1C] hover:bg-rose-50">
+                        حذف
                       </button>
                     ` : ''}
                   </div>
@@ -2950,7 +3214,7 @@
                   <div class="space-y-1.5">
                     <div class="flex items-center justify-between gap-2">
                       <span class="text-xs font-bold px-2.5 py-0.5 rounded-lg bg-indigo-50 text-indigo-800 border border-indigo-200">بانتظار التشغيل</span>
-                      <span class="text-xs font-mono text-slate-400">${escapeHtml(m.serialNumber)}</span>
+                      <button type="button" onclick="openMachineDossier('${m.id}')" class="text-xs font-mono font-extrabold text-[#1D4ED8] hover:underline">[${escapeHtml(m.serialNumber)}] ملف المكنة</button>
                     </div>
                     <h2 class="text-base font-extrabold text-[#0F172A]">${escapeHtml(m.model)}</h2>
                     <div class="text-xs text-slate-600">العميل: <strong>${cust ? escapeHtml(cust.name) : '-'}</strong> • تاريخ التسليم: <span class="font-mono">${escapeHtml(m.deliveryDate || '-')}</span></div>
@@ -3065,8 +3329,12 @@
                       <span class="text-xs font-bold text-[#1D4ED8]">• المنفّذ: ${escapeHtml(t.technician || '-')}</span>
                     </div>
                     <h3 class="text-sm sm:text-base font-extrabold text-[#0F172A]">${escapeHtml(t.callReason)}</h3>
-                    <div class="text-xs text-slate-500">
-                      العميل: <strong>${cust ? escapeHtml(cust.name) : '-'}</strong> • الماكينة: <span class="font-mono font-bold text-slate-700">${mach ? `${escapeHtml(mach.model)} (${escapeHtml(mach.serialNumber)})` : '-'}</span>
+                    <div class="text-xs text-slate-500 flex flex-wrap items-center gap-1.5">
+                      <span>الشركة: <strong>${cust ? escapeHtml(cust.name) : '-'}</strong></span>
+                      ${mach ? `• المكنة: <button type="button" onclick="openMachineDossier('${mach.id}')" class="font-mono font-extrabold text-[#1D4ED8] hover:underline">[${escapeHtml(mach.serialNumber)}] ${escapeHtml(mach.model)}</button>` : ''}
+                      ${t.recipientName ? `• المستلم: <strong>${escapeHtml(t.recipientName)}</strong>` : ''}
+                      ${t.warrantyStatus ? `• <span class="font-bold">${escapeHtml(t.warrantyStatus)}</span>` : ''}
+                      ${t.withTransport ? `• المواصلات: <strong>${escapeHtml(t.withTransport)}</strong>` : ''}
                     </div>
                     ${t.solutionApplied ? `
                       <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/80 text-xs text-slate-700 whitespace-pre-line">
@@ -3248,7 +3516,8 @@
                     ${getRmaBadge(s.rmaStatus)}
                   </div>
                   <div class="text-xs text-slate-600 space-y-0.5 pt-1">
-                    <div>العميل: <strong>${cust ? escapeHtml(cust.name) : '-'}</strong> ${mach ? `• <span class="font-mono">${escapeHtml(mach.serialNumber)}</span>` : ''}</div>
+                    <div>الشركة: <strong>${cust ? escapeHtml(cust.name) : '-'}</strong> ${mach ? `• المكنة: <button type="button" onclick="openMachineDossier('${mach.id}')" class="font-mono font-extrabold text-[#1D4ED8] hover:underline">[${escapeHtml(mach.serialNumber)}]</button>` : ''} ${s.recipientName ? `• المستلم: <strong>${escapeHtml(s.recipientName)}</strong>` : ''}</div>
+                    ${s.faultReason ? `<div>سبب الطلب / العطل: <strong>${escapeHtml(s.faultReason)}</strong></div>` : ''}
                     <div>المسؤول: <strong>${escapeHtml(s.technician || '-')}</strong> • التاريخ: <span class="font-mono">${escapeHtml(s.dispatchDate || '-')}</span></div>
                     <div>الجهة/الوسيلة: ${escapeHtml(s.carrier || '-')} ${s.trackingNumber ? `• مرجع: <span class="font-mono">${escapeHtml(s.trackingNumber)}</span>` : ''}</div>
                   </div>
@@ -3293,11 +3562,481 @@
       `;
     }
 
+    function renderMachineDossierView() {
+      const m = getMachine(selectedMachineId);
+      if (!m) {
+        activeRoute = 'customers';
+        return renderCustomersView();
+      }
+      const cust = getCustomer(m.customerId);
+      const w = getMachineWarrantyInfo(m);
+      const op = getMachineOperationalStatus(m);
+      const rec = getRecurringFaultAlert(m.id);
+
+      const mTickets = state.tickets
+        .filter(t => t.machineId === m.id)
+        .sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+      const mShipments = state.shipments
+        .filter(s => s.machineId === m.id)
+        .sort((a, b) => (b.dispatchDate || '').localeCompare(a.dispatchDate || ''));
+      const mStandaloneShipments = mShipments.filter(s => !isShipmentLinkedToTicket(s));
+      const mPendingReports = state.tempReports.filter(r => r.machineId === m.id && r.status === 'pending');
+
+      // Calculate total parts replaced on this machine (tickets + standalone shipments)
+      let totalPartsCount = 0;
+      let warrantyPartsCount = 0;
+      let paidPartsCount = 0;
+      mTickets.forEach(t => {
+        (t.partsUsed || []).forEach(p => {
+          const q = parsePartNumericQty(p.qty);
+          totalPartsCount += q;
+          if (p.classification === 'ضمن الكفالة') warrantyPartsCount += q;
+          else paidPartsCount += q;
+        });
+      });
+      mStandaloneShipments.forEach(s => {
+        const q = parsePartNumericQty(s.qty);
+        totalPartsCount += q;
+        if (s.classification === 'ضمن الكفالة') warrantyPartsCount += q;
+        else paidPartsCount += q;
+      });
+      const pendingRmaOnMachine = mShipments.filter(s => s.rmaStatus === 'بانتظار إرجاعها من العميل').length;
+
+      // Build unified chronological timeline since delivery (newest to oldest, with delivery & commissioning anchored clearly)
+      const timelineEvents = [];
+
+      if (m.deliveryDate) {
+        timelineEvents.push({
+          date: m.deliveryDate,
+          sortOrder: 1,
+          type: 'delivery',
+          badge: 'تسليم المكنة',
+          badgeClass: 'bg-slate-900 text-white',
+          title: `تسليم المكنة للموقع (${m.deliveryCondition || 'سليمة ومكتملة عند التسليم'})`,
+          subtitle: `الشركة: ${cust ? cust.name : '-'} • رمز المكنة: ${m.serialNumber}`,
+          details: m.notes || 'تم تسجيل تسليم الماكينة في ملف العميل.'
+        });
+      }
+
+      if (m.commissioningDate) {
+        timelineEvents.push({
+          date: m.commissioningDate,
+          sortOrder: 2,
+          type: 'commissioning',
+          badge: 'تشغيل وبداية الكفالة',
+          badgeClass: 'bg-indigo-600 text-white',
+          title: 'التشغيل الميداني الفعلي وتفعيل الكفالة السنوية (365 يوماً)',
+          subtitle: m.commissioningEngineer ? `إشراف: ${m.commissioningEngineer}` : 'تم التشغيل وتفعيل الكفالة',
+          details: m.notes || ''
+        });
+      }
+
+      (m.statusHistory || []).forEach(sh => {
+        timelineEvents.push({
+          date: (sh.date || '').slice(0, 10),
+          sortOrder: 3,
+          type: 'status',
+          badge: 'تحديث حالة المكنة',
+          badgeClass: 'bg-sky-100 text-sky-900 border border-sky-300',
+          title: `الحالة التشغيلية: ${sh.status}`,
+          subtitle: `بواسطة: ${sh.by || '-'}`,
+          details: sh.note || ''
+        });
+      });
+
+      mTickets.forEach(t => {
+        const partsSummary = (t.partsUsed || []).map(p => `${p.name} (×${p.qty}) [${p.classification}]`).join(' ، ');
+        timelineEvents.push({
+          date: t.date || '',
+          sortOrder: 4,
+          type: 'ticket',
+          id: t.id,
+          badge: `صيانة (${t.status})`,
+          badgeClass: t.status === 'مغلقة' ? 'bg-emerald-100 text-[#15803D] border border-emerald-300' : 'bg-rose-100 text-[#B91C1C] border border-rose-300',
+          title: `سبب العطل: ${t.callReason}`,
+          subtitle: `المنفذ: ${t.technician || '-'} • المستلم: ${t.recipientName || '-'} • المدة: ${formatDuration(t.durationValue, t.durationUnit)} • ${t.warrantyStatus || ''} ${t.withTransport ? `• مواصلات: ${t.withTransport}` : ''}`,
+          details: `الصيانة المنفذة: ${t.solutionApplied || '-'}${partsSummary ? `\nالقطع المستبدلة: ${partsSummary}` : ''}`
+        });
+      });
+
+      mStandaloneShipments.forEach(s => {
+        timelineEvents.push({
+          date: s.dispatchDate || '',
+          sortOrder: 5,
+          type: 'shipment',
+          id: s.id,
+          badge: s.deliveryMethod === 'تسليم باليد' ? 'تسليم قطعة باليد' : 'شحن قطعة غيار',
+          badgeClass: 'bg-purple-100 text-purple-900 border border-purple-300',
+          title: `${s.partName} (العدد: ${s.qty}) — ${s.classification || ''}`,
+          subtitle: `المستلم: ${s.recipientName || '-'} • المسؤول: ${s.technician || '-'} • الحالة: ${s.status} • المرتجع: ${s.rmaStatus || 'لا تتطلب إرجاع'}`,
+          details: [s.faultReason ? `سبب الطلب/العطل: ${s.faultReason}` : '', s.notes || ''].filter(Boolean).join(' • ')
+        });
+      });
+
+      mPendingReports.forEach(r => {
+        timelineEvents.push({
+          date: r.date || '',
+          sortOrder: 6,
+          type: 'temp',
+          id: r.id,
+          badge: 'تقرير فني قيد المراجعة',
+          badgeClass: 'bg-amber-100 text-[#B45309] border border-amber-300',
+          title: `بلاغ ميداني مؤقت: ${r.callReason}`,
+          subtitle: `الفني: ${r.technicianName || '-'} • المستلم: ${r.recipientName || '-'} • المدة: ${formatDuration(r.durationValue, r.durationUnit)}`,
+          details: r.solutionApplied || ''
+        });
+      });
+
+      // Sort chronologically from oldest (Delivery) to newest OR newest first?
+      // Let's provide chronological order from Delivery -> Latest (or clearly ordered by date ascending so "منذ التسليم" reads like a true machine biography, or descending? Wait: "يوضح حالة الماكينة منذ التسليم" reads naturally from Delivery at top or Latest with clear dates! Actually sorting oldest -> newest shows Delivery #1 -> Commissioning #2 -> Visit #3 -> Visit #4! Let's sort ascending from Delivery Day 1 down to the latest event, or let's check: in long lists, having Delivery Milestone cards at top AND timeline newest-first or oldest-first? Oldest-to-newest makes "منذ التسليم" 1 -> 2 -> 3 crystal clear, OR let's sort newest-first? Wait: if a machine has 30 maintenances, technicians want to see recent faults quickly while also seeing Delivery & Commissioning! Having the 4 Milestone Cards right at the top (Delivery + Commissioning + Warranty + Totals) AND sorting the Timeline newest-to-oldest (with Delivery & Commissioning always shown in the timeline too) gives instant access to BOTH!).
+      timelineEvents.sort((a, b) => (b.date || '').localeCompare(a.date || '') || (b.sortOrder - a.sortOrder));
+
+      return `
+        ${renderMachineCodeLookupBar()}
+
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap items-center gap-2 text-xs sm:text-sm font-bold">
+            <button type="button" onclick="navigate('customers', {customerId: '${cust ? cust.id : ''}', customerTab: 'machines'})" class="px-3 py-1.5 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-slate-700">
+              ← ${cust ? escapeHtml(cust.name) : 'العملاء والماكينات'}
+            </button>
+            <span class="text-slate-400">/</span>
+            <span class="font-mono px-2.5 py-0.5 rounded-lg bg-[#041022] text-white font-extrabold">${escapeHtml(m.serialNumber)}</span>
+            <span class="text-[#0F172A] font-extrabold">${escapeHtml(m.model)}</span>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" onclick="printMachineDossier('${m.id}')" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold flex items-center gap-1.5">
+              <i data-lucide="printer" class="w-3.5 h-3.5"></i>
+              <span>طباعة سجل المكنة</span>
+            </button>
+            ${currentUserRole === 'technician' ? `
+              <button type="button" onclick="openTempReportModal(null, {customerId: '${m.customerId}', machineId: '${m.id}'})" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold">
+                + تقرير صيانة مؤقت للمكنة
+              </button>
+            ` : ''}
+            ${canUpdateMaintenanceOrParts() ? `
+              <button type="button" onclick="openQuickMachineStatusModal('${m.id}')" class="px-3 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-[#92400E] border border-amber-300 text-xs font-extrabold">
+                تحديث حالة المكنة
+              </button>
+              <button type="button" onclick="openNewTicketModal('${m.customerId}', '${m.id}')" class="px-3.5 py-2 rounded-xl bg-[#DC2626] hover:bg-[#B91C1C] text-white text-xs font-extrabold">
+                + تسجيل صيانة للمكنة
+              </button>
+              <button type="button" onclick="openNewShipmentModal('شحن خارجي', '${m.customerId}', '${m.id}')" class="px-3 py-2 rounded-xl bg-[#1D4ED8] hover:bg-blue-800 text-white text-xs font-extrabold">
+                + صرف / شحن قطعة
+              </button>
+            ` : ''}
+            ${canEditCustomers() ? `
+              <button type="button" onclick="openEditMachineModal('${m.id}')" class="px-3 py-2 rounded-xl bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 text-xs font-bold">
+                تعديل البيانات
+              </button>
+            ` : ''}
+          </div>
+        </div>
+
+        <!-- Machine Header Identity Card -->
+        <div class="card-surface rounded-2xl p-5 space-y-3 border-r-4 border-r-[#DC2626]">
+          ${rec ? `
+            <div class="p-3 rounded-xl bg-rose-50 border border-rose-200 text-[#B91C1C] text-xs font-extrabold">
+              تنبيه فني: سُجّل عطل متكرر على هذه المكنة (${rec.count} بلاغات خلال آخر 30 يوماً)${rec.repeatedPart ? ` — تكرار استبدال: ${escapeHtml(rec.repeatedPart)}` : ''}. يُرجى فحص المسبب الجذري.
+            </div>
+          ` : ''}
+
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+            <div class="space-y-1.5">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-3 py-1 rounded-xl bg-[#041022] text-white font-mono text-sm font-extrabold">رقم المكنة: ${escapeHtml(m.serialNumber)}</span>
+                <span class="px-3 py-1 rounded-xl text-xs font-extrabold border ${op.badgeClass}">الحالة الحالية: ${escapeHtml(op.label)}</span>
+                <span class="px-3 py-1 rounded-xl text-xs font-extrabold border ${w.badgeClass}">${escapeHtml(w.label)}</span>
+              </div>
+              <h1 class="text-lg sm:text-2xl font-extrabold text-[#0F172A] pt-1">${escapeHtml(m.model)}</h1>
+              <div class="flex flex-wrap items-center gap-2 text-xs text-slate-600">
+                <span>الشركة المالكة: <strong class="text-[#0F172A]">${cust ? escapeHtml(cust.name) : '-'}</strong></span>
+                <span>• المسؤول: <strong>${cust ? escapeHtml(cust.contactPerson || '-') : '-'}</strong></span>
+                <span>• الموقع: ${cust ? escapeHtml(cust.city || '-') : '-'}</span>
+                ${cust && cust.phone ? `
+                  <span>• الهاتف: <span class="font-mono font-bold">${escapeHtml(cust.phone)}</span></span>
+                  <a href="https://wa.me/${escapeHtml(cust.phone.replace(/[^0-9]/g, '').replace(/^0/, '963'))}" target="_blank" rel="noopener" class="px-2 py-0.5 rounded-lg bg-emerald-50 text-[#15803D] border border-emerald-200 font-bold">واتساب</a>
+                ` : ''}
+              </div>
+              ${m.notes ? `<p class="text-xs text-slate-600 bg-slate-50 px-3 py-2 rounded-xl border border-slate-200/70 mt-1"><strong>ملاحظات المكنة:</strong> ${escapeHtml(m.notes)}</p>` : ''}
+            </div>
+          </div>
+        </div>
+
+        <!-- 4 Lifecycle Summary Cards Since Delivery -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+          <div class="card-surface rounded-2xl p-4">
+            <div class="text-xs font-bold text-slate-500">1. التسليم للموقع</div>
+            <div class="text-base sm:text-lg font-extrabold font-mono text-[#0F172A] mt-1">${escapeHtml(m.deliveryDate || 'غير مسجل')}</div>
+            <div class="text-[11px] text-slate-500 mt-1">${escapeHtml(m.deliveryCondition || 'سليمة ومكتملة عند التسليم')}</div>
+          </div>
+
+          <div class="card-surface rounded-2xl p-4">
+            <div class="text-xs font-bold text-slate-500">2. التشغيل والكفالة</div>
+            <div class="text-base sm:text-lg font-extrabold font-mono text-indigo-700 mt-1">${escapeHtml(m.commissioningDate || 'بانتظار التشغيل')}</div>
+            <div class="text-[11px] text-slate-500 mt-1">
+              ${!m.commissioningDate && canUpdateMaintenanceOrParts()
+                ? `<button type="button" onclick="openCommissionMachineModal('${m.id}')" class="text-indigo-700 font-extrabold underline">تفعيل التشغيل الآن</button>`
+                : escapeHtml(w.shortLabel)}
+            </div>
+          </div>
+
+          <div class="card-surface rounded-2xl p-4">
+            <div class="text-xs font-bold text-slate-500">3. إجمالي الصيانات المسجلة</div>
+            <div class="text-2xl font-extrabold text-[#DC2626] mt-1">${mTickets.length}</div>
+            <div class="text-[11px] text-slate-500 mt-1">منها ${mTickets.filter(t => t.status !== 'مغلقة').length} مفتوحة/متابعة</div>
+          </div>
+
+          <div class="card-surface rounded-2xl p-4">
+            <div class="text-xs font-bold text-slate-500">4. القطع المستبدلة للمكنة</div>
+            <div class="text-2xl font-extrabold text-[#1D4ED8] mt-1">${Math.round(totalPartsCount * 100) / 100}</div>
+            <div class="text-[11px] text-slate-500 mt-1">كفالة: ${Math.round(warrantyPartsCount * 100) / 100} • خارج: ${Math.round(paidPartsCount * 100) / 100} ${pendingRmaOnMachine ? `• مرتجع معلق: ${pendingRmaOnMachine}` : ''}</div>
+          </div>
+        </div>
+
+        <!-- Unified Chronological Timeline Since Delivery -->
+        <div class="card-surface rounded-2xl p-5 space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+            <div>
+              <h2 class="text-base font-extrabold text-[#0F172A]">السجل الزمني الكامل لحالة المكنة منذ التسليم</h2>
+              <p class="text-xs text-slate-500">يوثّق مراحل التسليم والتشغيل وكافة الصيانات والقطع وتغييرات الحالة الخاصة بالمكنة (${escapeHtml(m.serialNumber)})</p>
+            </div>
+            <span class="px-2.5 py-1 rounded-xl bg-slate-100 text-slate-700 text-xs font-extrabold">${timelineEvents.length} محطة</span>
+          </div>
+
+          ${timelineEvents.length === 0 ? `
+            <p class="text-xs text-slate-400 py-6 text-center">لا توجد أحداث مسجلة على هذه المكنة بعد.</p>
+          ` : `
+            <div class="relative pr-5 border-r-2 border-slate-200 space-y-4">
+              ${timelineEvents.map(ev => `
+                <div class="relative p-3.5 rounded-2xl bg-slate-50 border border-slate-200/90 space-y-1.5">
+                  <span class="absolute -right-[27px] top-4 w-3.5 h-3.5 rounded-full bg-white border-4 ${
+                    ev.type === 'ticket' ? 'border-[#DC2626]' : (ev.type === 'delivery' ? 'border-[#041022]' : (ev.type === 'commissioning' ? 'border-indigo-600' : 'border-[#1D4ED8]'))
+                  }"></span>
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex flex-wrap items-center gap-2">
+                      <span class="px-2.5 py-0.5 rounded-lg text-[11px] font-extrabold ${ev.badgeClass}">${escapeHtml(ev.badge)}</span>
+                      ${ev.id ? `<span class="font-mono text-xs font-bold text-slate-500">${escapeHtml(ev.id)}</span>` : ''}
+                    </div>
+                    <span class="font-mono text-xs font-extrabold text-slate-600">${escapeHtml(ev.date || '-')}</span>
+                  </div>
+                  <div class="text-xs sm:text-sm font-extrabold text-[#0F172A]">${escapeHtml(ev.title)}</div>
+                  <div class="text-[11px] text-slate-600">${escapeHtml(ev.subtitle)}</div>
+                  ${ev.details ? `<div class="text-xs text-slate-700 bg-white p-2.5 rounded-xl border border-slate-200/70 whitespace-pre-line">${escapeHtml(ev.details)}</div>` : ''}
+                  ${ev.type === 'ticket' && canUpdateMaintenanceOrParts() ? `
+                    <div class="pt-1 flex items-center gap-2">
+                      <button type="button" onclick="openEditTicketModal('${ev.id}')" class="text-[11px] font-extrabold text-[#1D4ED8] hover:underline">تعديل التذكرة</button>
+                      <span class="text-slate-300">•</span>
+                      <button type="button" onclick="printClientDocument('ticket', '${ev.id}')" class="text-[11px] font-bold text-slate-600 hover:underline">طباعة أمر العمل</button>
+                    </div>
+                  ` : ''}
+                </div>
+              `).join('')}
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    function openQuickMachineStatusModal(machineId) {
+      if (!canUpdateMaintenanceOrParts()) return showToast('تحديث حالة المكنة متاح للمشرف والمدير فقط', 'error');
+      const m = getMachine(machineId);
+      if (!m) return;
+      const op = getMachineOperationalStatus(m);
+
+      openModal(`تحديث الحالة التشغيلية للمكنة (${m.serialNumber})`, `
+        <form onsubmit="handleQuickMachineStatusSave(event, '${m.id}')" class="space-y-3.5">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">الحالة التشغيلية الحالية للمكنة *</label>
+            <select name="operationalStatus" class="w-full px-3 py-2.5 border border-slate-300 rounded-xl text-xs sm:text-sm font-bold bg-white">
+              ${MACHINE_OP_STATUSES.map(st => `<option value="${st}" ${op.label === st ? 'selected' : ''}>${st}</option>`).join('')}
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">ملاحظة توثّق في السجل الزمني للمكنة (اختياري)</label>
+            <textarea name="statusNote" rows="2" placeholder="مثال: تم استكمال النواقص وتشغيل الخط بنجاح / بانتظار وصول شاشة تحكم..." class="w-full px-3 py-2 border border-slate-300 rounded-xl text-xs"></textarea>
+          </div>
+          <div class="flex justify-end gap-2 pt-2">
+            <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">إلغاء</button>
+            <button type="submit" class="px-5 py-2 rounded-xl bg-[#1D4ED8] hover:bg-blue-800 text-white text-xs font-bold">حفظ وتوثيق الحالة</button>
+          </div>
+        </form>
+      `);
+    }
+
+    function handleQuickMachineStatusSave(e, machineId) {
+      e.preventDefault();
+      const m = getMachine(machineId);
+      if (!m) return;
+      const fd = new FormData(e.target);
+      const nextStatus = fd.get('operationalStatus');
+      const statusNote = (fd.get('statusNote') || '').trim();
+      const stamp = nowAuditStamp();
+      const nowIso = new Date().toISOString();
+
+      m.operationalStatus = nextStatus;
+      m.statusHistory = Array.isArray(m.statusHistory) ? m.statusHistory : [];
+      m.statusHistory.unshift({
+        date: nowIso.slice(0, 10),
+        status: nextStatus,
+        note: statusNote,
+        by: stamp
+      });
+      delete m._isSeed;
+      m.updatedAt = nowIso;
+      m.audit = { ...(m.audit || {}), updatedBy: stamp };
+
+      saveState();
+      closeModal();
+      render();
+      showToast(`تم تحديث حالة المكنة (${m.serialNumber}) إلى: ${nextStatus}`, 'success');
+    }
+
+    function printMachineDossier(machineId) {
+      const m = getMachine(machineId);
+      if (!m) return;
+      const cust = getCustomer(m.customerId);
+      const w = getMachineWarrantyInfo(m);
+      const op = getMachineOperationalStatus(m);
+      const mTickets = state.tickets.filter(t => t.machineId === m.id).sort((a, b) => (a.date || '').localeCompare(b.date || ''));
+      const mStandaloneShipments = state.shipments.filter(s => s.machineId === m.id && !isShipmentLinkedToTicket(s)).sort((a, b) => (a.dispatchDate || '').localeCompare(b.dispatchDate || ''));
+
+      const printWin = window.open('', '_blank', 'width=960,height=780');
+      if (!printWin) return showToast('يرجى السماح بالنوافذ المنبثقة للطباعة', 'error');
+
+      const ticketsHtml = mTickets.length
+        ? mTickets.map((t, idx) => {
+            const partsTxt = (t.partsUsed || []).map(p => `${p.name} (×${p.qty})`).join(' + ') || '...';
+            return `
+              <tr>
+                <td>${idx + 1}</td>
+                <td>${escapeHtml(t.date || '')}</td>
+                <td>${escapeHtml(t.callReason || '')}</td>
+                <td>${escapeHtml(t.solutionApplied || '')}</td>
+                <td>${escapeHtml(partsTxt)}</td>
+                <td>${escapeHtml(formatDuration(t.durationValue, t.durationUnit))}</td>
+                <td>${escapeHtml(t.recipientName || '-')}</td>
+                <td>${escapeHtml(t.technician || '-')}</td>
+                <td>${escapeHtml(t.warrantyStatus || '-')}</td>
+              </tr>
+            `;
+          }).join('')
+        : `<tr><td colspan="9" style="text-align:center;color:#64748b;">لا توجد صيانات مسجلة على هذه المكنة حتى تاريخه</td></tr>`;
+
+      const shpHtml = mStandaloneShipments.length
+        ? `
+          <h3 style="font-size:14px;margin:18px 0 8px;">سجل القطع المرسلة / المسلمة بشكل مستقل</h3>
+          <table>
+            <thead>
+              <tr>
+                <th>التاريخ</th>
+                <th>الوصف</th>
+                <th>العدد</th>
+                <th>سبب الطلب / العطل</th>
+                <th>المستلم</th>
+                <th>ضمن الكفالة</th>
+                <th>الملاحظة / المرتجع</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${mStandaloneShipments.map(s => `
+                <tr>
+                  <td>${escapeHtml(s.dispatchDate || '')}</td>
+                  <td>${escapeHtml(s.partName)}</td>
+                  <td>${escapeHtml(s.qty)}</td>
+                  <td>${escapeHtml(s.faultReason || '-')}</td>
+                  <td>${escapeHtml(s.recipientName || '-')}</td>
+                  <td>${escapeHtml(s.classification || '-')}</td>
+                  <td>${escapeHtml([s.notes, s.rmaStatus !== 'لا تتطلب إرجاع' ? s.rmaStatus : ''].filter(Boolean).join(' - ') || '-')}</td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        ` : '';
+
+      printWin.document.write(`
+        <!DOCTYPE html>
+        <html lang="ar" dir="rtl">
+        <head>
+          <meta charset="UTF-8" />
+          <title>ملف المكنة ${escapeHtml(m.serialNumber)} - شركة دلتا</title>
+          <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+          <style>
+            body { font-family: 'Cairo', sans-serif; color: #0f172a; padding: 24px; max-width: 920px; margin: auto; }
+            .header { display: flex; justify-content: space-between; align-items: center; border-bottom: 3px solid #041022; padding-bottom: 12px; margin-bottom: 16px; }
+            .doc-title { text-align: center; font-size: 17px; font-weight: 800; background: #f1f5f9; border: 1px solid #cbd5e1; padding: 8px; border-radius: 10px; margin-bottom: 16px; }
+            .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; font-size: 12.5px; }
+            .box { border: 1px solid #cbd5e1; border-radius: 10px; padding: 10px 12px; line-height: 1.7; }
+            table { width: 100%; border-collapse: collapse; font-size: 12px; margin-bottom: 16px; }
+            th, td { border: 1px solid #cbd5e1; padding: 6px 8px; text-align: right; }
+            th { background: #f1f5f9; font-weight: 800; }
+            @media print { .no-print { display: none; } }
+          </style>
+        </head>
+        <body>
+          <div class="no-print" style="margin-bottom:14px;text-align:left;">
+            <button onclick="window.print()" style="padding:8px 18px;background:#041022;color:#fff;border:none;border-radius:8px;font-family:Cairo;font-weight:bold;cursor:pointer;">طباعة / حفظ PDF</button>
+          </div>
+          <div class="header">
+            <div style="display:flex;align-items:center;gap:12px;">
+              <img src="${window.DELTA_LOGO_URI}" alt="Delta" style="width:66px;height:66px;border-radius:12px;object-fit:cover;border:1px solid #1e293b;" />
+              <div>
+                <div style="font-size:20px;font-weight:800;color:#041022;">شركة دلتا للهندسة الميكانيكية</div>
+                <div style="font-size:12px;color:#475569;">السجل التاريخي لحالة الماكينة منذ التسليم</div>
+              </div>
+            </div>
+            <div style="text-align:left;font-size:12px;">
+              <div><strong>رمز / رقم المكنة:</strong> ${escapeHtml(m.serialNumber)}</div>
+              <div><strong>تاريخ التقرير:</strong> ${new Date().toISOString().slice(0, 10)}</div>
+            </div>
+          </div>
+
+          <div class="doc-title">بطاقة حياة المكنة (${escapeHtml(m.serialNumber)}) — ${escapeHtml(m.model)}</div>
+
+          <div class="grid">
+            <div class="box">
+              <div><strong>الشركة / العميل:</strong> ${escapeHtml(cust?.name || '-')}</div>
+              <div><strong>المسؤول:</strong> ${escapeHtml(cust?.contactPerson || '-')} • <strong>الهاتف:</strong> ${escapeHtml(cust?.phone || '-')}</div>
+              <div><strong>الموقع:</strong> ${escapeHtml(cust?.city || '-')}</div>
+            </div>
+            <div class="box">
+              <div><strong>الحالة التشغيلية الحالية:</strong> ${escapeHtml(op.label)}</div>
+              <div><strong>تاريخ التسليم:</strong> ${escapeHtml(m.deliveryDate || '-')} (${escapeHtml(m.deliveryCondition || 'سليمة ومكتملة')})</div>
+              <div><strong>تاريخ التشغيل والكفالة:</strong> ${escapeHtml(m.commissioningDate || 'لم تشغّل بعد')} — ${escapeHtml(w.label)}</div>
+            </div>
+          </div>
+
+          <h3 style="font-size:14px;margin:10px 0 8px;">سجل الصيانات المنفذة منذ التسليم (${mTickets.length})</h3>
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>التاريخ</th>
+                <th>سبب العطل</th>
+                <th>الصيانة المنفذة</th>
+                <th>القطع المستبدلة</th>
+                <th>المدة</th>
+                <th>المستلم</th>
+                <th>المنفذ</th>
+                <th>الكفالة</th>
+              </tr>
+            </thead>
+            <tbody>${ticketsHtml}</tbody>
+          </table>
+
+          ${shpHtml}
+        </body>
+        </html>
+      `);
+      printWin.document.close();
+    }
+
     function render() {
       if (!currentUserRole) return;
       renderNavigation();
       const container = document.getElementById('appContent');
-      if (activeRoute === 'tech_reports' || activeRoute === 'pending_reports') container.innerHTML = renderPendingReportsView();
+      if (activeRoute === 'machine_dossier') container.innerHTML = renderMachineDossierView();
+      else if (activeRoute === 'tech_reports' || activeRoute === 'pending_reports') container.innerHTML = renderPendingReportsView();
       else if (activeRoute === 'dashboard') container.innerHTML = renderDashboard();
       else if (activeRoute === 'customers') container.innerHTML = renderCustomersView();
       else if (activeRoute === 'commissioning') container.innerHTML = renderCommissioningView();
@@ -3381,8 +4120,8 @@
                 <datalist id="machineModelsList">${renderDatalistOptions(state.catalogs.machineModels)}</datalist>
               </div>
               <div>
-                <label class="block text-xs font-bold text-slate-700 mb-1">الرقم التسلسلي (Serial No.) *</label>
-                <input type="text" name="serialNumber" required class="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl font-mono" />
+                <label class="block text-xs font-bold text-slate-700 mb-1">رمز / رقم المكنة (مثال: C015 أو D069) *</label>
+                <input type="text" name="serialNumber" required placeholder="مثال: C015 أو S022" class="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl font-mono font-bold" />
               </div>
               <div>
                 <label class="block text-xs font-bold text-slate-700 mb-1">تاريخ التسليم</label>
@@ -3391,6 +4130,18 @@
               <div>
                 <label class="block text-xs font-bold text-slate-700 mb-1">تاريخ التشغيل (اختياري)</label>
                 <input type="date" name="commissioningDate" class="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">حالة المكنة عند التسليم</label>
+                <select name="deliveryCondition" class="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl text-xs font-bold">
+                  ${DELIVERY_CONDITIONS.map(dc => `<option value="${dc}">${dc}</option>`).join('')}
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">الحالة التشغيلية الحالية</label>
+                <select name="operationalStatus" class="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl text-xs font-bold">
+                  ${MACHINE_OP_STATUSES.map(st => `<option value="${st}">${st}</option>`).join('')}
+                </select>
               </div>
             </div>
           </div>
@@ -3437,9 +4188,12 @@
         serialNumber: fd.get('serialNumber').trim(),
         deliveryDate: fd.get('deliveryDate') || '',
         commissioningDate: fd.get('commissioningDate') || '',
+        deliveryCondition: fd.get('deliveryCondition') || DELIVERY_CONDITIONS[0],
+        operationalStatus: fd.get('operationalStatus') || (fd.get('commissioningDate') ? 'تعمل بكفاءة' : 'بانتظار التشغيل'),
+        statusHistory: [],
         updatedAt: nowIso,
         warrantyOverride: null,
-        notes: '',
+        notes: (fd.get('notes') || '').trim(),
         audit: { createdBy: stamp, updatedBy: stamp }
       });
 
@@ -3507,17 +4261,17 @@
     function openAddMachineModal(customerId) {
       if (!canEditCustomers()) return showToast('لا تملك صلاحية إضافة ماكينة', 'error');
       const today = new Date().toISOString().split('T')[0];
-      openModal('إضافة ماكينة جديدة للعميل', `
+      openModal('إضافة مكنة جديدة للعميل', `
         <form onsubmit="handleAddMachine(event, '${customerId}')" class="space-y-3.5">
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1">موديل الماكينة *</label>
-              <input type="text" name="model" list="machineModelsList" required class="w-full px-3 py-2 border border-slate-300 rounded-xl" />
+              <label class="block text-xs font-bold text-slate-700 mb-1">نوع / معلومات المكنة *</label>
+              <input type="text" name="model" list="machineModelsList" required placeholder="مثال: تعبئة وزنية / اسفنج CNC..." class="w-full px-3 py-2 border border-slate-300 rounded-xl" />
               <datalist id="machineModelsList">${renderDatalistOptions(state.catalogs.machineModels)}</datalist>
             </div>
             <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1">الرقم التسلسلي *</label>
-              <input type="text" name="serialNumber" required class="w-full px-3 py-2 border border-slate-300 rounded-xl font-mono" />
+              <label class="block text-xs font-bold text-slate-700 mb-1">رمز / رقم المكنة *</label>
+              <input type="text" name="serialNumber" required placeholder="مثال: C015 أو D069" class="w-full px-3 py-2 border border-slate-300 rounded-xl font-mono font-bold" />
             </div>
             <div>
               <label class="block text-xs font-bold text-slate-700 mb-1">تاريخ التسليم</label>
@@ -3527,14 +4281,26 @@
               <label class="block text-xs font-bold text-slate-700 mb-1">تاريخ التشغيل (اختياري)</label>
               <input type="date" name="commissioningDate" class="w-full px-3 py-2 border border-slate-300 rounded-xl" />
             </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">حالة المكنة عند التسليم</label>
+              <select name="deliveryCondition" class="w-full px-3 py-2 border border-slate-300 rounded-xl text-xs font-bold bg-white">
+                ${DELIVERY_CONDITIONS.map(dc => `<option value="${dc}">${dc}</option>`).join('')}
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">الحالة التشغيلية الحالية</label>
+              <select name="operationalStatus" class="w-full px-3 py-2 border border-slate-300 rounded-xl text-xs font-bold bg-white">
+                ${MACHINE_OP_STATUSES.map(st => `<option value="${st}">${st}</option>`).join('')}
+              </select>
+            </div>
           </div>
           <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">ملاحظات</label>
+            <label class="block text-xs font-bold text-slate-700 mb-1">ملاحظات التسليم / المكنة</label>
             <textarea name="notes" rows="2" class="w-full px-3 py-2 border border-slate-300 rounded-xl"></textarea>
           </div>
           <div class="flex justify-end gap-2 pt-2">
             <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">إلغاء</button>
-            <button type="submit" class="px-5 py-2 rounded-xl bg-[#1D4ED8] hover:bg-blue-800 text-white text-xs font-bold">حفظ الماكينة</button>
+            <button type="submit" class="px-5 py-2 rounded-xl bg-[#1D4ED8] hover:bg-blue-800 text-white text-xs font-bold">حفظ المكنة</button>
           </div>
         </form>
       `);
@@ -3555,6 +4321,9 @@
         serialNumber: fd.get('serialNumber').trim(),
         deliveryDate: fd.get('deliveryDate') || '',
         commissioningDate: fd.get('commissioningDate') || '',
+        deliveryCondition: fd.get('deliveryCondition') || DELIVERY_CONDITIONS[0],
+        operationalStatus: fd.get('operationalStatus') || (fd.get('commissioningDate') ? 'تعمل بكفاءة' : 'بانتظار التشغيل'),
+        statusHistory: [],
         updatedAt: nowIso,
         warrantyOverride: null,
         notes: (fd.get('notes') || '').trim(),
@@ -3564,24 +4333,25 @@
       saveState();
       closeModal();
       render();
-      showToast('تمت إضافة الماكينة بنجاح', 'success');
+      showToast('تمت إضافة المكنة بنجاح', 'success');
     }
 
     function openEditMachineModal(machineId) {
       if (!canEditCustomers()) return showToast('لا تملك صلاحية تعديل بيانات الماكينة', 'error');
       const m = getMachine(machineId);
       if (!m) return;
-      openModal(`تعديل بيانات الماكينة — ${m.serialNumber}`, `
+      const op = getMachineOperationalStatus(m);
+      openModal(`تعديل بيانات المكنة — ${m.serialNumber}`, `
         <form onsubmit="handleUpdateMachine(event, '${machineId}')" class="space-y-3.5">
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1">موديل الماكينة *</label>
+              <label class="block text-xs font-bold text-slate-700 mb-1">نوع / معلومات المكنة *</label>
               <input type="text" name="model" list="machineModelsList" required value="${escapeHtml(m.model)}" class="w-full px-3 py-2 border border-slate-300 rounded-xl" />
               <datalist id="machineModelsList">${renderDatalistOptions(state.catalogs.machineModels)}</datalist>
             </div>
             <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1">الرقم التسلسلي *</label>
-              <input type="text" name="serialNumber" required value="${escapeHtml(m.serialNumber)}" class="w-full px-3 py-2 border border-slate-300 rounded-xl font-mono" />
+              <label class="block text-xs font-bold text-slate-700 mb-1">رمز / رقم المكنة *</label>
+              <input type="text" name="serialNumber" required value="${escapeHtml(m.serialNumber)}" class="w-full px-3 py-2 border border-slate-300 rounded-xl font-mono font-bold" />
             </div>
             <div>
               <label class="block text-xs font-bold text-slate-700 mb-1">تاريخ التسليم</label>
@@ -3591,9 +4361,21 @@
               <label class="block text-xs font-bold text-slate-700 mb-1">تاريخ التشغيل الفعلي</label>
               <input type="date" name="commissioningDate" value="${escapeHtml(m.commissioningDate || '')}" class="w-full px-3 py-2 border border-slate-300 rounded-xl" />
             </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">حالة المكنة عند التسليم</label>
+              <select name="deliveryCondition" class="w-full px-3 py-2 border border-slate-300 rounded-xl text-xs font-bold bg-white">
+                ${DELIVERY_CONDITIONS.map(dc => `<option value="${dc}" ${(m.deliveryCondition || DELIVERY_CONDITIONS[0]) === dc ? 'selected' : ''}>${dc}</option>`).join('')}
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">الحالة التشغيلية الحالية</label>
+              <select name="operationalStatus" class="w-full px-3 py-2 border border-slate-300 rounded-xl text-xs font-bold bg-white">
+                ${MACHINE_OP_STATUSES.map(st => `<option value="${st}" ${op.label === st ? 'selected' : ''}>${st}</option>`).join('')}
+              </select>
+            </div>
           </div>
           <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">ملاحظات</label>
+            <label class="block text-xs font-bold text-slate-700 mb-1">ملاحظات المكنة</label>
             <textarea name="notes" rows="2" class="w-full px-3 py-2 border border-slate-300 rounded-xl">${escapeHtml(m.notes || '')}</textarea>
           </div>
           <div class="flex justify-end gap-2 pt-2">
@@ -3611,18 +4393,29 @@
       const fd = new FormData(e.target);
       const model = fd.get('model').trim();
       registerCatalogItem('model', model);
+      const prevOp = getMachineOperationalStatus(m).label;
+      const nextOp = fd.get('operationalStatus') || prevOp;
+      const stamp = nowAuditStamp();
+      const nowIso = new Date().toISOString();
+
       m.model = model;
       m.serialNumber = fd.get('serialNumber').trim();
       m.deliveryDate = fd.get('deliveryDate') || '';
       m.commissioningDate = fd.get('commissioningDate') || '';
+      m.deliveryCondition = fd.get('deliveryCondition') || DELIVERY_CONDITIONS[0];
+      m.operationalStatus = nextOp;
       m.notes = (fd.get('notes') || '').trim();
+      if (nextOp !== prevOp) {
+        m.statusHistory = Array.isArray(m.statusHistory) ? m.statusHistory : [];
+        m.statusHistory.unshift({ date: nowIso.slice(0, 10), status: nextOp, note: 'تحديث من بطاقة المكنة', by: stamp });
+      }
       delete m._isSeed;
-      m.updatedAt = new Date().toISOString();
-      m.audit = { ...(m.audit || {}), updatedBy: nowAuditStamp() };
+      m.updatedAt = nowIso;
+      m.audit = { ...(m.audit || {}), updatedBy: stamp };
       saveState();
       closeModal();
       render();
-      showToast('تم تحديث بيانات الماكينة بنجاح', 'success');
+      showToast('تم تحديث بيانات المكنة بنجاح', 'success');
     }
 
     function openCommissionMachineModal(machineId) {
@@ -3644,7 +4437,7 @@
             <div>
               <label class="block text-xs font-bold text-slate-700 mb-1">المهندس المشرف على التشغيل</label>
               <input type="text" name="supervisor" list="commTechList" value="${escapeHtml(getActiveOperatorName())}" class="w-full px-3 py-2 border border-slate-300 rounded-xl font-bold" />
-              <datalist id="commTechList">${renderDatalistOptions(TEAM_ENGINEERS)}</datalist>
+              <datalist id="commTechList">${renderDatalistOptions(getTeamEngineersList())}</datalist>
             </div>
           </div>
           <div>
@@ -3666,6 +4459,10 @@
       const fd = new FormData(e.target);
       m.commissioningDate = fd.get('commissioningDate');
       const sup = (fd.get('supervisor') || '').trim();
+      m.commissioningEngineer = sup;
+      if (!m.operationalStatus || m.operationalStatus === 'بانتظار التشغيل') {
+        m.operationalStatus = 'تعمل بكفاءة';
+      }
       const n = (fd.get('notes') || '').trim();
       m.notes = [n, sup ? `المشرف: ${sup}` : ''].filter(Boolean).join(' • ');
       delete m._isSeed;
@@ -3724,19 +4521,21 @@
       if (!canUpdateMaintenanceOrParts()) return showToast('لا تملك صلاحية إنشاء تذكرة صيانة', 'error');
       const custOptions = state.customers.map(c => `<option value="${c.id}" ${c.id === preselectedCustId ? 'selected' : ''}>${escapeHtml(c.name)}</option>`).join('');
       const initialParts = (prefill && prefill.parts && prefill.parts.length) ? prefill.parts : [{}];
+      const today = new Date().toISOString().split('T')[0];
+      const preCust = preselectedCustId ? getCustomer(preselectedCustId) : null;
 
       openModal('فتح تذكرة صيانة / متابعة جديدة', `
         <form onsubmit="handleCreateTicket(event)" class="space-y-3.5">
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1">العميل *</label>
-              <select name="customerId" id="ticketCustSelect" required onchange="filterMachinesByCustomer('ticketCustSelect', 'ticketMachSelect', 'ticketWarrantyHint')" class="w-full px-3 py-2 border border-slate-300 rounded-xl bg-white">
+              <label class="block text-xs font-bold text-slate-700 mb-1">الشركة / العميل *</label>
+              <select name="customerId" id="ticketCustSelect" required onchange="filterMachinesByCustomer('ticketCustSelect', 'ticketMachSelect', 'ticketWarrantyHint', '', 'ticketRecipientInput')" class="w-full px-3 py-2 border border-slate-300 rounded-xl bg-white">
                 <option value="">اختر العميل...</option>
                 ${custOptions}
               </select>
             </div>
             <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1">الماكينة المسجلة للعميل *</label>
+              <label class="block text-xs font-bold text-slate-700 mb-1">رقم ومعلومات المكنة *</label>
               <select name="machineId" id="ticketMachSelect" required onchange="onTicketMachineChange(this.value)" class="w-full px-3 py-2 border border-slate-300 rounded-xl bg-white">
                 <option value="">اختر العميل أولاً...</option>
               </select>
@@ -3748,35 +4547,58 @@
 
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1">المهندس / المسؤول المنفّذ *</label>
+              <label class="block text-xs font-bold text-slate-700 mb-1">منفذ الصيانة *</label>
               <input type="text" name="technician" list="ticketTechList" required value="${escapeHtml(getActiveOperatorName())}" class="w-full px-3 py-2 border border-slate-300 rounded-xl font-bold" />
-              <datalist id="ticketTechList">${renderDatalistOptions(TEAM_ENGINEERS)}</datalist>
+              <datalist id="ticketTechList">${renderDatalistOptions(getTeamEngineersList())}</datalist>
             </div>
             <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">مستلم الصيانة لدى العميل</label>
+              <input type="text" name="recipientName" id="ticketRecipientInput" value="${escapeHtml(preCust?.contactPerson || '')}" placeholder="مثال: عامل ماكينة / المسؤول..." class="w-full px-3 py-2 border border-slate-300 rounded-xl" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">تاريخ الصيانة</label>
+              <input type="date" name="ticketDate" value="${today}" class="w-full px-3 py-2 border border-slate-300 rounded-xl text-xs font-mono" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div class="col-span-2 sm:col-span-1">
               <label class="block text-xs font-bold text-slate-700 mb-1">مدة الصيانة</label>
-              <div class="flex gap-1.5">
-                <input type="number" step="0.5" min="0" name="durationValue" value="1" class="w-20 px-2.5 py-2 border border-slate-300 rounded-xl text-center" />
-                <select name="durationUnit" class="flex-1 px-2 py-2 border border-slate-300 rounded-xl font-bold bg-white text-xs">
+              <div class="flex gap-1">
+                <input type="number" step="0.5" min="0" name="durationValue" value="1" class="w-16 px-2 py-2 border border-slate-300 rounded-xl text-center text-xs" />
+                <select name="durationUnit" class="flex-1 px-1.5 py-2 border border-slate-300 rounded-xl font-bold bg-white text-xs">
                   ${DURATION_UNITS.map(u => `<option value="${u}">${u}</option>`).join('')}
                 </select>
               </div>
             </div>
             <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">ضمن الكفالة</label>
+              <select name="warrantyStatus" id="ticketWarrantySelect" class="w-full px-2.5 py-2 border border-slate-300 rounded-xl font-bold bg-white text-xs">
+                ${WARRANTY_VISIT_TYPES.map(w => `<option value="${w}">${w}</option>`).join('')}
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">مع المواصلات</label>
+              <select name="withTransport" class="w-full px-2.5 py-2 border border-slate-300 rounded-xl font-bold bg-white text-xs">
+                ${TRANSPORT_OPTIONS.map(tr => `<option value="${tr}">${tr}</option>`).join('')}
+              </select>
+            </div>
+            <div class="col-span-2 sm:col-span-1">
               <label class="block text-xs font-bold text-slate-700 mb-1">حالة التذكرة</label>
-              <select name="status" class="w-full px-3 py-2 border border-slate-300 rounded-xl font-bold bg-white">
+              <select name="status" class="w-full px-2.5 py-2 border border-slate-300 rounded-xl font-bold bg-white text-xs">
                 ${TICKET_STATUSES.map(st => `<option value="${st}">${st}</option>`).join('')}
               </select>
             </div>
           </div>
 
           <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">وصف العطل / سبب الاتصال *</label>
-            <input type="text" name="callReason" required value="${escapeHtml(prefill?.callReason || '')}" placeholder="مثال: توقف المحور أو اهتزاز أو رمز عطل..." class="w-full px-3 py-2 border border-slate-300 rounded-xl" />
+            <label class="block text-xs font-bold text-slate-700 mb-1">سبب العطل / الزيارة *</label>
+            <input type="text" name="callReason" required value="${escapeHtml(prefill?.callReason || '')}" placeholder="مثال: رطوبة شديدة / اختلاف الوزن / تحديث..." class="w-full px-3 py-2 border border-slate-300 rounded-xl" />
           </div>
 
           <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">الحل / الإجراء المنفذ</label>
-            <textarea name="solutionApplied" rows="2" placeholder="اكتب خطوات التشخيص والمعالجة..." class="w-full px-3 py-2 border border-slate-300 rounded-xl">${escapeHtml(prefill?.solutionApplied || '')}</textarea>
+            <label class="block text-xs font-bold text-slate-700 mb-1">الصيانة المنفذة</label>
+            <textarea name="solutionApplied" rows="2" placeholder="اكتب تفاصيل الصيانة والإصلاح المنفذ..." class="w-full px-3 py-2 border border-slate-300 rounded-xl">${escapeHtml(prefill?.solutionApplied || '')}</textarea>
           </div>
 
           <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5">
@@ -3793,7 +4615,7 @@
           </div>
 
           <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">إرفاق صورة / مخطط (يُضغط تلقائياً للحفاظ على الحصة اليومية)</label>
+            <label class="block text-xs font-bold text-slate-700 mb-1">إرفاق صورة / مخطط (يُضغط تلقائياً)</label>
             <input type="file" name="attachment" accept="image/*" class="w-full text-xs text-slate-600" />
           </div>
 
@@ -3805,13 +4627,14 @@
       `);
 
       if (preselectedCustId) {
-        filterMachinesByCustomer('ticketCustSelect', 'ticketMachSelect', 'ticketWarrantyHint', preselectedMachId);
+        filterMachinesByCustomer('ticketCustSelect', 'ticketMachSelect', 'ticketWarrantyHint', preselectedMachId, 'ticketRecipientInput');
       }
-      if (preselectedMachId) onTicketMachineChange(preselectedMachId);
+      const selectedMachNow = document.getElementById('ticketMachSelect')?.value;
+      if (selectedMachNow) onTicketMachineChange(selectedMachNow);
     }
 
     function onTicketMachineChange(machId) {
-      updateMachineWarrantyHint('ticketMachSelect', 'ticketWarrantyHint');
+      updateMachineWarrantyHint('ticketMachSelect', 'ticketWarrantyHint', 'ticketWarrantySelect');
       const banner = document.getElementById('ticketRecurringBanner');
       if (!banner) return;
       const rec = getRecurringFaultAlert(machId);
@@ -3829,12 +4652,16 @@
       const id = nextSequentialCode('MNT', 'ticket');
       const customerId = fd.get('customerId');
       const machineId = fd.get('machineId');
+      const custObj = getCustomer(customerId);
       const tech = (fd.get('technician') || '').trim() || getActiveOperatorName();
+      const recipientName = (fd.get('recipientName') || '').trim() || (custObj && custObj.contactPerson) || 'عامل ماكينة';
+      const warrantyStatus = fd.get('warrantyStatus') || 'ضمن الكفالة';
+      const withTransport = fd.get('withTransport') || 'نعم';
       const reason = fd.get('callReason').trim();
       const sol = (fd.get('solutionApplied') || '').trim();
       const stamp = nowAuditStamp();
       const nowIso = new Date().toISOString();
-      const today = nowIso.split('T')[0];
+      const visitDate = fd.get('ticketDate') || nowIso.split('T')[0];
 
       const partsUsed = collectPartsFromContainer('ticketPartsContainer');
       partsUsed.forEach(p => registerCatalogItem('part', p.name));
@@ -3853,10 +4680,13 @@
         id,
         customerId,
         machineId,
-        date: today,
+        date: visitDate,
         updatedAt: nowIso,
         status: fd.get('status'),
         technician: tech,
+        recipientName,
+        warrantyStatus,
+        withTransport,
         durationValue: parseFloat(fd.get('durationValue')) || 0,
         durationUnit: fd.get('durationUnit') || 'ساعة',
         callReason: reason,
@@ -3872,6 +4702,7 @@
         const refCode = isHand ? nextSequentialCode('HND', 'handover') : nextSequentialCode('SHP', 'shipment');
         state.shipments.unshift({
           id: refCode,
+          linkedTicketId: id,
           customerId,
           machineId,
           partName: p.name,
@@ -3881,11 +4712,13 @@
           rmaStatus: p.rmaStatus,
           status: isHand ? 'تم التسليم باليد' : 'جاهزة للشحن',
           technician: tech,
+          recipientName,
+          faultReason: reason,
           carrier: isHand ? 'تسليم باليد أثناء الصيانة' : 'شركة شحن معتمدة',
           trackingNumber: refCode,
-          dispatchDate: today,
+          dispatchDate: visitDate,
           updatedAt: nowIso,
-          notes: `مرتبط بالتذكرة ${id}: ${reason}`,
+          notes: p.note ? `${p.note} (مرتبط بالتذكرة ${id})` : `مرتبط بالتذكرة ${id}: ${reason}`,
           audit: { createdBy: stamp, updatedBy: stamp }
         });
       });
@@ -3900,39 +4733,65 @@
       if (!canUpdateMaintenanceOrParts()) return showToast('لا تملك صلاحية تعديل التذكرة', 'error');
       const t = state.tickets.find(x => x.id === ticketId);
       if (!t) return;
+      const custObj = getCustomer(t.customerId);
+      const machObj = getMachine(t.machineId);
+      const fallbackWarranty = t.warrantyStatus || (getMachineWarrantyInfo(machObj).status === 'in_warranty' ? 'ضمن الكفالة' : 'خارج الكفالة');
 
       openModal(`تحديث التذكرة ${t.id}`, `
         <form onsubmit="handleUpdateTicket(event, '${t.id}')" class="space-y-3.5">
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div>
               <label class="block text-xs font-bold text-slate-700 mb-1">حالة التذكرة</label>
-              <select name="status" class="w-full px-3 py-2 border border-slate-300 rounded-xl font-bold bg-white">
+              <select name="status" class="w-full px-3 py-2 border border-slate-300 rounded-xl font-bold bg-white text-xs">
                 ${TICKET_STATUSES.map(st => `<option value="${st}" ${t.status === st ? 'selected' : ''}>${st}</option>`).join('')}
               </select>
             </div>
             <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1">المهندس المنفّذ</label>
-              <input type="text" name="technician" list="editTechList" value="${escapeHtml(t.technician || getActiveOperatorName())}" class="w-full px-3 py-2 border border-slate-300 rounded-xl font-bold" />
-              <datalist id="editTechList">${renderDatalistOptions(TEAM_ENGINEERS)}</datalist>
+              <label class="block text-xs font-bold text-slate-700 mb-1">منفذ الصيانة</label>
+              <input type="text" name="technician" list="editTechList" value="${escapeHtml(t.technician || getActiveOperatorName())}" class="w-full px-3 py-2 border border-slate-300 rounded-xl font-bold text-xs" />
+              <datalist id="editTechList">${renderDatalistOptions(getTeamEngineersList())}</datalist>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">مستلم الصيانة لدى العميل</label>
+              <input type="text" name="recipientName" value="${escapeHtml(t.recipientName || custObj?.contactPerson || 'عامل ماكينة')}" class="w-full px-3 py-2 border border-slate-300 rounded-xl text-xs" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">تاريخ الصيانة</label>
+              <input type="date" name="ticketDate" value="${escapeHtml(t.date || '')}" class="w-full px-2.5 py-2 border border-slate-300 rounded-xl text-xs font-mono" />
             </div>
             <div>
               <label class="block text-xs font-bold text-slate-700 mb-1">مدة الصيانة</label>
-              <div class="flex gap-1.5">
-                <input type="number" step="0.5" min="0" name="durationValue" value="${escapeHtml(t.durationValue ?? 0)}" class="w-20 px-2.5 py-2 border border-slate-300 rounded-xl text-center" />
-                <select name="durationUnit" class="flex-1 px-2 py-2 border border-slate-300 rounded-xl font-bold bg-white text-xs">
+              <div class="flex gap-1">
+                <input type="number" step="0.5" min="0" name="durationValue" value="${escapeHtml(t.durationValue ?? 0)}" class="w-16 px-2 py-2 border border-slate-300 rounded-xl text-center text-xs" />
+                <select name="durationUnit" class="flex-1 px-1.5 py-2 border border-slate-300 rounded-xl font-bold bg-white text-xs">
                   ${DURATION_UNITS.map(u => `<option value="${u}" ${(t.durationUnit || 'ساعة') === u ? 'selected' : ''}>${u}</option>`).join('')}
                 </select>
               </div>
             </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">ضمن الكفالة</label>
+              <select name="warrantyStatus" class="w-full px-2.5 py-2 border border-slate-300 rounded-xl font-bold bg-white text-xs">
+                ${WARRANTY_VISIT_TYPES.map(w => `<option value="${w}" ${fallbackWarranty === w ? 'selected' : ''}>${w}</option>`).join('')}
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">مع المواصلات</label>
+              <select name="withTransport" class="w-full px-2.5 py-2 border border-slate-300 rounded-xl font-bold bg-white text-xs">
+                ${TRANSPORT_OPTIONS.map(tr => `<option value="${tr}" ${(t.withTransport || 'نعم') === tr ? 'selected' : ''}>${tr}</option>`).join('')}
+              </select>
+            </div>
           </div>
 
           <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">وصف العطل</label>
+            <label class="block text-xs font-bold text-slate-700 mb-1">سبب العطل</label>
             <input type="text" name="callReason" required value="${escapeHtml(t.callReason)}" class="w-full px-3 py-2 border border-slate-300 rounded-xl" />
           </div>
 
           <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">الحل / الإجراء المنفذ</label>
+            <label class="block text-xs font-bold text-slate-700 mb-1">الصيانة المنفذة</label>
             <textarea name="solutionApplied" rows="3" class="w-full px-3 py-2 border border-slate-300 rounded-xl">${escapeHtml(t.solutionApplied || '')}</textarea>
           </div>
 
@@ -3967,6 +4826,10 @@
 
       t.status = fd.get('status');
       t.technician = (fd.get('technician') || '').trim() || t.technician;
+      t.recipientName = (fd.get('recipientName') || '').trim() || t.recipientName || 'عامل ماكينة';
+      t.date = fd.get('ticketDate') || t.date;
+      t.warrantyStatus = fd.get('warrantyStatus') || t.warrantyStatus || 'ضمن الكفالة';
+      t.withTransport = fd.get('withTransport') || t.withTransport || 'نعم';
       t.durationValue = parseFloat(fd.get('durationValue')) || 0;
       t.durationUnit = fd.get('durationUnit') || 'ساعة';
       t.callReason = fd.get('callReason').trim();
@@ -3985,6 +4848,7 @@
           const refCode = isHand ? nextSequentialCode('HND', 'handover') : nextSequentialCode('SHP', 'shipment');
           state.shipments.unshift({
             id: refCode,
+            linkedTicketId: t.id,
             customerId: t.customerId,
             machineId: t.machineId,
             partName: partObj.name,
@@ -3994,11 +4858,13 @@
             rmaStatus: partObj.rmaStatus,
             status: isHand ? 'تم التسليم باليد' : 'جاهزة للشحن',
             technician: t.technician,
+            recipientName: t.recipientName,
+            faultReason: t.callReason,
             carrier: isHand ? 'تسليم باليد أثناء الصيانة' : 'شركة شحن معتمدة',
             trackingNumber: refCode,
-            dispatchDate: nowIso.split('T')[0],
+            dispatchDate: t.date || nowIso.split('T')[0],
             updatedAt: nowIso,
-            notes: `مرتبط بالتذكرة ${t.id}`,
+            notes: partObj.note ? `${partObj.note} (مرتبط بالتذكرة ${t.id})` : `مرتبط بالتذكرة ${t.id}`,
             audit: { createdBy: stamp, updatedBy: stamp }
           });
         });
@@ -4086,23 +4952,24 @@
     }
 
     // --- Shipments & Handover ---
-    function openNewShipmentModal(defaultDelivery = 'شحن خارجي') {
+    function openNewShipmentModal(defaultDelivery = 'شحن خارجي', preselectedCustId = '', preselectedMachId = '') {
       if (!canUpdateMaintenanceOrParts()) return showToast('لا تملك صلاحية تسجيل شحنة أو تسليم', 'error');
-      const custOptions = state.customers.map(c => `<option value="${c.id}">${escapeHtml(c.name)}</option>`).join('');
+      const custOptions = state.customers.map(c => `<option value="${c.id}" ${c.id === preselectedCustId ? 'selected' : ''}>${escapeHtml(c.name)}</option>`).join('');
       const today = new Date().toISOString().split('T')[0];
+      const preCust = preselectedCustId ? getCustomer(preselectedCustId) : null;
 
       openModal(defaultDelivery === 'تسليم باليد' ? 'تسجيل تسليم قطع باليد للعميل' : 'إضافة شحنة قطع غيار جديدة', `
         <form onsubmit="handleCreateShipment(event)" class="space-y-3.5">
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1">العميل *</label>
-              <select name="customerId" id="shpCustSelect" required onchange="filterMachinesByCustomer('shpCustSelect', 'shpMachSelect', 'shpWarrantyHint')" class="w-full px-3 py-2 border border-slate-300 rounded-xl bg-white">
+              <label class="block text-xs font-bold text-slate-700 mb-1">الشركة / العميل *</label>
+              <select name="customerId" id="shpCustSelect" required onchange="filterMachinesByCustomer('shpCustSelect', 'shpMachSelect', 'shpWarrantyHint', '', 'shpRecipientInput')" class="w-full px-3 py-2 border border-slate-300 rounded-xl bg-white">
                 <option value="">اختر العميل...</option>
                 ${custOptions}
               </select>
             </div>
             <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1">الماكينة المسجلة للعميل (اختياري)</label>
+              <label class="block text-xs font-bold text-slate-700 mb-1">رقم ومعلومات المكنة (اختياري)</label>
               <select name="machineId" id="shpMachSelect" onchange="updateMachineWarrantyHint('shpMachSelect', 'shpWarrantyHint')" class="w-full px-3 py-2 border border-slate-300 rounded-xl bg-white">
                 <option value="">اختر العميل أولاً...</option>
               </select>
@@ -4124,6 +4991,17 @@
             </div>
           </div>
 
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">سبب الطلب / العطل</label>
+              <input type="text" name="faultReason" placeholder="مثال: احتياط للماكينة / تلف / كسر..." class="w-full px-3 py-2 border border-slate-300 rounded-xl text-xs" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">المستلم لدى العميل</label>
+              <input type="text" name="recipientName" id="shpRecipientInput" value="${escapeHtml(preCust?.contactPerson || '')}" placeholder="مثال: اسم المستلم / عامل ماكينة..." class="w-full px-3 py-2 border border-slate-300 rounded-xl text-xs" />
+            </div>
+          </div>
+
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div>
               <label class="block text-xs font-bold text-slate-700 mb-1">طريقة التسليم</label>
@@ -4140,13 +5018,13 @@
             <div>
               <label class="block text-xs font-bold text-slate-700 mb-1">المهندس / الموظف المسؤول</label>
               <input type="text" name="technician" list="shpTechList" value="${escapeHtml(getActiveOperatorName())}" class="w-full px-3 py-2 border border-slate-300 rounded-xl text-xs font-bold" />
-              <datalist id="shpTechList">${renderDatalistOptions(TEAM_ENGINEERS)}</datalist>
+              <datalist id="shpTechList">${renderDatalistOptions(getTeamEngineersList())}</datalist>
             </div>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1">شركة الشحن / المستلم</label>
+              <label class="block text-xs font-bold text-slate-700 mb-1">شركة الشحن / وسيلة النقل</label>
               <input type="text" name="carrier" value="${defaultDelivery === 'تسليم باليد' ? 'تسليم باليد للعميل' : ''}" class="w-full px-3 py-2 border border-slate-300 rounded-xl text-xs" />
             </div>
             <div>
@@ -4160,8 +5038,8 @@
           </div>
 
           <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">ملاحظات</label>
-            <input type="text" name="notes" class="w-full px-3 py-2 border border-slate-300 rounded-xl text-xs" />
+            <label class="block text-xs font-bold text-slate-700 mb-1">الملاحظة العامة</label>
+            <input type="text" name="notes" placeholder="مثال: مرتجع القطعة القديمة للورشة / تفصيل ميكانيك..." class="w-full px-3 py-2 border border-slate-300 rounded-xl text-xs" />
           </div>
 
           <div class="flex justify-end gap-2 pt-2">
@@ -4170,6 +5048,10 @@
           </div>
         </form>
       `);
+
+      if (preselectedCustId) {
+        filterMachinesByCustomer('shpCustSelect', 'shpMachSelect', 'shpWarrantyHint', preselectedMachId, 'shpRecipientInput');
+      }
     }
 
     function handleCreateShipment(e) {
@@ -4180,17 +5062,25 @@
         return showToast('يرجى إدخال اسم قطعة واحدة على الأقل', 'error');
       }
 
+      const customerId = fd.get('customerId');
+      const custObj = getCustomer(customerId);
       const deliveryMethod = fd.get('deliveryMethod') || 'شحن خارجي';
       const isHand = deliveryMethod === 'تسليم باليد';
       const stamp = nowAuditStamp();
       const nowIso = new Date().toISOString();
+      const batchGroupId = parts.length > 1 ? generateUniqueId('GRP') : '';
+      const faultReason = (fd.get('faultReason') || '').trim() || 'احتياط للماكينة';
+      const recipientName = (fd.get('recipientName') || '').trim() || (custObj && custObj.contactPerson) || 'عامل ماكينة';
+      const baseNote = (fd.get('notes') || '').trim();
 
       parts.forEach(p => {
         registerCatalogItem('part', p.name);
         const id = isHand ? nextSequentialCode('HND', 'handover') : nextSequentialCode('SHP', 'shipment');
+        const combinedNote = [p.note, baseNote].filter(Boolean).join(' - ');
         state.shipments.unshift({
           id,
-          customerId: fd.get('customerId'),
+          batchGroupId,
+          customerId,
           machineId: fd.get('machineId') || '',
           partName: p.name,
           qty: p.qty,
@@ -4199,11 +5089,13 @@
           rmaStatus: fd.get('rmaStatus') || 'لا تتطلب إرجاع',
           status: isHand ? 'تم التسليم باليد' : 'قيد التجهيز في المستودع',
           technician: (fd.get('technician') || '').trim() || getActiveOperatorName(),
+          recipientName,
+          faultReason,
           carrier: (fd.get('carrier') || '').trim() || (isHand ? 'تسليم باليد للعميل' : 'شركة شحن'),
           trackingNumber: (fd.get('trackingNumber') || '').trim(),
           dispatchDate: fd.get('dispatchDate') || '',
           updatedAt: nowIso,
-          notes: (fd.get('notes') || '').trim(),
+          notes: combinedNote,
           audit: { createdBy: stamp, updatedBy: stamp }
         });
       });
@@ -4218,6 +5110,7 @@
       if (!canUpdateMaintenanceOrParts()) return showToast('لا تملك صلاحية تعديل الشحنة', 'error');
       const s = state.shipments.find(x => x.id === shipmentId);
       if (!s) return;
+      const custObj = getCustomer(s.customerId);
 
       openModal(`تعديل السجل ${s.id}`, `
         <form onsubmit="handleUpdateShipment(event, '${s.id}')" class="space-y-3.5">
@@ -4244,9 +5137,17 @@
               <label class="block text-xs font-bold text-slate-700 mb-1">رقم التتبع / المرجع</label>
               <input type="text" name="trackingNumber" value="${escapeHtml(s.trackingNumber || '')}" class="w-full px-3 py-2 border border-slate-300 rounded-xl text-xs font-mono" />
             </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">سبب الطلب / العطل</label>
+              <input type="text" name="faultReason" value="${escapeHtml(s.faultReason || '')}" placeholder="مثال: احتياط للماكينة / كسر..." class="w-full px-3 py-2 border border-slate-300 rounded-xl text-xs" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">المستلم لدى العميل</label>
+              <input type="text" name="recipientName" value="${escapeHtml(s.recipientName || custObj?.contactPerson || '')}" class="w-full px-3 py-2 border border-slate-300 rounded-xl text-xs" />
+            </div>
           </div>
           <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">ملاحظات</label>
+            <label class="block text-xs font-bold text-slate-700 mb-1">الملاحظة</label>
             <input type="text" name="notes" value="${escapeHtml(s.notes || '')}" class="w-full px-3 py-2 border border-slate-300 rounded-xl text-xs" />
           </div>
           <div class="flex justify-end gap-2 pt-2">
@@ -4266,6 +5167,8 @@
       s.rmaStatus = fd.get('rmaStatus');
       s.classification = fd.get('classification');
       s.trackingNumber = (fd.get('trackingNumber') || '').trim();
+      s.faultReason = (fd.get('faultReason') || '').trim();
+      s.recipientName = (fd.get('recipientName') || '').trim();
       s.notes = (fd.get('notes') || '').trim();
       delete s._isSeed;
       s.updatedAt = new Date().toISOString();
@@ -4527,14 +5430,16 @@
           </div>
 
           <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 space-y-2">
-            <div class="text-sm font-extrabold text-[#15803D]">التقرير الشامل الموحّد (3 أوراق عمل منسقة .xlsx)</div>
+            <div class="text-sm font-extrabold text-[#15803D]">التقرير الشامل الموحّد (5 أوراق عمل منسقة .xlsx)</div>
             <ul class="text-xs text-slate-700 space-y-1 list-disc pr-4">
-              <li><strong>الورقة 1 (الملخص الإداري):</strong> إجمالي الصيانات، توزيع الكفالة، وأكثر القطع استهلاكاً.</li>
-              <li><strong>الورقة 2 (سجل الصيانات التفصيلي):</strong> كافة البلاغات والحلول والمدد والفنيين بعرض أعمدة مضبوط تلقائياً.</li>
-              <li><strong>الورقة 3 (جرد القطع المستبدلة):</strong> جدول مستقل جاهز للمستودعات والمحاسبة يوضح الكميات وحالة الكفالة والمرتجعات.</li>
+              <li><strong>1. تقرير صيانة:</strong> مطابق تماماً لجدول دلتا المعتمد (شركة، رقم المكنة، معلومات المكنة، الصيانة المنفذة، القطع المستبدلة، سبب العطل، مدة الصيانة، تاريخ، مستلم الصيانة، منفذ الصيانة، ضمن الكفالة، مع المواصلات).</li>
+              <li><strong>2. القطع المستبدلة:</strong> مطابق تماماً لجدول القطع مع دمج تلقائي لخلايا الشركة والمكنة عند تعدد القطع (الشركة، رقم المكنة، نوع الماكينة، الوصف، عدد القطع، التاريخ، سبب العطل، المستلم، ضمن الكفالة، الملاحظة).</li>
+              <li><strong>3. الملخص الإداري:</strong> إجمالي الصيانات، توزيع الكفالة، وأكثر القطع استهلاكاً.</li>
+              <li><strong>4. سجل الصيانات التفصيلي:</strong> الأرشيف الفني الكامل مع أرقام التذاكر وحالاتها.</li>
+              <li><strong>5. جرد القطع والمرتجعات (RMA):</strong> تفاصيل التسليم وحالة استرداد القطع التالفة.</li>
             </ul>
             <button type="button" onclick="triggerComprehensiveExcelExport()" class="w-full mt-2 py-3 rounded-xl bg-[#15803D] hover:bg-emerald-800 text-white text-xs sm:text-sm font-extrabold shadow-sm transition">
-              تحميل ملف Excel الشامل الآن (.xlsx)
+              تحميل ملف Excel الشامل (5 صفحات .xlsx)
             </button>
           </div>
 
@@ -4574,15 +5479,23 @@
       return true;
     }
 
-    function autoFitSheetColumns(ws, rowsAoA) {
+    function autoFitSheetColumns(ws, rowsAoA, skipTitleRow = false) {
       const colWidths = [];
-      rowsAoA.forEach(row => {
+      rowsAoA.forEach((row, rIdx) => {
+        if (skipTitleRow && rIdx === 0) return;
         row.forEach((cell, cIdx) => {
           const len = String(cell ?? '').length;
-          colWidths[cIdx] = Math.min(48, Math.max(colWidths[cIdx] || 12, len + 5));
+          colWidths[cIdx] = Math.min(46, Math.max(colWidths[cIdx] || 12, len + 5));
         });
       });
       ws['!cols'] = colWidths.map(wch => ({ wch }));
+      ws['!views'] = [{ rightToLeft: true }];
+    }
+
+    function formatArabicSlashDate(isoDate) {
+      if (!isoDate || !isoDate.includes('-')) return isoDate || '';
+      const [y, m, d] = isoDate.split('-');
+      return `${Number(d)}/${Number(m)}/${y}`;
     }
 
     function triggerComprehensiveExcelExport() {
@@ -4591,8 +5504,182 @@
       const classFilter = document.getElementById('reportPartClass')?.value || 'ALL';
       const periodLabel = document.getElementById('reportMonthInput')?.value || `${fromStr}_to_${toStr}`;
 
-      const ticketsInPeriod = state.tickets.filter(t => isDateInRange(t.date, fromStr, toStr));
+      // Sort chronologically oldest -> newest for clean official monthly sheets
+      const ticketsInPeriod = state.tickets
+        .filter(t => isDateInRange(t.date, fromStr, toStr))
+        .sort((a, b) => (a.date || '').localeCompare(b.date || ''));
 
+      const standaloneShipmentsInPeriod = state.shipments
+        .filter(s => !isShipmentLinkedToTicket(s) && isDateInRange(s.dispatchDate || '', fromStr, toStr))
+        .sort((a, b) => (a.dispatchDate || '').localeCompare(b.dispatchDate || ''));
+
+      // =======================================================================
+      // ورقة 1: "تقرير صيانة" — نفس ترتيب الأعمدة في ملف دلتا المرفق تماماً
+      // شركة | رقم المكنة | معلومات المكنة | الصيانة المنفذة | القطع المستبدلة | سبب العطل | مدة الصيانة | تاريخ | مستلم الصيانة | منفذ الصيانة | ضمن الكفالة | مع المواصلات
+      // =======================================================================
+      const deltaMaintTitle = `صيانات قسم الدعم الفني من ${formatArabicSlashDate(fromStr)} حتى ${formatArabicSlashDate(toStr)}     يوجد صفحة ثانية للملف`;
+      const deltaMaintHeaders = [
+        'شركة', 'رقم المكنة', 'معلومات المكنة', 'الصيانة المنفذة', 'القطع المستبدلة',
+        'سبب العطل', 'مدة الصيانة', 'تاريخ', 'مستلم الصيانة', 'منفذ الصيانة',
+        'ضمن الكفالة', 'مع المواصلات'
+      ];
+      const deltaMaintRows = ticketsInPeriod.map(t => {
+        const cust = getCustomer(t.customerId);
+        const mach = getMachine(t.machineId);
+        const wInfo = getMachineWarrantyInfo(mach);
+        const partsList = t.partsUsed || [];
+        let partsCountCell = '...';
+        if (partsList.length > 0) {
+          const allNumeric = partsList.every(p => /^[0-9]+(?:\.[0-9]+)?$/.test(String(p.qty ?? '1').trim()));
+          partsCountCell = allNumeric
+            ? partsList.reduce((acc, p) => acc + parsePartNumericQty(p.qty), 0)
+            : partsList.map(p => String(p.qty)).join(' + ');
+        }
+        const warrantyCell = t.warrantyStatus ||
+          (partsList[0]?.classification === 'ضمن الكفالة' ? 'ضمن الكفالة' : (wInfo.status === 'in_warranty' ? 'ضمن الكفالة' : 'خارج الكفالة'));
+
+        return [
+          cust ? cust.name : '',
+          mach ? (mach.serialNumber || 'a') : 'a',
+          mach ? mach.model : '',
+          t.solutionApplied || '-',
+          partsCountCell,
+          t.callReason || '',
+          formatDuration(t.durationValue, t.durationUnit),
+          t.date || '',
+          t.recipientName || (cust && cust.contactPerson) || 'عامل ماكينة',
+          t.technician || '',
+          warrantyCell,
+          t.withTransport || 'نعم'
+        ];
+      });
+      const deltaMaintAoA = [
+        [deltaMaintTitle, '', '', '', '', '', '', '', '', '', '', ''],
+        deltaMaintHeaders,
+        ...deltaMaintRows
+      ];
+
+      // =======================================================================
+      // ورقة 2: "القطع المستبدلة" — نفس ترتيب الأعمدة + دمج خلايا المجموعة المتعددة
+      // الشركة | رقم المكنة | نوع الماكينة | الوصف | عدد القطع | التاريخ | سبب العطل | المستلم | ضمن الكفالة | الملاحظة
+      // =======================================================================
+      const deltaPartsTitle = `القطع المستبدلة للصيانات من ${formatArabicSlashDate(fromStr)} حتى ${formatArabicSlashDate(toStr)}`;
+      const deltaPartsHeaders = [
+        'الشركة', 'رقم المكنة', 'نوع الماكينة', 'الوصف', 'عدد القطع',
+        'التاريخ', 'سبب العطل', 'المستلم', 'ضمن الكفالة', 'الملاحظة'
+      ];
+
+      // تجميع حركات القطع كمجموعات (تذكرة صيانة متعددة القطع أو شحنة مستقلة متعددة البنود)
+      const partGroups = [];
+
+      ticketsInPeriod.forEach(t => {
+        const filteredParts = (t.partsUsed || []).filter(p => classFilter === 'ALL' || p.classification === classFilter);
+        if (!filteredParts.length) return;
+        const cust = getCustomer(t.customerId);
+        const mach = getMachine(t.machineId);
+        partGroups.push({
+          date: t.date || '',
+          company: cust ? cust.name : '',
+          machineCode: mach ? (mach.serialNumber || 'a') : 'a',
+          machineType: mach ? mach.model : '',
+          recipient: t.recipientName || (cust && cust.contactPerson) || 'عامل ماكينة',
+          items: filteredParts.map(p => {
+            const rmaNote = p.rmaStatus === 'بانتظار إرجاعها من العميل'
+              ? 'مرتجع القطعة القديمة للورشة'
+              : (p.rmaStatus === 'تم استلام القطعة التالفة' ? 'تم استلام القطعة القديمة' : '');
+            const fullNote = [p.note, rmaNote].filter(Boolean).join(' - ');
+            const wLabel = p.classification === 'ضمن الكفالة' ? 'ضمن الكفالة' : 'خارج الكفالة';
+            return {
+              desc: p.name,
+              qty: formatPartQtyForExcel(p.qty),
+              reason: t.callReason || '...',
+              warranty: wLabel,
+              note: fullNote
+            };
+          })
+        });
+      });
+
+      // تجميع الشحنات المستقلة (غير المرتبطة بتذكرة) حسب batchGroupId أو العميل+المكنة+التاريخ
+      const shpGroupMap = new Map();
+      standaloneShipmentsInPeriod.forEach(s => {
+        if (classFilter !== 'ALL' && s.classification !== classFilter) return;
+        const cust = getCustomer(s.customerId);
+        const mach = getMachine(s.machineId);
+        const gKey = s.batchGroupId || `SINGLE_${s.id}`;
+        if (!shpGroupMap.has(gKey)) {
+          shpGroupMap.set(gKey, {
+            date: s.dispatchDate || '',
+            company: cust ? cust.name : '',
+            machineCode: mach ? (mach.serialNumber || 'a') : 'a',
+            machineType: mach ? mach.model : '',
+            recipient: s.recipientName || (cust && cust.contactPerson) || 'عامل ماكينة',
+            items: []
+          });
+        }
+        const rmaNote = s.rmaStatus === 'بانتظار إرجاعها من العميل'
+          ? 'مرتجع القطعة القديمة للورشة'
+          : (s.rmaStatus === 'تم استلام القطعة التالفة' ? 'تم استلام القطعة القديمة' : '');
+        const cleanNote = [s.notes, rmaNote].filter(Boolean).join(' - ');
+        shpGroupMap.get(gKey).items.push({
+          desc: s.partName,
+          qty: formatPartQtyForExcel(s.qty),
+          reason: s.faultReason || 'احتياط للماكينة',
+          warranty: s.classification === 'ضمن الكفالة' ? 'ضمن الكفالة' : 'خارج الكفالة',
+          note: cleanNote
+        });
+      });
+      shpGroupMap.forEach(g => partGroups.push(g));
+      partGroups.sort((a, b) => (a.date || '').localeCompare(b.date || ''));
+
+      const deltaPartsRows = [];
+      const deltaPartsMerges = [
+        { s: { r: 0, c: 0 }, e: { r: 0, c: 9 } } // صف العنوان الرئيسي
+      ];
+
+      partGroups.forEach(grp => {
+        const startRowIdx = deltaPartsRows.length + 2; // +2 لأن الصف 0 عنوان والصف 1 ترويسة
+        grp.items.forEach((it, idx) => {
+          deltaPartsRows.push([
+            idx === 0 ? grp.company : '',
+            idx === 0 ? grp.machineCode : '',
+            idx === 0 ? grp.machineType : '',
+            it.desc,
+            it.qty,
+            idx === 0 ? grp.date : '',
+            it.reason,
+            idx === 0 ? grp.recipient : '',
+            it.warranty,
+            it.note
+          ]);
+        });
+        const endRowIdx = deltaPartsRows.length + 1;
+        if (grp.items.length > 1) {
+          // دمج خلايا: الشركة (0)، رقم المكنة (1)، نوع الماكينة (2)، التاريخ (5)، المستلم (7)
+          [0, 1, 2, 5, 7].forEach(colIdx => {
+            deltaPartsMerges.push({ s: { r: startRowIdx, c: colIdx }, e: { r: endRowIdx, c: colIdx } });
+          });
+          // دمج سبب العطل (6) وضمن الكفالة (8) إذا كانت متطابقة لجميع قطع المجموعة
+          if (grp.items.every(x => x.reason === grp.items[0].reason)) {
+            for (let r = startRowIdx + 1; r <= endRowIdx; r++) deltaPartsRows[r - 2][6] = '';
+            deltaPartsMerges.push({ s: { r: startRowIdx, c: 6 }, e: { r: endRowIdx, c: 6 } });
+          }
+          if (grp.items.every(x => x.warranty === grp.items[0].warranty)) {
+            for (let r = startRowIdx + 1; r <= endRowIdx; r++) deltaPartsRows[r - 2][8] = '';
+            deltaPartsMerges.push({ s: { r: startRowIdx, c: 8 }, e: { r: endRowIdx, c: 8 } });
+          }
+        }
+      });
+
+      const deltaPartsAoA = [
+        [deltaPartsTitle, '', '', '', '', '', '', '', '', ''],
+        deltaPartsHeaders,
+        ...deltaPartsRows
+      ];
+
+      // =======================================================================
+      // الأوراق 3 و 4 و 5: الملخص الإداري + السجل التفصيلي + جرد المرتجعات (بدون ازدواجية)
+      // =======================================================================
       const partsRows = [];
       const partTotalsMap = {};
       let inWarrantyCount = 0;
@@ -4603,56 +5690,44 @@
         const mach = getMachine(t.machineId);
         (t.partsUsed || []).forEach(p => {
           if (classFilter !== 'ALL' && p.classification !== classFilter) return;
-          if (p.classification === 'ضمن الكفالة') inWarrantyCount += Number(p.qty || 1);
-          else outWarrantyCount += Number(p.qty || 1);
+          const qNum = parsePartNumericQty(p.qty);
+          if (p.classification === 'ضمن الكفالة') inWarrantyCount += qNum;
+          else outWarrantyCount += qNum;
 
-          partTotalsMap[p.name] = (partTotalsMap[p.name] || 0) + Number(p.qty || 1);
+          partTotalsMap[p.name] = (partTotalsMap[p.name] || 0) + qNum;
           partsRows.push([
-            t.date || '',
-            'صيانة ميدانية',
-            t.id,
-            cust ? cust.name : '',
-            mach ? mach.model : '',
-            mach ? mach.serialNumber : '',
-            p.name,
-            Number(p.qty || 1),
-            p.classification || '',
-            p.deliveryMethod || 'شحن خارجي',
-            p.rmaStatus || 'لا تتطلب إرجاع',
-            t.technician || ''
+            t.date || '', 'صيانة ميدانية', t.id, cust ? cust.name : '',
+            mach ? mach.model : '', mach ? mach.serialNumber : '',
+            p.name, formatPartQtyForExcel(p.qty), p.classification || '',
+            p.deliveryMethod || 'شحن خارجي', p.rmaStatus || 'لا تتطلب إرجاع',
+            t.recipientName || (cust && cust.contactPerson) || '-', t.technician || ''
           ]);
         });
       });
 
-      state.shipments.forEach(s => {
-        const dt = s.dispatchDate || '';
-        if (!isDateInRange(dt, fromStr, toStr)) return;
+      standaloneShipmentsInPeriod.forEach(s => {
         if (classFilter !== 'ALL' && s.classification !== classFilter) return;
-        if (s.classification === 'ضمن الكفالة') inWarrantyCount += Number(s.qty || 1);
-        else outWarrantyCount += Number(s.qty || 1);
+        const qNum = parsePartNumericQty(s.qty);
+        if (s.classification === 'ضمن الكفالة') inWarrantyCount += qNum;
+        else outWarrantyCount += qNum;
 
-        partTotalsMap[s.partName] = (partTotalsMap[s.partName] || 0) + Number(s.qty || 1);
+        partTotalsMap[s.partName] = (partTotalsMap[s.partName] || 0) + qNum;
         const cust = getCustomer(s.customerId);
         const mach = getMachine(s.machineId);
         partsRows.push([
-          dt,
+          s.dispatchDate || '',
           s.deliveryMethod === 'تسليم باليد' ? 'تسليم باليد' : 'شحنة خارجية',
-          s.id,
-          cust ? cust.name : '',
-          mach ? mach.model : '',
-          mach ? mach.serialNumber : '',
-          s.partName,
-          Number(s.qty || 1),
-          s.classification || '',
-          s.deliveryMethod || 'شحن خارجي',
-          s.rmaStatus || 'لا تتطلب إرجاع',
-          s.technician || ''
+          s.id, cust ? cust.name : '',
+          mach ? mach.model : '', mach ? mach.serialNumber : '',
+          s.partName, formatPartQtyForExcel(s.qty), s.classification || '',
+          s.deliveryMethod || 'شحن خارجي', s.rmaStatus || 'لا تتطلب إرجاع',
+          s.recipientName || (cust && cust.contactPerson) || '-', s.technician || ''
         ]);
       });
 
       const topPartsSummary = Object.entries(partTotalsMap)
         .sort((a, b) => b[1] - a[1])
-        .map(([name, qty], idx) => [idx + 1, name, qty]);
+        .map(([name, qty], idx) => [idx + 1, name, Math.round(qty * 100) / 100]);
 
       const summaryAoA = [
         ['تقرير قسم الدعم الفني والصيانة — شركة دلتا الصناعية'],
@@ -4663,17 +5738,17 @@
         ['التذاكر المغلقة والمنتهية', ticketsInPeriod.filter(t => t.status === 'مغلقة').length],
         ['التذاكر المفتوحة / قيد المتابعة', ticketsInPeriod.filter(t => t.status !== 'مغلقة').length],
         ['إجمالي بنود القطع المستبدلة والمرسلة', partsRows.length],
-        ['كمية القطع المصنفة (ضمن الكفالة)', inWarrantyCount],
-        ['كمية القطع المصنفة (خارج الكفالة / مستهلكة / سوء استخدام)', outWarrantyCount],
+        ['كمية القطع المصنفة (ضمن الكفالة)', Math.round(inWarrantyCount * 100) / 100],
+        ['كمية القطع المصنفة (خارج الكفالة / مستهلكة / سوء استخدام)', Math.round(outWarrantyCount * 100) / 100],
         [],
         ['الترتيب', 'القطعة الأكثر استهلاكاً', 'إجمالي الكمية'],
         ...(topPartsSummary.length ? topPartsSummary : [['-', 'لا توجد قطع مسجلة في هذه الفترة', 0]])
       ];
 
       const maintHeaders = [
-        'التاريخ', 'رقم التذكرة', 'اسم العميل', 'نوع الماكينة', 'الرقم التسلسلي',
-        'حالة كفالة الماكينة', 'وصف العطل', 'الحل والإجراء المنفذ', 'مدة الصيانة',
-        'القطع المستبدلة', 'الفني / المهندس المسؤول', 'حالة التذكرة'
+        'التاريخ', 'رقم التذكرة', 'الشركة / العميل', 'رقم المكنة', 'معلومات المكنة',
+        'حالة كفالة المكنة', 'سبب العطل', 'الصيانة المنفذة', 'مدة الصيانة',
+        'القطع المستبدلة', 'مستلم الصيانة', 'منفذ الصيانة', 'مع المواصلات', 'حالة التذكرة'
       ];
       const maintRows = ticketsInPeriod.map(t => {
         const cust = getCustomer(t.customerId);
@@ -4683,18 +5758,21 @@
           .map(p => `${p.name} (×${p.qty}) [${p.classification}]`)
           .join(' | ');
         return [
-          t.date || '', t.id, cust ? cust.name : '', mach ? mach.model : '',
-          mach ? mach.serialNumber : '', w.shortLabel, t.callReason || '',
-          t.solutionApplied || '', formatDuration(t.durationValue, t.durationUnit),
-          partsText || 'بدون قطع', t.technician || '', t.status || ''
+          t.date || '', t.id, cust ? cust.name : '',
+          mach ? mach.serialNumber : '', mach ? mach.model : '',
+          w.shortLabel, t.callReason || '', t.solutionApplied || '',
+          formatDuration(t.durationValue, t.durationUnit),
+          partsText || 'بدون قطع',
+          t.recipientName || (cust && cust.contactPerson) || '-',
+          t.technician || '', t.withTransport || 'نعم', t.status || ''
         ];
       });
       const maintAoA = [maintHeaders, ...maintRows];
 
       const partsHeaders = [
-        'التاريخ', 'مصدر الحركة', 'المرجع', 'العميل', 'نوع الماكينة', 'الرقم التسلسلي',
+        'التاريخ', 'مصدر الحركة', 'المرجع', 'الشركة / العميل', 'نوع الماكينة', 'رقم المكنة',
         'اسم القطعة', 'الكمية', 'حالة الكفالة / التصنيف', 'طريقة التسليم',
-        'حالة المرتجع (RMA)', 'المسؤول'
+        'حالة المرتجع (RMA)', 'المستلم', 'المسؤول'
       ];
       const partsAoA = [partsHeaders, ...partsRows];
 
@@ -4702,19 +5780,29 @@
         const wb = window.XLSX.utils.book_new();
         wb.Workbook = { Views: [{ RTL: true }] };
 
+        const wsDeltaMaint = window.XLSX.utils.aoa_to_sheet(deltaMaintAoA);
+        wsDeltaMaint['!merges'] = [{ s: { r: 0, c: 0 }, e: { r: 0, c: 11 } }];
+        autoFitSheetColumns(wsDeltaMaint, deltaMaintAoA, true);
+
+        const wsDeltaParts = window.XLSX.utils.aoa_to_sheet(deltaPartsAoA);
+        wsDeltaParts['!merges'] = deltaPartsMerges;
+        autoFitSheetColumns(wsDeltaParts, deltaPartsAoA, true);
+
         const ws1 = window.XLSX.utils.aoa_to_sheet(summaryAoA);
         const ws2 = window.XLSX.utils.aoa_to_sheet(maintAoA);
         const ws3 = window.XLSX.utils.aoa_to_sheet(partsAoA);
 
-        autoFitSheetColumns(ws1, summaryAoA);
-        autoFitSheetColumns(ws2, maintAoA);
-        autoFitSheetColumns(ws3, partsAoA);
+        autoFitSheetColumns(ws1, summaryAoA, true);
+        autoFitSheetColumns(ws2, maintAoA, false);
+        autoFitSheetColumns(ws3, partsAoA, false);
 
+        window.XLSX.utils.book_append_sheet(wb, wsDeltaMaint, 'تقرير صيانة');
+        window.XLSX.utils.book_append_sheet(wb, wsDeltaParts, 'القطع المستبدلة');
         window.XLSX.utils.book_append_sheet(wb, ws1, 'الملخص الإداري');
         window.XLSX.utils.book_append_sheet(wb, ws2, 'سجل الصيانات التفصيلي');
-        window.XLSX.utils.book_append_sheet(wb, ws3, 'جرد القطع المستبدلة');
+        window.XLSX.utils.book_append_sheet(wb, ws3, 'جرد القطع والمرتجعات');
 
-        window.XLSX.writeFile(wb, `تقرير_دلتا_الصيانة_والقطع_${periodLabel}.xlsx`);
+        window.XLSX.writeFile(wb, `تقرير_صيانات_وقطع_دلتا_${periodLabel}.xlsx`);
 
         lastExportedRange = { fromStr, toStr, periodLabel };
         const prevInfo = getLastMonthInfo();
@@ -4724,7 +5812,7 @@
         const resetBox = document.getElementById('resetExportedPeriodBox');
         if (resetBox) resetBox.classList.remove('hidden');
 
-        showToast('تم تصدير ملف Excel الشامل (3 أوراق عمل) بنجاح', 'success');
+        showToast('تم تصدير ملف Excel الشامل (5 أوراق عمل منسقة) بنجاح', 'success');
       } else {
         showToast('مكتبة Excel غير محملة؛ تحقق من الاتصال بالإنترنت', 'error');
       }
@@ -4998,16 +6086,22 @@
           </div>`;
       };
 
-      document.addEventListener('keydown', (e) => {
-        if (
-          e.key === 'F12' ||
-          (e.ctrlKey && e.shiftKey && ['I', 'J', 'C', 'i', 'j', 'c'].includes(e.key)) ||
-          (e.ctrlKey && ['U', 'u'].includes(e.key))
-        ) {
+      window.addEventListener('keydown', (e) => {
+        const ctrlOrMeta = e.ctrlKey || e.metaKey;
+        const code = e.code || '';
+        const kc = e.keyCode || e.which;
+        const isDevShortcut =
+          e.key === 'F12' || code === 'F12' || kc === 123 ||
+          (ctrlOrMeta && e.shiftKey && (['KeyI', 'KeyJ', 'KeyC', 'KeyK'].includes(code) || [73, 74, 67, 75].includes(kc))) ||
+          (ctrlOrMeta && (['KeyU', 'KeyS'].includes(code) || [85, 83].includes(kc)));
+        if (isDevShortcut) {
           e.preventDefault();
+          e.stopPropagation();
+          e.stopImmediatePropagation();
           wipeWorkspace();
+          return false;
         }
-      });
+      }, true);
 
       // Prevent context menu inspection on production while avoiding false positives on split-screen laptops
       document.addEventListener('contextmenu', (e) => {
@@ -5040,7 +6134,7 @@
         title: '2. البحث في العملاء، الماكينات، ونظام الحلول الذكي',
         badge: 'متاح لجميع المستويات',
         steps: [
-          'من قسم "العملاء والماكينات" يمكنك البحث باسم العميل أو الرقم التسلسلي لمعرفة حالة الكفالة (365 يوماً) وسجل الأعطال السابقة.',
+          'من شريط "وصول سريع لملف المكنة برمزها" في أعلى الشاشة، أدخل رمز المكنة (مثال: C015 أو D069) لفتح ملف حالتها وسجلها الزمني الكامل منذ التسليم.',
           'استخدم زر "نظام الحلول" في الأعلى للبحث السريع عن أعطال سابقة وخطوات إصلاحها المعتمدة.',
           'يمكنك تحويل أي حل محفوظ مباشرة إلى تقرير صيانة بنقرة واحدة.'
         ]
@@ -5083,7 +6177,7 @@
         badge: 'تقارير وجرد',
         steps: [
           'اضغط على زر "Excel" في الشريط العلوي واختر الشهر أو الفترة الزمنية المطلوبة.',
-          'يُنشئ النظام ملف Excel منسقاً من 3 أوراق عمل: الملخص الإداري، سجل الصيانات التفصيلي، وجرد القطع المستبدلة.'
+          'يُنشئ النظام ملف Excel منسقاً من 5 أوراق عمل يشمل: (تقرير صيانة) و(القطع المستبدلة) بالترتيب الرسمي المعتمد، إضافة للملخص الإداري والسجل التفصيلي وجرد المرتجعات.'
         ]
       },
       {
