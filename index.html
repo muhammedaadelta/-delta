@@ -127,6 +127,8 @@
     </div>
   </div>
 
+  <script>document.querySelectorAll('img[data-delta-logo]').forEach(el => { if (!el.getAttribute('src')) el.src = window.DELTA_LOGO_URI; });</script>
+
   <!-- Top Header (Clean Executive Bar) -->
   <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200/80 px-3 sm:px-6 py-2">
     <div class="max-w-[1440px] mx-auto flex items-center justify-between gap-2">
@@ -3494,8 +3496,7 @@
       cust.city = (fd.get('city') || '').trim();
       cust.notes = (fd.get('notes') || '').trim();
       delete cust._isSeed;
-      cusdelete t._isSeed;
-      t.updatedAt = new Date().toISOString();
+      cust.updatedAt = new Date().toISOString();
       cust.audit = { ...(cust.audit || {}), updatedBy: nowAuditStamp() };
       saveState();
       closeModal();
