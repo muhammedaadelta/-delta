@@ -1,5 +1,6 @@
-const CACHE_NAME = 'delta-erp-cache-v2026-1';
-const CORE_ASSETS = [
+// Delta Technical Support ERP - Offline-First Service Worker (v4)
+const CACHE_NAME = 'delta-erp-offline-cache-v4';
+const PRECACHE_ASSETS = [
   './',
   './index.html',
   'https://cdn.tailwindcss.com',
@@ -11,16 +12,30 @@ const CORE_ASSETS = [
 self.addEventListener('install', (event) => {
   self.skipWaiting();
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) =>
-      Promise.allSettled(CORE_ASSETS.map((url) => cache.add(url).catch(() => null)))
-    )
+    caches.open(CACHE_NAME).then((cache) => {
+      return Promise.allSettled(
+        PRECACHE_ASSETS.map((url) =>
+          fetch(url, { mode: 'cors' })
+            .then((res) => {
+              if (res && (res.ok || res.type === 'opaque')) {
+                return cache.put(url, res);
+              }
+            })
+            .catch(() => {})
+        )
+      );
+    })
   );
 });
 
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys().then((keys) =>
-      Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
+      Promise.all(
+        keys.map((key) => {
+          if (key !== CACHE_NAME) return caches.delete(key);
+        })
+      )
     ).then(() => self.clients.claim())
   );
 });
@@ -29,39 +44,43 @@ self.addEventListener('fetch', (event) => {
   const req = event.request;
   if (req.method !== 'GET') return;
 
-  const url = req.url;
-  // Do not intercept live Firestore / Google Auth API calls
-  if (url.includes('firestore.googleapis.com') || url.includes('identitytoolkit.googleapis.com') || url.includes('securetoken.googleapis.com')) {
+  const url = new URL(req.url);
+  // Never intercept live Firebase Firestore / Auth API calls
+  if (
+    url.hostname.includes('firestore.googleapis.com') ||
+    url.hostname.includes('identitytoolkit.googleapis.com') ||
+    url.hostname.includes('securetoken.googleapis.com')
+  ) {
     return;
   }
 
-  // Network-first for HTML navigation so GitHub updates apply immediately when online, with offline fallback
-  if (req.mode === 'navigate' || url.endsWith('index.html')) {
+  // Network-first for HTML navigation so updates on GitHub appear immediately when online, fallback to cache when offline
+  if (req.mode === 'navigate' || url.pathname.endsWith('.html') || url.pathname.endsWith('/')) {
     event.respondWith(
       fetch(req)
-        .then((res) => {
-          const copy = res.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(req, copy));
-          return res;
+        .then((networkRes) => {
+          const clone = networkRes.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(req, clone));
+          return networkRes;
         })
         .catch(() => caches.match(req).then((cached) => cached || caches.match('./index.html')))
     );
     return;
   }
 
-  // Stale-while-revalidate for libraries, icons, and fonts
+  // Stale-while-revalidate for static libraries, icons, and fonts
   event.respondWith(
     caches.match(req).then((cached) => {
-      const networkFetch = fetch(req)
-        .then((res) => {
-          if (res && res.status === 200) {
-            const copy = res.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(req, copy));
+      const fetchPromise = fetch(req)
+        .then((networkRes) => {
+          if (networkRes && (networkRes.ok || networkRes.type === 'opaque')) {
+            const clone = networkRes.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(req, clone));
           }
-          return res;
+          return networkRes;
         })
         .catch(() => cached);
-      return cached || networkFetch;
+      return cached || fetchPromise;
     })
   );
 });
