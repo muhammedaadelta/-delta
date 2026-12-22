@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#041022" />
-  <title>مساعد الدعم الفني | شركة دلتا</title>
+  <meta name="theme-color" content="#050D1A" />
+  <title>منظومة دلتا الهندسية | إدارة الدعم الفني والصيانة</title>
   <link id="deltaFavicon" rel="icon" type="image/jpeg" href="" />
   <link id="deltaTouchIcon" rel="apple-touch-icon" href="" />
   <script>
@@ -17,111 +17,190 @@
   <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
   <style>
-    * { font-family: 'Cairo', 'Tahoma', sans-serif; }
+    :root {
+      --delta-obsidian: #050D1A;
+      --delta-obsidian-elevated: #0B1628;
+      --delta-platinum: #F4F6F9;
+      --delta-porcelain: #FFFFFF;
+      --delta-crimson: #C81E1E;
+      --delta-crimson-hover: #991B1B;
+      --delta-border: #E2E8F0;
+    }
+    * {
+      font-family: 'IBM Plex Sans Arabic', 'Cairo', 'Tahoma', sans-serif;
+    }
+    h1, h2, h3, h4, .font-heading {
+      font-family: 'Cairo', 'IBM Plex Sans Arabic', sans-serif;
+      letter-spacing: -0.01em;
+    }
+    .font-mono {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace !important;
+      font-variant-numeric: tabular-nums;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
     body {
-      background-color: #F8FAFC;
+      background-color: var(--delta-platinum);
       color: #0F172A;
       overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    /* معيار مدقق الأيقونات الهندسية: شبكة 24x24px، سماكة موحدة 1.75px، زوايا دائرية ناعمة بدون خلط مع الأيقونات المصمتة */
+    svg.lucide {
+      stroke-width: 1.75px !important;
+      stroke-linecap: round !important;
+      stroke-linejoin: round !important;
+      flex-shrink: 0;
     }
     .card-surface {
-      background-color: #FFFFFF;
-      border: 1px solid rgba(15, 23, 42, 0.07);
-      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03), 0 4px 12px rgba(15, 23, 42, 0.02);
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      background-color: var(--delta-porcelain);
+      border: 1px solid var(--delta-border);
+      border-radius: 16px;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03), 0 4px 12px rgba(15, 23, 42, 0.02);
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
     }
     .card-surface:hover {
-      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+      border-color: #CBD5E1;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
     }
     .exec-sidebar {
-      background: linear-gradient(180deg, #041022 0%, #0F172A 100%);
+      background: linear-gradient(180deg, #050D1A 0%, #091326 100%);
       color: #F8FAFC;
-      box-shadow: 0 10px 30px rgba(11, 17, 32, 0.16);
+      border-left: 1px solid rgba(148, 163, 184, 0.12);
+    }
+    .btn-crimson {
+      background-color: var(--delta-crimson);
+      color: #FFFFFF;
+      transition: background-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .btn-crimson:hover {
+      background-color: var(--delta-crimson-hover);
+    }
+    .btn-outline-exec {
+      background-color: #FFFFFF;
+      color: #0F172A;
+      border: 1px solid #CBD5E1;
+      transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+    }
+    .btn-outline-exec:hover {
+      background-color: #F8FAFC;
+      border-color: #94A3B8;
+    }
+    .code-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2px 9px;
+      border-radius: 7px;
+      background-color: #0F172A;
+      color: #F8FAFC;
+      font-family: 'JetBrains Mono', monospace !important;
+      font-size: 11.5px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.02em;
+      line-height: 1.5;
+    }
+    .icon-box-40 {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      background-color: #F1F5F9;
+      border: 1px solid rgba(15, 23, 42, 0.06);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #334155;
+      flex-shrink: 0;
+    }
+    .exec-grid-bg {
+      background-image: radial-gradient(rgba(148, 163, 184, 0.12) 1px, transparent 1px);
+      background-size: 22px 22px;
     }
     .modal-enter {
       animation: modalPop 0.18s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
     @keyframes modalPop {
-      from { opacity: 0; transform: scale(0.97) translateY(6px); }
+      from { opacity: 0; transform: scale(0.98) translateY(6px); }
       to { opacity: 1; transform: scale(1) translateY(0); }
     }
     @keyframes fadeOutSplash {
       0% { opacity: 1; }
-      85% { opacity: 1; }
+      82% { opacity: 1; }
       100% { opacity: 0; pointer-events: none; visibility: hidden; }
     }
     .splash-animate {
-      animation: fadeOutSplash 3.5s ease forwards;
+      animation: fadeOutSplash 3.1s ease forwards;
     }
     ::-webkit-scrollbar { width: 6px; height: 6px; }
-    ::-webkit-scrollbar-track { background: #F4F6F8; }
+    ::-webkit-scrollbar-track { background: #F1F5F9; }
     ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 9999px; }
     ::-webkit-scrollbar-thumb:hover { background: #94A3B8; }
   </style>
 </head>
-<body class="min-h-screen flex flex-col">
+<body class="min-h-screen">
 
-  <!-- Splash Screen -->
-  <div id="splashScreen" class="splash-animate fixed inset-0 z-50 bg-[#041022] text-white flex flex-col items-center justify-center p-6 text-center select-none">
-    <div class="mb-4 text-white">
-      <img src="" data-delta-logo="1" alt="Delta Mechanical Engineering" class="w-44 h-44 sm:w-52 sm:h-52 mx-auto rounded-3xl object-cover shadow-2xl border border-slate-700/60" />
+  <!-- Executive Splash Screen -->
+  <div id="splashScreen" class="splash-animate fixed inset-0 z-50 bg-[#050D1A] exec-grid-bg text-white flex flex-col items-center justify-center p-6 text-center select-none">
+    <div class="p-3 rounded-3xl bg-[#0B1629]/90 border border-slate-800 shadow-2xl mb-5">
+      <img src="" data-delta-logo="1" alt="Delta Mechanical Engineering" class="w-40 h-40 sm:w-48 sm:h-48 mx-auto rounded-2xl object-cover border border-slate-700/50" />
     </div>
-    <span class="px-3.5 py-1 rounded-full bg-red-500/15 border border-red-400/30 text-red-200 text-xs font-extrabold tracking-wide mb-3">منظومة الدعم الفني والصيانة الصناعية</span>
-    <h1 class="text-xl sm:text-3xl font-extrabold tracking-tight mb-2 leading-snug">مساعدك الذكي لقسم الدعم الفني — شركة دلتا</h1>
-    <p class="text-slate-400 text-xs sm:text-sm font-semibold">إدارة الماكينات • الصيانة الميدانية • قطع الغيار والمرتجعات</p>
+    <span class="px-3.5 py-1 rounded-full bg-white/[0.06] border border-white/10 text-slate-200 text-[11px] font-bold tracking-wide mb-3">DELTA MECHANICAL ENGINEERING • ERP</span>
+    <h1 class="text-xl sm:text-3xl font-extrabold tracking-tight mb-2 leading-snug text-white">منظومة دلتا الهندسية — إدارة الدعم الفني والصيانة</h1>
+    <p class="text-slate-400 text-xs sm:text-sm font-medium">سجل حياة الماكينات • التقارير الهندسية المعتمدة • الاعتمادية وقطع الغيار</p>
   </div>
 
   <script>document.querySelectorAll('img[data-delta-logo]').forEach(el => { el.src = window.DELTA_LOGO_URI; });</script>
 
-  <!-- Login Auth Gate -->
-  <div id="authGate" class="fixed inset-0 z-40 bg-[#041022]/95 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
-    <div class="bg-white rounded-3xl shadow-2xl border border-slate-200/80 w-full max-w-md p-6 sm:p-8 space-y-5 my-auto relative overflow-hidden">
+  <!-- Executive Login Auth Gate -->
+  <div id="authGate" class="fixed inset-0 z-40 bg-[#050D1A]/95 exec-grid-bg backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white rounded-2xl shadow-2xl border border-slate-200/90 w-full max-w-md p-6 sm:p-8 space-y-5 my-auto relative overflow-hidden">
       <div class="text-center space-y-2 relative">
-        <div class="mx-auto flex items-center justify-center">
-          <div><img src="" data-delta-logo="1" alt="Delta Mechanical Engineering" class="w-24 h-24 mx-auto rounded-2xl object-cover shadow-md border border-slate-700/60" /></div>
+        <div class="mx-auto inline-flex p-2 rounded-2xl bg-[#050D1A] border border-slate-800 shadow-md">
+          <img src="" data-delta-logo="1" alt="Delta Mechanical Engineering" class="w-24 h-24 rounded-xl object-cover" />
         </div>
-        <h2 class="text-xl font-extrabold text-[#0F172A] pt-1">تسجيل الدخول للنظام</h2>
-        <p class="text-xs text-slate-500 font-semibold">نظام الدعم الفني وإدارة الصيانة • شركة دلتا</p>
+        <h2 class="text-xl font-extrabold text-[#0F172A] pt-1">بوابة الدخول الهندسية</h2>
+        <p class="text-xs text-slate-500 font-medium">منظومة الدعم الفني والاعتمادية • شركة دلتا للهندسة الميكانيكية</p>
       </div>
 
       <form onsubmit="handleLoginSubmit(event)" class="space-y-4">
         <div>
-          <label class="block text-xs font-extrabold text-slate-700 mb-1.5">المستوى الوظيفي</label>
-          <select id="loginRoleSelect" onchange="updateLoginFieldsVisibility()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-bold text-[#0F172A] focus:outline-none focus:border-[#DC2626]">
-            <option value="technician">المستوى الأول: فني الصيانة</option>
-            <option value="supervisor">المستوى الثاني: مشرف فني</option>
-            <option value="manager">المستوى الثالث: مسؤول الدعم الفني / المدير العام</option>
+          <label class="block text-xs font-bold text-slate-700 mb-1.5">المستوى الوظيفي والهندسي</label>
+          <select id="loginRoleSelect" onchange="updateLoginFieldsVisibility()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-bold text-[#0F172A] focus:outline-none focus:border-slate-600">
+            <option value="technician">المستوى الأول: مهندس الصيانة الميدانية</option>
+            <option value="supervisor">المستوى الثاني: المشرف الهندسي</option>
+            <option value="manager">المستوى الثالث: مدير الدعم الفني / المدير العام</option>
           </select>
         </div>
 
-        <!-- User Name Field -->
         <div id="loginUserNameWrapper">
-          <label class="block text-xs font-extrabold text-slate-700 mb-1.5">الاسم الكامل (يُحفظ لتوثيق أعمالك) *</label>
-          <input type="text" id="loginUserNameInput" placeholder="مثال: م. أحمد الدالاتي"
-            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-bold focus:outline-none focus:border-[#DC2626]" />
+          <label class="block text-xs font-bold text-slate-700 mb-1.5">الاسم واللقب الهندسي (يُحفظ لتوثيق التقارير) *</label>
+          <input type="text" id="loginUserNameInput" placeholder="مثال: م. سامر الحسن"
+            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold focus:outline-none focus:border-slate-600" />
         </div>
 
-        <!-- One-time Team Passcode (0123) -->
         <div id="teamPasscodeWrapper">
-          <label class="block text-xs font-extrabold text-slate-700 mb-1.5">رمز الفريق السري (يُطلب لمرة واحدة لتفعيل المزامنة) *</label>
-          <input type="password" id="teamPasscodeInput" inputmode="numeric" placeholder="أدخل رمز تفعيل الفريق..."
-            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-bold focus:outline-none focus:border-[#DC2626]" />
+          <label class="block text-xs font-bold text-slate-700 mb-1.5">رمز تفعيل المنظومة (يُطلب لمرة واحدة للمزامنة) *</label>
+          <input type="password" id="teamPasscodeInput" inputmode="numeric" placeholder="أدخل رمز التفعيل..."
+            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold focus:outline-none focus:border-slate-600" />
         </div>
 
         <div>
-          <label class="block text-xs font-extrabold text-slate-700 mb-1.5">كلمة المرور الخاصة بالمستوى</label>
+          <label class="block text-xs font-bold text-slate-700 mb-1.5">كلمة المرور الخاصة بالمستوى</label>
           <input type="password" id="loginPasswordInput" required autocomplete="current-password" placeholder="أدخل كلمة المرور..."
-            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-bold focus:outline-none focus:border-[#DC2626]" />
+            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold focus:outline-none focus:border-slate-600" />
         </div>
 
         <div id="loginErrorMsg" class="hidden p-2.5 rounded-xl bg-rose-50 border border-rose-200 text-[#B91C1C] text-xs font-bold text-center">
           بيانات الدخول غير صحيحة
         </div>
 
-        <button type="submit" class="w-full py-3 rounded-xl bg-[#DC2626] hover:bg-[#B91C1C] text-white text-sm font-extrabold shadow-md transition flex items-center justify-center gap-2">
+        <button type="submit" class="w-full py-3 rounded-xl btn-crimson text-sm font-bold shadow-sm flex items-center justify-center gap-2 min-h-[48px]">
           <i data-lucide="log-in" class="w-4 h-4"></i>
-          <span>دخول إلى النظام</span>
+          <span>دخول إلى المنظومة</span>
         </button>
       </form>
     </div>
@@ -129,218 +208,256 @@
 
   <script>document.querySelectorAll('img[data-delta-logo]').forEach(el => { if (!el.getAttribute('src')) el.src = window.DELTA_LOGO_URI; });</script>
 
-  <!-- Top Header (Clean Executive Bar) -->
-  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200/80 px-3 sm:px-6 py-2">
-    <div class="max-w-[1440px] mx-auto flex items-center justify-between gap-2">
-      <!-- Left/Start: Mobile Brand + Compact Status & User Pill -->
-      <div class="flex items-center gap-2.5 min-w-0">
-        <button type="button" onclick="navigate(currentUserRole === 'technician' ? 'tech_reports' : 'dashboard')" class="flex items-center gap-2 text-right focus:outline-none lg:hidden shrink-0">
-          <div class="rounded-xl bg-[#041022] text-white flex items-center justify-center shadow-sm">
-            <img src="" data-delta-logo="1" alt="Delta Mechanical Engineering" class="w-9 h-9 rounded-xl object-cover border border-slate-700/60" />
-          </div>
-        </button>
+  <!-- Executive Application Shell: Full-Height Right Obsidian Sidebar + Main Workspace Column -->
+  <div class="min-h-screen flex flex-col lg:flex-row">
 
-        <div class="min-w-0">
-          <div class="flex items-center gap-2">
-            <span class="text-sm font-extrabold text-[#0F172A] truncate">دلتا | الدعم الفني</span>
-            <span id="offlineNetworkPill" class="hidden items-center gap-1 px-2 py-0.5 rounded-full bg-amber-100 border border-amber-300 text-[#B45309] text-[10px] font-extrabold">
-              <i data-lucide="wifi-off" class="w-3 h-3"></i>
-              <span>أوفلاين</span>
-            </span>
-          </div>
-          <div class="flex items-center gap-1.5 text-[11px] text-slate-500 font-semibold">
-            <span id="syncStatusDot" class="w-2 h-2 rounded-full bg-emerald-500 inline-block shrink-0"></span>
-            <span id="syncStatusText" class="truncate">وضع العمل المحلي الفوري</span>
-          </div>
-        </div>
-
-        <!-- Compact User Pill -->
-        <div class="hidden sm:flex items-center gap-1.5 bg-slate-100/80 rounded-xl px-2.5 py-1 border border-slate-200/70 text-[11px]">
-          <i data-lucide="user-check" class="w-3.5 h-3.5 text-[#041022]"></i>
-          <span id="activeRoleBadge" class="font-extrabold text-[#0F172A] max-w-[170px] truncate">-</span>
-          <button type="button" onclick="openChangeUserNameModal()" title="تعديل الاسم المسجل" class="text-slate-500 hover:text-[#1D4ED8] p-1 rounded-lg hover:bg-white transition">
-            <i data-lucide="pencil" class="w-3 h-3"></i>
-          </button>
-          <button type="button" onclick="logoutSession()" title="تسجيل الخروج" class="text-slate-500 hover:text-[#DC2626] p-1 rounded-lg hover:bg-white transition">
-            <i data-lucide="log-out" class="w-3 h-3"></i>
-          </button>
-        </div>
-      </div>
-
-      <!-- Right/End: Streamlined Action Buttons -->
-      <div class="flex items-center gap-1.5 relative shrink-0">
-        <!-- Mobile Profile Name Edit & Logout Quick Buttons -->
-        <button type="button" onclick="openChangeUserNameModal()" title="تعديل الاسم المسجل" class="sm:hidden inline-flex items-center justify-center w-9 h-9 rounded-xl bg-slate-100 hover:bg-blue-50 text-slate-600 hover:text-[#1D4ED8] border border-slate-200 transition">
-          <i data-lucide="user-pen" class="w-4 h-4"></i>
-        </button>
-        <button type="button" onclick="logoutSession()" title="تبديل المستخدم / خروج" class="sm:hidden inline-flex items-center justify-center w-9 h-9 rounded-xl bg-slate-100 hover:bg-rose-50 text-slate-600 hover:text-[#DC2626] border border-slate-200 transition">
-          <i data-lucide="log-out" class="w-4 h-4"></i>
-        </button>
-
-        <!-- PWA Install App Button -->
-        <button type="button" id="pwaInstallBtn" onclick="triggerPwaInstall()" class="hidden inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-[#041022] hover:bg-slate-800 text-white text-xs font-extrabold shadow-sm transition h-9">
-          <i data-lucide="smartphone" class="w-3.5 h-3.5 text-red-400"></i>
-          <span class="hidden md:inline">تثبيت</span>
-        </button>
-
-        <!-- User Guide Quick Icon (Mobile/Tablet) -->
-        <button type="button" onclick="openUserGuideModal()" title="دليل الاستخدام" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 text-[#041022] border border-slate-200 transition">
-          <i data-lucide="book-open-check" class="w-4 h-4 text-[#DC2626]"></i>
-        </button>
-
-        <!-- Technician: Temporary Maintenance Report -->
-        <button type="button" id="techTempReportBtn" onclick="openTempReportModal()" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-900 border border-indigo-200 text-xs font-bold transition h-9">
-          <i data-lucide="file-plus-2" class="w-4 h-4 shrink-0 text-indigo-600"></i>
-          <span class="hidden md:inline">ملف صيانة مؤقت</span>
-        </button>
-
-        <!-- Supervisor & Manager: Pending Notes -->
-        <button type="button" id="pendingNotesBtn" onclick="navigate('pending_reports')" class="hidden relative inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-[#B91C1C] border border-rose-200 text-xs font-bold transition h-9">
-          <i data-lucide="bell-ring" class="w-4 h-4 shrink-0"></i>
-          <span class="hidden xl:inline">ملاحظات الفنيين</span>
-          <span id="pendingNotesBadge" class="hidden px-1.5 py-0.2 text-[10px] font-extrabold rounded-full bg-[#DC2626] text-white">0</span>
-        </button>
-
-        <!-- Team Group Chat -->
-        <button type="button" id="teamChatBtn" onclick="openTeamChatModal()" title="محادثة الفريق" class="relative inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-900 border border-sky-200 text-xs font-bold transition h-9">
-          <i data-lucide="messages-square" class="w-4 h-4 shrink-0 text-sky-600"></i>
-          <span class="hidden xl:inline">محادثة الفريق</span>
-          <span id="chatUnreadBadge" class="hidden px-1.5 py-0.2 text-[10px] font-extrabold rounded-full bg-[#0F172A] text-white">0</span>
-          <span id="chatMentionBadge" class="hidden px-1.5 py-0.2 text-[10px] font-extrabold rounded-full bg-[#DC2626] text-white animate-pulse">@</span>
-        </button>
-
-        <!-- Smart Solutions -->
-        <button type="button" onclick="openSolutionsModal()" title="نظام الحلول" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-[#92400E] border border-amber-200 text-xs font-bold transition h-9">
-          <i data-lucide="lightbulb" class="w-4 h-4 shrink-0 text-amber-600"></i>
-          <span class="hidden xl:inline">نظام الحلول</span>
-        </button>
-
-        <!-- Manager Only: Passwords Settings Icon -->
-        <button type="button" id="managerPasswordsBtn" onclick="openPasswordsModal()" title="إدارة كلمات المرور" class="hidden inline-flex items-center justify-center w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 transition">
-          <i data-lucide="key-round" class="w-4 h-4"></i>
-        </button>
-
-        <!-- Monthly Excel (Supervisor & Manager) -->
-        <button type="button" id="headerExcelBtn" onclick="openMonthlyReportModal()" title="تقارير Excel" class="hidden items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-[#15803D] border border-emerald-200 text-xs font-bold transition h-9">
-          <i data-lucide="file-spreadsheet" class="w-4 h-4 shrink-0"></i>
-          <span class="hidden lg:inline">Excel</span>
-        </button>
-
-        <!-- Quick Add Menu (Supervisor & Manager) -->
-        <div class="relative" id="quickAddWrapper">
-          <button type="button" id="quickAddBtn" onclick="toggleQuickAddMenu(event)" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#DC2626] hover:bg-[#B91C1C] text-white text-xs font-bold shadow-sm transition h-9">
-            <i data-lucide="plus" class="w-4 h-4 shrink-0"></i>
-            <span>إضافة</span>
-          </button>
-
-          <div id="quickAddMenu" class="hidden absolute left-0 mt-2 w-64 bg-white rounded-2xl shadow-xl border border-slate-200 py-1.5 z-40 text-right">
-            <button type="button" onclick="closeQuickAddMenu(); openNewCustomerModal();" class="w-full px-4 py-2.5 text-xs sm:text-sm font-bold text-slate-700 hover:bg-slate-50 hover:text-[#0F172A] flex items-center justify-between">
-              <span class="flex items-center gap-2"><i data-lucide="building-2" class="w-4 h-4 text-slate-500"></i> عميل وماكينة جديدة</span>
-              <span class="text-[11px] text-slate-400">CRUD</span>
-            </button>
-            <button type="button" onclick="closeQuickAddMenu(); openNewTicketModal();" class="w-full px-4 py-2.5 text-xs sm:text-sm font-bold text-slate-700 hover:bg-slate-50 hover:text-[#0F172A] flex items-center justify-between">
-              <span class="flex items-center gap-2"><i data-lucide="wrench" class="w-4 h-4 text-red-600"></i> تذكرة صيانة جديدة</span>
-              <span class="text-[11px] font-mono text-slate-400">MNT</span>
-            </button>
-            <button type="button" onclick="closeQuickAddMenu(); openNewShipmentModal('شحن خارجي');" class="w-full px-4 py-2.5 text-xs sm:text-sm font-bold text-slate-700 hover:bg-slate-50 hover:text-[#0F172A] flex items-center justify-between">
-              <span class="flex items-center gap-2"><i data-lucide="truck" class="w-4 h-4 text-sky-600"></i> شحنة قطع خارجية</span>
-              <span class="text-[11px] font-mono text-slate-400">SHP</span>
-            </button>
-            <button type="button" onclick="closeQuickAddMenu(); openNewShipmentModal('تسليم باليد');" class="w-full px-4 py-2.5 text-xs sm:text-sm font-bold text-slate-700 hover:bg-purple-50 hover:text-purple-800 flex items-center justify-between">
-              <span class="flex items-center gap-2"><i data-lucide="hand-helping" class="w-4 h-4 text-purple-600"></i> تسليم قطعة باليد للعميل</span>
-              <span class="text-[11px] font-mono text-purple-500">HND</span>
-            </button>
-            <div class="my-1 border-t border-slate-100"></div>
-            <button type="button" onclick="closeQuickAddMenu(); openMonthlyReportModal();" class="w-full px-4 py-2.5 text-xs sm:text-sm font-bold text-[#15803D] hover:bg-emerald-50 flex items-center justify-between">
-              <span class="flex items-center gap-2"><i data-lucide="download" class="w-4 h-4"></i> تصدير تقارير Excel</span>
-              <span class="text-[11px]">XLSX</span>
-            </button>
+    <!-- Desktop Right-Side Obsidian Navigation Sidebar -->
+    <aside class="hidden lg:flex lg:flex-col lg:w-[272px] shrink-0 exec-sidebar lg:h-screen lg:sticky lg:top-0 justify-between z-30 select-none">
+      <!-- Top Brand Showcase Framing Official DELTA Logo -->
+      <div class="p-4 pb-2">
+        <div class="p-3.5 rounded-2xl bg-[#0B1628]/95 border border-slate-800/90 flex flex-col items-center text-center shadow-inner">
+          <img src="" data-delta-logo="1" alt="Delta Mechanical Engineering" class="w-28 h-28 rounded-xl object-cover border border-slate-700/50 shadow-md" />
+          <div class="mt-2.5">
+            <div class="text-xs font-extrabold text-slate-100 tracking-wide">دلتا للهندسة الميكانيكية</div>
+            <div class="text-[10px] font-mono text-slate-400 tracking-wider mt-0.5">DELTA ENGINEERING ERP</div>
           </div>
         </div>
       </div>
-    </div>
-  </header>
 
-  <!-- Main Shell: Executive Dark Sidebar (Desktop) + Content + Bottom Bar (Mobile) -->
-  <div class="flex-1 max-w-[1440px] w-full mx-auto flex gap-5 px-3 sm:px-6 pt-4 pb-24 lg:pb-8">
-    <!-- Desktop Executive Sidebar -->
-    <aside class="hidden lg:flex lg:flex-col lg:w-64 shrink-0 space-y-4">
-      <div class="exec-sidebar rounded-2xl p-3.5 space-y-3 sticky top-20">
-        <!-- Official Delta Logo Header -->
-        <div class="px-2 py-2 border-b border-slate-800/90 flex flex-col items-center">
-          <div class="py-1 text-center text-white">
-            <img src="" data-delta-logo="1" alt="Delta Mechanical Engineering" class="w-28 h-28 mx-auto rounded-2xl object-cover shadow-lg border border-slate-700/60" />
-          </div>
-        </div>
+      <!-- Primary Navigation Links (6 Structured Engineering Modules) -->
+      <nav class="px-3 py-2 space-y-1 flex-1 overflow-y-auto" id="desktopNav"></nav>
 
-        <nav class="space-y-1" id="desktopNav"></nav>
-
-        <!-- Role-Based User Guide Button -->
-        <div class="pt-2 border-t border-slate-800/80">
+      <!-- Compact Bottom System & Operator Footer -->
+      <div class="px-3 pb-3.5 pt-2.5 border-t border-slate-800/80 space-y-1.5">
+        <div class="grid grid-cols-2 gap-1.5">
           <button type="button" onclick="openUserGuideModal()"
-            class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-bold bg-slate-900/80 hover:bg-slate-800 text-slate-200 hover:text-white border border-slate-800 transition">
-            <span class="flex items-center gap-2.5">
-              <i data-lucide="book-open-check" class="w-4 h-4 text-red-400"></i>
-              <span>دليل الاستخدام</span>
-            </span>
-            <span class="text-[10px] px-2 py-0.5 rounded-full bg-red-500/15 text-red-300 border border-red-400/20">حسب الصلاحية</span>
+            class="flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-xl text-[11.5px] font-semibold bg-white/[0.03] hover:bg-white/[0.07] text-slate-300 hover:text-white border border-slate-800/90 transition">
+            <i data-lucide="book-open" class="w-3.5 h-3.5 text-slate-400"></i>
+            <span>دليل النظام</span>
+          </button>
+          <button type="button" onclick="openIconAuditSpecModal()"
+            class="flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-xl text-[11.5px] font-semibold bg-white/[0.03] hover:bg-white/[0.07] text-slate-300 hover:text-white border border-slate-800/90 transition" title="مواصفات الأيقونات والهوية البصرية لمدقق التصميم">
+            <i data-lucide="compass" class="w-3.5 h-3.5 text-slate-400"></i>
+            <span>معيار الأيقونات</span>
           </button>
         </div>
 
-        <!-- Cloud Sync, 1MB Daily Storage Meter & Backup Card (Manager Only) -->
-        <div id="sidebarBackupCard" class="pt-3 border-t border-slate-800/90 space-y-3">
-          <div class="flex items-center justify-between px-1">
-            <span class="text-xs font-extrabold text-slate-200 flex items-center gap-1.5">
-              <i data-lucide="database" class="w-3.5 h-3.5 text-red-400"></i>
-              <span>المزامنة والسعة</span>
-            </span>
-            <span id="cloudBadge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700">محلي</span>
-          </div>
+        <!-- Manager Collapsible System Administration Trigger -->
+        <button type="button" id="systemAdminToggleBtn" onclick="toggleSystemAdminPanel()"
+          class="hidden w-full items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold bg-white/[0.04] hover:bg-white/[0.08] text-slate-200 border border-slate-800/90 transition">
+          <span class="flex items-center gap-2">
+            <i data-lucide="settings" class="w-4 h-4 text-slate-400"></i>
+            <span>إدارة النظام والسعة</span>
+          </span>
+          <span class="flex items-center gap-1.5">
+            <span id="cloudBadge" class="text-[10px] font-mono font-bold px-2 py-0.5 rounded-md bg-slate-800 text-slate-300 border border-slate-700">محلي</span>
+            <i data-lucide="chevron-up" id="systemAdminChevron" class="w-3.5 h-3.5 text-slate-400 transition-transform"></i>
+          </span>
+        </button>
 
-          <!-- 1MB Daily Storage Meter -->
-          <div class="p-2.5 rounded-xl bg-slate-900/90 border border-slate-800 space-y-1.5">
-            <div class="flex items-center justify-between text-[11px] font-bold">
-              <span class="text-slate-400">الحجم الفعلي:</span>
-              <span id="storageSizeText" class="font-mono text-slate-200">0 KB / 1024 KB</span>
+        <!-- Collapsible System Administration Drawer (Collapsed by default) -->
+        <div id="sidebarBackupCard" class="hidden p-3 rounded-xl bg-[#091324] border border-slate-800 space-y-2.5">
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between text-[11px] font-semibold">
+              <span class="text-slate-400">سعة البيانات:</span>
+              <span id="storageSizeText" class="font-mono text-slate-200 tabular-nums">0 KB / 1024 KB</span>
             </div>
-            <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+            <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
               <div id="storageSizeBar" class="h-full bg-emerald-500 transition-all" style="width: 5%"></div>
             </div>
-            <div id="storageLimitHint" class="text-[10px] text-slate-500">السقف الأقصى للمستند 1MB (صدّر Excel وصفّر القديم عند الامتلاء)</div>
+            <div id="storageLimitHint" class="text-[10px] text-slate-500 leading-snug">نظام المستندات المنفصلة</div>
           </div>
 
-          <div class="grid grid-cols-2 gap-2">
-            <button type="button" onclick="exportJsonBackup()" class="px-2.5 py-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-slate-200 text-xs font-bold transition flex items-center justify-center gap-1">
+          <div class="grid grid-cols-2 gap-1.5">
+            <button type="button" onclick="exportJsonBackup()" class="px-2 py-1.5 rounded-lg bg-slate-800/90 hover:bg-slate-700 text-slate-200 text-[11px] font-semibold transition flex items-center justify-center gap-1">
               <i data-lucide="download" class="w-3.5 h-3.5"></i>
               <span>حفظ JSON</span>
             </button>
-            <button type="button" onclick="document.getElementById('jsonRestoreInput').click()" class="px-2.5 py-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-slate-200 text-xs font-bold transition flex items-center justify-center gap-1">
+            <button type="button" onclick="document.getElementById('jsonRestoreInput').click()" class="px-2 py-1.5 rounded-lg bg-slate-800/90 hover:bg-slate-700 text-slate-200 text-[11px] font-semibold transition flex items-center justify-center gap-1">
               <i data-lucide="upload" class="w-3.5 h-3.5"></i>
               <span>استعادة</span>
             </button>
           </div>
           <input type="file" id="jsonRestoreInput" accept=".json,application/json" class="hidden" onchange="importJsonBackup(event)" />
-          <button type="button" id="sidebarCloudBtn" onclick="openCloudSyncModal()" class="w-full px-3 py-2 rounded-xl bg-[#DC2626] hover:bg-[#B91C1C] text-white text-xs font-bold transition flex items-center justify-center gap-1.5">
-            <i data-lucide="cloud" class="w-3.5 h-3.5"></i>
-            <span>إعداد المزامنة السحابية</span>
-          </button>
+
+          <div class="grid grid-cols-2 gap-1.5">
+            <button type="button" id="managerPasswordsBtn" onclick="openPasswordsModal()" class="hidden px-2 py-1.5 rounded-lg bg-slate-800/90 hover:bg-slate-700 text-slate-200 text-[11px] font-semibold transition items-center justify-center gap-1">
+              <i data-lucide="key-round" class="w-3.5 h-3.5"></i>
+              <span>كلمات المرور</span>
+            </button>
+            <button type="button" id="sidebarCloudBtn" onclick="openCloudSyncModal()" class="px-2 py-1.5 rounded-lg bg-slate-800/90 hover:bg-slate-700 text-slate-200 text-[11px] font-semibold transition flex items-center justify-center gap-1">
+              <i data-lucide="cloud" class="w-3.5 h-3.5"></i>
+              <span>المزامنة</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Operator Profile & Live Sync Status Strip -->
+        <div class="p-2.5 rounded-xl bg-[#091221] border border-slate-800/90 space-y-1.5">
+          <div class="flex items-center justify-between gap-1.5">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="w-7 h-7 rounded-lg bg-slate-800 border border-slate-700 flex items-center justify-center text-slate-300 shrink-0">
+                <i data-lucide="user-check" class="w-3.5 h-3.5"></i>
+              </span>
+              <span id="activeRoleBadge" class="text-[11.5px] font-bold text-slate-100 truncate">-</span>
+            </div>
+            <div class="flex items-center gap-0.5 shrink-0">
+              <button type="button" onclick="openChangeUserNameModal()" title="تعديل الاسم واللقب الهندسي" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition">
+                <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+              </button>
+              <button type="button" onclick="logoutSession()" title="تسجيل الخروج" class="p-1.5 rounded-lg text-slate-400 hover:text-red-400 hover:bg-slate-800 transition">
+                <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+          </div>
+          <div class="flex items-center gap-1.5 text-[10.5px] text-slate-400 font-medium pt-1 border-t border-slate-800/70">
+            <span id="syncStatusDot" class="w-2 h-2 rounded-full bg-emerald-500 inline-block shrink-0"></span>
+            <span id="syncStatusText" class="truncate">وضع العمل المحلي الفوري</span>
+          </div>
         </div>
       </div>
     </aside>
 
-    <!-- Dynamic Workspace -->
-    <main id="appContent" class="flex-1 min-w-0 space-y-5"></main>
+    <!-- Left Main Column: Single-Row 56px Top Bar + Platinum Workspace -->
+    <div class="flex-1 min-w-0 flex flex-col min-h-screen">
+
+      <!-- Clean Single-Row 56px Executive Top Bar -->
+      <header class="sticky top-0 z-20 bg-white/95 backdrop-blur-md border-b border-[#E2E8F0] h-14 sm:h-16 px-3 sm:px-6 lg:px-8 flex items-center">
+        <div class="max-w-[1360px] w-full mx-auto flex items-center justify-between gap-2.5">
+
+          <!-- Block 1 (Right): Mobile Brand / Desktop Executive Breadcrumb -->
+          <div class="flex items-center gap-2.5 min-w-0">
+            <button type="button" onclick="navigate(currentUserRole === 'technician' ? 'tech_reports' : 'dashboard')" class="flex items-center gap-2 text-right focus:outline-none lg:hidden shrink-0">
+              <img src="" data-delta-logo="1" alt="Delta" class="w-9 h-9 rounded-lg object-cover border border-slate-800 shadow-sm bg-[#050D1A]" />
+              <div class="min-w-0">
+                <div class="text-xs font-extrabold text-[#0F172A] leading-tight truncate">منظومة دلتا</div>
+                <div id="mobileHeaderSubLabel" class="text-[10px] text-slate-500 font-semibold truncate">الدعم الفني</div>
+              </div>
+            </button>
+
+            <div class="hidden lg:flex items-center gap-2 text-xs sm:text-sm min-w-0">
+              <span class="text-slate-400 font-semibold shrink-0">منظومة دلتا</span>
+              <span class="text-slate-300">/</span>
+              <span id="topBreadcrumbTitle" class="font-extrabold text-[#0F172A] truncate">لوحة المتابعة التنفيذية</span>
+            </div>
+
+            <span id="offlineNetworkPill" class="hidden items-center gap-1 px-2 py-0.5 rounded-md bg-amber-50 border border-amber-300 text-[#B45309] text-[10px] font-bold shrink-0">
+              <i data-lucide="wifi-off" class="w-3 h-3"></i>
+              <span>أوفلاين</span>
+            </span>
+          </div>
+
+          <!-- Block 2 (Center): Unified Quick Search Input (Machine Code or Facility Name) -->
+          <form onsubmit="handleTopUnifiedSearch(event)" class="hidden md:flex items-center flex-1 max-w-md mx-2 relative">
+            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute right-3 pointer-events-none"></i>
+            <input type="text" id="topUnifiedSearchInput" list="topUnifiedCodesList"
+              placeholder="بحث سريع برمز المكنة أو اسم المنشأة (مثال: C015)..."
+              class="w-full h-9 pr-9 pl-12 rounded-lg bg-[#F8FAFC] hover:bg-white focus:bg-white border border-[#E2E8F0] focus:border-slate-400 text-xs font-semibold text-[#0F172A] placeholder-slate-400 transition focus:outline-none" />
+            <datalist id="topUnifiedCodesList"></datalist>
+            <button type="submit" class="absolute left-1.5 px-2 py-0.5 rounded bg-slate-200/70 hover:bg-slate-300/80 text-[10px] font-mono font-bold text-slate-600 transition">
+              فتح
+            </button>
+          </form>
+
+          <!-- Block 3 & 4 (Left): Quiet Monochrome Outline Controls + ONE Jewel-Crimson CTA -->
+          <div class="flex items-center gap-1.5 sm:gap-2 shrink-0 relative">
+
+            <button type="button" id="pwaInstallBtn" onclick="triggerPwaInstall()" class="hidden items-center gap-1.5 px-2.5 rounded-lg btn-outline-exec text-xs font-bold h-9">
+              <i data-lucide="smartphone" class="w-4 h-4 text-slate-600"></i>
+              <span class="hidden xl:inline">تثبيت</span>
+            </button>
+
+            <button type="button" id="pendingNotesBtn" onclick="navigate('pending_reports')" title="تقارير المهندسين الميدانية"
+              class="hidden relative items-center justify-center gap-1.5 px-2.5 rounded-lg btn-outline-exec text-xs font-bold h-9 min-w-[36px]">
+              <i data-lucide="bell" class="w-4 h-4 text-slate-700"></i>
+              <span class="hidden 2xl:inline">تقارير المهندسين</span>
+              <span id="pendingNotesBadge" class="hidden px-1.5 py-0.2 text-[10px] font-mono font-bold rounded-full bg-[#C81E1E] text-white tabular-nums">0</span>
+            </button>
+
+            <button type="button" id="teamChatBtn" onclick="openTeamChatModal()" title="محادثة الكادر الهندسي"
+              class="relative inline-flex items-center justify-center gap-1.5 px-2.5 rounded-lg btn-outline-exec text-xs font-bold h-9 min-w-[36px]">
+              <i data-lucide="messages-square" class="w-4 h-4 text-slate-700"></i>
+              <span class="hidden 2xl:inline">المحادثة</span>
+              <span id="chatUnreadBadge" class="hidden px-1.5 py-0.2 text-[10px] font-mono font-bold rounded-full bg-[#0F172A] text-white tabular-nums">0</span>
+              <span id="chatMentionBadge" class="hidden px-1.5 py-0.2 text-[10px] font-mono font-bold rounded-full bg-[#C81E1E] text-white animate-pulse">@</span>
+            </button>
+
+            <button type="button" onclick="openSolutionsModal()" title="نظام الحلول الهندسية"
+              class="inline-flex items-center justify-center gap-1.5 px-2.5 rounded-lg btn-outline-exec text-xs font-bold h-9 min-w-[36px]">
+              <i data-lucide="lightbulb" class="w-4 h-4 text-slate-700"></i>
+              <span class="hidden xl:inline">نظام الحلول</span>
+            </button>
+
+            <button type="button" id="headerExcelBtn" onclick="openMonthlyReportModal()" title="تصدير تقارير Excel المعتمدة"
+              class="hidden items-center gap-1.5 px-3 rounded-lg btn-outline-exec text-xs font-bold h-9">
+              <i data-lucide="file-spreadsheet" class="w-4 h-4 text-slate-700"></i>
+              <span class="hidden lg:inline">تصدير Excel</span>
+            </button>
+
+            <button type="button" id="techTempReportBtn" onclick="openTempReportModal()"
+              class="inline-flex items-center gap-1.5 px-3.5 rounded-lg btn-crimson text-xs font-bold shadow-sm h-9">
+              <i data-lucide="plus" class="w-4 h-4 shrink-0"></i>
+              <span>تقرير هندسي</span>
+            </button>
+
+            <div class="relative" id="quickAddWrapper">
+              <button type="button" id="quickAddBtn" onclick="toggleQuickAddMenu(event)"
+                class="inline-flex items-center gap-1.5 px-3.5 rounded-lg btn-crimson text-xs font-bold shadow-sm h-9">
+                <i data-lucide="plus" class="w-4 h-4 shrink-0"></i>
+                <span class="hidden sm:inline">إجراء هندسي جديد</span>
+                <span class="sm:hidden">إضافة</span>
+              </button>
+
+              <div id="quickAddMenu" class="hidden absolute left-0 mt-2 w-64 bg-white rounded-xl shadow-xl border border-slate-200 py-1.5 z-40 text-right">
+                <button type="button" onclick="closeQuickAddMenu(); openNewCustomerModal();" class="w-full px-3.5 py-2.5 text-xs font-bold text-slate-700 hover:bg-slate-50 hover:text-[#0F172A] flex items-center justify-between">
+                  <span class="flex items-center gap-2.5"><i data-lucide="building-2" class="w-4 h-4 text-slate-500"></i> منشأة وماكينة جديدة</span>
+                  <span class="text-[10px] font-mono text-slate-400">NEW</span>
+                </button>
+                <button type="button" onclick="closeQuickAddMenu(); openNewTicketModal();" class="w-full px-3.5 py-2.5 text-xs font-bold text-slate-700 hover:bg-slate-50 hover:text-[#0F172A] flex items-center justify-between">
+                  <span class="flex items-center gap-2.5"><i data-lucide="wrench" class="w-4 h-4 text-[#C81E1E]"></i> تسجيل صيانة هندسية</span>
+                  <span class="text-[10px] font-mono text-slate-400">MNT</span>
+                </button>
+                <button type="button" onclick="closeQuickAddMenu(); openNewShipmentModal('شحن خارجي');" class="w-full px-3.5 py-2.5 text-xs font-bold text-slate-700 hover:bg-slate-50 hover:text-[#0F172A] flex items-center justify-between">
+                  <span class="flex items-center gap-2.5"><i data-lucide="truck" class="w-4 h-4 text-slate-600"></i> شحنة قطع خارجية</span>
+                  <span class="text-[10px] font-mono text-slate-400">SHP</span>
+                </button>
+                <button type="button" onclick="closeQuickAddMenu(); openNewShipmentModal('تسليم باليد');" class="w-full px-3.5 py-2.5 text-xs font-bold text-slate-700 hover:bg-slate-50 hover:text-[#0F172A] flex items-center justify-between">
+                  <span class="flex items-center gap-2.5"><i data-lucide="package-check" class="w-4 h-4 text-slate-600"></i> تسليم قطعة باليد</span>
+                  <span class="text-[10px] font-mono text-slate-400">HND</span>
+                </button>
+                <div class="my-1 border-t border-slate-100"></div>
+                <button type="button" onclick="closeQuickAddMenu(); openMonthlyReportModal();" class="w-full px-3.5 py-2.5 text-xs font-bold text-slate-800 hover:bg-slate-50 flex items-center justify-between">
+                  <span class="flex items-center gap-2.5"><i data-lucide="file-spreadsheet" class="w-4 h-4 text-slate-600"></i> تصدير تقارير Excel المعتمدة</span>
+                  <span class="text-[10px] font-mono text-slate-400">XLSX</span>
+                </button>
+              </div>
+            </div>
+
+            <button type="button" onclick="openMobileSystemSheetModal()" title="الحساب وأدوات النظام"
+              class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded-lg btn-outline-exec">
+              <i data-lucide="sliders-horizontal" class="w-4 h-4 text-slate-700"></i>
+            </button>
+          </div>
+
+        </div>
+      </header>
+
+      <!-- Dynamic Platinum Workspace -->
+      <main id="appContent" class="flex-1 max-w-[1360px] w-full mx-auto px-3 sm:px-6 lg:px-8 pt-5 pb-24 lg:pb-10 space-y-5"></main>
+    </div>
   </div>
 
-  <!-- Mobile Bottom Navigation -->
-  <nav id="mobileNav" class="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-white border-t border-slate-200 px-1.5 py-1.5 flex items-center justify-around shadow-[0_-4px_16px_rgba(15,23,42,0.06)]"></nav>
+  <!-- Mobile Bottom Navigation (Strict >=48x48px Touch Targets & 1.75px Monoline Icons) -->
+  <nav id="mobileNav" class="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur-md border-t border-[#E2E8F0] px-1.5 py-1 flex items-center justify-around shadow-[0_-4px_16px_rgba(15,23,42,0.05)]"></nav>
 
   <!-- Generic Modal Container -->
-  <div id="modalBackdrop" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-[1px] flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
+  <div id="modalBackdrop" class="hidden fixed inset-0 z-50 bg-[#050D1A]/55 backdrop-blur-[2px] flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
     <div id="modalDialog" class="modal-enter bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-2xl max-h-[90vh] flex flex-col overflow-hidden my-auto">
-      <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between gap-3 bg-slate-50/70">
-        <h3 id="modalTitle" class="text-base sm:text-lg font-extrabold text-[#0F172A]"></h3>
-        <button type="button" onclick="closeModal()" class="w-9 h-9 rounded-xl bg-white hover:bg-slate-100 border border-slate-200 text-slate-600 flex items-center justify-center font-bold">✕</button>
+      <div class="px-5 py-3.5 border-b border-slate-200 flex items-center justify-between gap-3 bg-[#F8FAFC]">
+        <h3 id="modalTitle" class="text-sm sm:text-base font-extrabold text-[#0F172A]"></h3>
+        <button type="button" onclick="closeModal()" class="w-9 h-9 rounded-lg bg-white hover:bg-slate-100 border border-slate-200 text-slate-600 flex items-center justify-center transition" aria-label="إغلاق">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
       </div>
       <div id="modalBody" class="p-5 overflow-y-auto space-y-4 text-sm"></div>
     </div>
@@ -382,7 +499,7 @@
 
     const ROLES = {
       technician: {
-        label: 'فني الصيانة',
+        label: 'مهندس صيانة ميدانية',
         canEditCustomers: false,
         canUpdateMaintenanceOrParts: false,
         canReviewPendingReports: false,
@@ -392,7 +509,7 @@
         canDeleteRecords: false
       },
       supervisor: {
-        label: 'مشرف فني',
+        label: 'مشرف هندسي',
         canEditCustomers: true,
         canUpdateMaintenanceOrParts: true,
         canReviewPendingReports: true,
@@ -402,7 +519,7 @@
         canDeleteRecords: false
       },
       manager: {
-        label: 'مسؤول الدعم الفني / المدير العام',
+        label: 'مدير الدعم الفني / المدير العام',
         canEditCustomers: true,
         canUpdateMaintenanceOrParts: true,
         canReviewPendingReports: true,
@@ -445,6 +562,15 @@
     let isTeamChatOpen = false;
     let lastExportedRange = null;
     let deferredInstallPrompt = null;
+    let isSystemDrawerOpen = false;
+    let dashboardLeftTab = 'tickets';
+    let hideShortTestMembers = true;
+
+    function refreshLucideIcons() {
+      if (window.lucide) {
+        window.lucide.createIcons({ attrs: { 'stroke-width': '1.75' } });
+      }
+    }
 
     function getActiveOperatorName() {
       if (currentUserName && currentUserName.trim()) return currentUserName.trim();
@@ -1254,33 +1380,159 @@
 
     function renderMachineCodeLookupBar() {
       const allMachines = state.machines || [];
+      const quickSamples = allMachines.slice(0, 4);
       const datalistOpts = allMachines.map(m => {
         const c = getCustomer(m.customerId);
         return `<option value="${escapeHtml(m.serialNumber)}">${escapeHtml(m.model)} — ${escapeHtml(c ? c.name : '')}</option>`;
       }).join('');
 
       return `
-        <form onsubmit="handleQuickMachineCodeLookup(event)" class="card-surface rounded-2xl p-3.5 bg-gradient-to-l from-slate-900 to-[#041022] text-white flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 shadow-sm">
-          <div class="flex items-center gap-2.5">
-            <div class="w-9 h-9 rounded-xl bg-red-500/20 border border-red-400/30 flex items-center justify-center shrink-0">
-              <i data-lucide="cpu" class="w-4 h-4 text-red-300"></i>
-            </div>
+        <form onsubmit="handleQuickMachineCodeLookup(event)" class="card-surface px-4 py-3 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2.5">
+            <span class="icon-box-40"><i data-lucide="cpu" class="w-5 h-5"></i></span>
             <div>
-              <div class="text-xs sm:text-sm font-extrabold">وصول سريع لملف المكنة برمزها / رقمها</div>
-              <div class="text-[11px] text-slate-300">أدخل رمز المكنة (مثال: C015 أو D069 أو S022) لعرض حالتها وسجلها الكامل منذ التسليم</div>
+              <div class="text-xs sm:text-sm font-extrabold text-[#0F172A]">فتح سريع لملف المكنة بالرمز الهندسي</div>
+              <div class="text-[11px] text-slate-500">اختر رمزاً أو أدخل رقم المكنة لعرض مسار حياتها الكامل منذ التسليم</div>
             </div>
+            ${quickSamples.length ? `
+              <div class="hidden sm:flex flex-wrap items-center gap-1.5 mr-2">
+                ${quickSamples.map(m => `
+                  <button type="button" onclick="openMachineDossier('${m.id}')"
+                    class="px-2.5 py-1 rounded-md bg-slate-100 hover:bg-slate-200 border border-slate-200/90 font-mono text-[11px] font-bold text-[#0F172A] transition">
+                    ${escapeHtml(m.serialNumber)}
+                  </button>
+                `).join('')}
+              </div>
+            ` : ''}
           </div>
-          <div class="flex items-center gap-2 sm:w-80">
+          <div class="flex items-center gap-2 sm:w-72 shrink-0">
             <input type="text" id="quickMachineCodeInput" list="allMachineCodesDatalist" value="${escapeHtml(machineCodeQuickQuery)}"
-              placeholder="أدخل رقم / رمز المكنة..."
-              class="flex-1 px-3.5 py-2 rounded-xl bg-white/95 text-[#0F172A] placeholder-slate-400 font-mono text-xs sm:text-sm font-extrabold focus:outline-none" />
+              placeholder="أدخل رمز المكنة..."
+              class="flex-1 h-9 px-3 rounded-lg bg-[#F8FAFC] focus:bg-white border border-slate-300 focus:border-slate-500 text-[#0F172A] placeholder-slate-400 font-mono text-xs font-bold focus:outline-none" />
             <datalist id="allMachineCodesDatalist">${datalistOpts}</datalist>
-            <button type="submit" class="px-4 py-2 rounded-xl bg-[#DC2626] hover:bg-[#B91C1C] text-white text-xs font-extrabold shrink-0 transition">
-              فتح الملف
+            <button type="submit" class="h-9 px-4 rounded-lg bg-[#0F172A] hover:bg-slate-800 text-white text-xs font-bold shrink-0 transition">
+              عرض الملف
             </button>
           </div>
         </form>
       `;
+    }
+
+    function toggleSystemAdminPanel() {
+      isSystemDrawerOpen = !isSystemDrawerOpen;
+      const card = document.getElementById('sidebarBackupCard');
+      const chev = document.getElementById('systemAdminChevron');
+      if (card) card.classList.toggle('hidden', !isSystemDrawerOpen || currentUserRole !== 'manager');
+      if (chev) chev.style.transform = isSystemDrawerOpen ? 'rotate(180deg)' : 'rotate(0deg)';
+    }
+
+    function handleTopUnifiedSearch(e) {
+      if (e) e.preventDefault();
+      const inputEl = document.getElementById('topUnifiedSearchInput');
+      const val = (inputEl?.value || '').trim();
+      if (!val) return showToast('أدخل رمز المكنة أو اسم المنشأة للبحث السريع', 'info');
+      const q = val.toLowerCase();
+
+      const exactMatches = (state.machines || []).filter(m => (m.serialNumber || '').trim().toLowerCase() === q);
+      if (exactMatches.length === 1) {
+        if (inputEl) inputEl.value = '';
+        return openMachineDossier(exactMatches[0].id);
+      }
+
+      const machMatches = (state.machines || []).filter(m => (m.serialNumber || '').toLowerCase().includes(q));
+      const custMatches = (state.customers || []).filter(c =>
+        (c.name || '').toLowerCase().includes(q) ||
+        (c.contactPerson || '').toLowerCase().includes(q) ||
+        (c.city || '').toLowerCase().includes(q)
+      );
+
+      if (machMatches.length === 1 && custMatches.length === 0) {
+        if (inputEl) inputEl.value = '';
+        return openMachineDossier(machMatches[0].id);
+      }
+
+      customerSearchQuery = val;
+      if (inputEl) inputEl.value = '';
+      navigate('customers', { customerId: null });
+    }
+
+    function openMobileSystemSheetModal() {
+      openModal('إعدادات الحساب والمنظومة', `
+        <div class="space-y-3">
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-2">
+            <div>
+              <div class="text-xs font-extrabold text-[#0F172A]">${escapeHtml(getActiveOperatorName())}</div>
+              <div class="text-[11px] text-slate-500">${escapeHtml(ROLES[currentUserRole]?.label || '')}</div>
+            </div>
+            <button type="button" onclick="openChangeUserNameModal()" class="px-3 py-1.5 rounded-lg btn-outline-exec text-xs font-bold">تعديل الاسم</button>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" onclick="openUserGuideModal()" class="p-3 rounded-xl btn-outline-exec text-xs font-bold flex items-center justify-center gap-2 min-h-[48px]">
+              <i data-lucide="book-open" class="w-4 h-4"></i><span>دليل النظام</span>
+            </button>
+            <button type="button" onclick="openIconAuditSpecModal()" class="p-3 rounded-xl btn-outline-exec text-xs font-bold flex items-center justify-center gap-2 min-h-[48px]">
+              <i data-lucide="compass" class="w-4 h-4"></i><span>معيار الأيقونات</span>
+            </button>
+            ${canExportExcel() ? `
+              <button type="button" onclick="openMonthlyReportModal()" class="p-3 rounded-xl btn-outline-exec text-xs font-bold flex items-center justify-center gap-2 min-h-[48px]">
+                <i data-lucide="file-spreadsheet" class="w-4 h-4"></i><span>تصدير Excel</span>
+              </button>
+            ` : ''}
+            ${currentUserRole === 'manager' ? `
+              <button type="button" onclick="openCloudSyncModal()" class="p-3 rounded-xl btn-outline-exec text-xs font-bold flex items-center justify-center gap-2 min-h-[48px]">
+                <i data-lucide="cloud" class="w-4 h-4"></i><span>المزامنة السحابية</span>
+              </button>
+              <button type="button" onclick="openPasswordsModal()" class="p-3 rounded-xl btn-outline-exec text-xs font-bold flex items-center justify-center gap-2 min-h-[48px]">
+                <i data-lucide="key-round" class="w-4 h-4"></i><span>كلمات المرور</span>
+              </button>
+              <button type="button" onclick="exportJsonBackup()" class="p-3 rounded-xl btn-outline-exec text-xs font-bold flex items-center justify-center gap-2 min-h-[48px]">
+                <i data-lucide="download" class="w-4 h-4"></i><span>نسخة JSON</span>
+              </button>
+            ` : ''}
+          </div>
+          <button type="button" onclick="closeModal(); logoutSession();" class="w-full py-3 rounded-xl bg-rose-50 hover:bg-rose-100 text-[#B91C1C] border border-rose-200 text-xs font-extrabold min-h-[48px]">
+            تسجيل الخروج من الجلسة
+          </button>
+        </div>
+      `);
+    }
+
+    function openIconAuditSpecModal() {
+      const specs = [
+        { icon: 'layout-grid', label: 'لوحة المتابعة' },
+        { icon: 'clipboard-check', label: 'تقارير المهندسين' },
+        { icon: 'building-2', label: 'العملاء والماكينات' },
+        { icon: 'clock', label: 'بانتظار التشغيل' },
+        { icon: 'wrench', label: 'سجل الصيانة' },
+        { icon: 'package', label: 'الشحنات والقطع' },
+        { icon: 'shield-check', label: 'ضمن الكفالة' },
+        { icon: 'alert-triangle', label: 'تنبيه هندسي' }
+      ];
+      openModal('معيار تدقيق الأيقونات الهندسية — Delta ERP Design System', `
+        <div class="space-y-4">
+          <div class="p-3.5 rounded-xl bg-[#050D1A] text-white flex flex-wrap items-center justify-between gap-2 text-xs">
+            <span class="font-bold">المواصفات الهندسية المعتمدة لمدقق التصميم:</span>
+            <span class="font-mono text-slate-300">24×24px Grid • 1.75px Monoline Stroke • 2px Radius</span>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            ${specs.map(s => `
+              <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex flex-col items-center text-center gap-2">
+                <div class="w-12 h-12 rounded-xl bg-white border border-sky-200/90 relative flex items-center justify-center shadow-inner">
+                  <div class="absolute inset-1 border border-dashed border-sky-300/70 rounded-sm pointer-events-none"></div>
+                  <i data-lucide="${s.icon}" class="w-5 h-5 text-[#0F172A]"></i>
+                </div>
+                <div class="text-xs font-bold text-[#0F172A]">${s.label}</div>
+                <div class="text-[10px] font-mono text-slate-400">20×20 Live / 1.75px</div>
+              </div>
+            `).join('')}
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
+            <div class="p-3 rounded-xl bg-white border border-slate-200"><strong>الشبكة والسماكة:</strong> خطوط أحادية السماكة <span class="font-mono">1.75px</span> بنهايات دائرية دون خلط مع الأيقونات المصمتة.</div>
+            <div class="p-3 rounded-xl bg-white border border-slate-200"><strong>الحاويات القياسية:</strong> مربع حواف ناعمة <span class="font-mono">40×40px</span> بخلفية <span class="font-mono">#F1F5F9</span> ومساحة نشطة <span class="font-mono">20×20px</span>.</div>
+            <div class="p-3 rounded-xl bg-white border border-slate-200"><strong>اللمس في الجوال:</strong> مساحة تفاعل لا تقل عن <span class="font-mono">48×48px</span> لكافة عناصر المهندس الميداني.</div>
+          </div>
+        </div>
+      `);
     }
 
     function handleQuickMachineCodeLookup(e) {
@@ -2316,11 +2568,12 @@
         ${renderMachineCodeLookupBar()}
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <h1 class="text-xl sm:text-2xl font-extrabold text-[#0F172A]">ملاحظات وتقارير الفنيين الميدانية</h1>
-            <p class="text-xs sm:text-sm text-slate-500">مراجعة التقارير المرسلة من فنيي الصيانة، تعديلها عند الحاجة، وتوثيقها في السجل الرسمي</p>
+            <h1 class="text-xl sm:text-2xl font-extrabold text-[#0F172A]">تقارير المهندسين الميدانية</h1>
+            <p class="text-xs sm:text-sm text-slate-500">مراجعة التقارير الهندسية الميدانية، تدقيق بنودها، واعتمادها في سجل الصيانة الرسمي</p>
           </div>
-          <button type="button" onclick="openTempReportModal()" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-bold shadow-sm self-start">
-            + إرسال تقرير مؤقت جديد
+          <button type="button" onclick="openTempReportModal()" class="px-4 py-2.5 rounded-xl btn-crimson text-xs sm:text-sm font-bold shadow-sm self-start inline-flex items-center gap-1.5 min-h-[42px]">
+            <i data-lucide="plus" class="w-4 h-4"></i>
+            <span>تسجيل تقرير هندسي ميداني</span>
           </button>
         </div>
 
@@ -2531,18 +2784,18 @@
     function getNavItemsForRole() {
       if (currentUserRole === 'technician') {
         return [
-          { id: 'tech_reports', label: 'تقاريري المؤقتة', shortLabel: 'تقاريري', icon: 'file-clock' },
-          { id: 'customers', label: 'العملاء والماكينات', shortLabel: 'العملاء', icon: 'users' },
+          { id: 'tech_reports', label: 'تقاريري الهندسية', shortLabel: 'تقاريري', icon: 'clipboard-list' },
+          { id: 'customers', label: 'العملاء والماكينات', shortLabel: 'الماكينات', icon: 'building-2' },
           { id: 'tickets', label: 'سجل الصيانة', shortLabel: 'الصيانة', icon: 'wrench' }
         ];
       }
       return [
-        { id: 'dashboard', label: 'لوحة المتابعة', shortLabel: 'المتابعة', icon: 'layout-dashboard' },
-        { id: 'pending_reports', label: 'ملاحظات الفنيين', shortLabel: 'الملاحظات', icon: 'bell-ring' },
-        { id: 'customers', label: 'العملاء والماكينات', shortLabel: 'العملاء', icon: 'users' },
+        { id: 'dashboard', label: 'لوحة المتابعة', shortLabel: 'المتابعة', icon: 'layout-grid' },
+        { id: 'pending_reports', label: 'تقارير المهندسين', shortLabel: 'التقارير', icon: 'clipboard-check' },
+        { id: 'customers', label: 'العملاء والماكينات', shortLabel: 'الماكينات', icon: 'building-2' },
         { id: 'commissioning', label: 'بانتظار التشغيل', shortLabel: 'التشغيل', icon: 'clock' },
-        { id: 'tickets', label: 'الصيانة والتواصل', shortLabel: 'الصيانة', icon: 'wrench' },
-        { id: 'shipments', label: 'الشحنات والقطع', shortLabel: 'القطع', icon: 'package-check' }
+        { id: 'tickets', label: 'سجل الصيانة', shortLabel: 'الصيانة', icon: 'wrench' },
+        { id: 'shipments', label: 'الشحنات والقطع', shortLabel: 'القطع', icon: 'package' }
       ];
     }
 
@@ -2553,6 +2806,29 @@
       document.getElementById('activeRoleBadge').textContent =
         opName === roleTitle ? roleTitle : `${opName} • ${roleTitle}`;
 
+      const routeTitles = {
+        dashboard: 'لوحة المتابعة التنفيذية',
+        pending_reports: 'تقارير المهندسين الميدانية',
+        tech_reports: 'تقاريري الهندسية الميدانية',
+        customers: selectedCustomerId ? (getCustomer(selectedCustomerId)?.name || 'ملف المنشأة') : 'العملاء والماكينات',
+        machine_dossier: selectedMachineId ? `ملف المكنة الهندسي — ${getMachine(selectedMachineId)?.serialNumber || ''}` : 'ملف المكنة الهندسي',
+        commissioning: 'ماكينات بانتظار التشغيل والاعتماد',
+        tickets: 'سجل الصيانة الهندسية',
+        shipments: 'الشحنات وقطع الغيار والمرتجعات'
+      };
+      const crumb = document.getElementById('topBreadcrumbTitle');
+      if (crumb) crumb.textContent = routeTitles[activeRoute] || 'لوحة المتابعة التنفيذية';
+      const mobSub = document.getElementById('mobileHeaderSubLabel');
+      if (mobSub) mobSub.textContent = routeTitles[activeRoute] || 'الدعم الفني';
+
+      const codesList = document.getElementById('topUnifiedCodesList');
+      if (codesList) {
+        codesList.innerHTML = (state.machines || []).map(m => {
+          const c = getCustomer(m.customerId);
+          return `<option value="${escapeHtml(m.serialNumber)}">${escapeHtml(m.model)} — ${escapeHtml(c ? c.name : '')}</option>`;
+        }).join('');
+      }
+
       const techBtn = document.getElementById('techTempReportBtn');
       if (techBtn) {
         techBtn.classList.toggle('hidden', currentUserRole !== 'technician');
@@ -2562,24 +2838,28 @@
       const pendingCount = state.tempReports.filter(r => r.status === 'pending').length;
       const notesBtn = document.getElementById('pendingNotesBtn');
       const notesBadge = document.getElementById('pendingNotesBadge');
-      if (canReviewPendingReports()) {
-        notesBtn.classList.remove('hidden');
-        notesBtn.classList.add('inline-flex');
-        if (pendingCount > 0) {
-          notesBadge.textContent = pendingCount;
-          notesBadge.classList.remove('hidden');
+      if (notesBtn) {
+        if (canReviewPendingReports()) {
+          notesBtn.classList.remove('hidden');
+          notesBtn.classList.add('inline-flex');
+          if (notesBadge) {
+            if (pendingCount > 0) {
+              notesBadge.textContent = pendingCount;
+              notesBadge.classList.remove('hidden');
+            } else {
+              notesBadge.classList.add('hidden');
+            }
+          }
         } else {
-          notesBadge.classList.add('hidden');
+          notesBtn.classList.remove('inline-flex');
+          notesBtn.classList.add('hidden');
         }
-      } else {
-        notesBtn.classList.remove('inline-flex');
-        notesBtn.classList.add('hidden');
       }
 
       const passBtn = document.getElementById('managerPasswordsBtn');
       if (passBtn) {
         passBtn.classList.toggle('hidden', !canManagePasswords());
-        passBtn.classList.toggle('inline-flex', canManagePasswords());
+        passBtn.classList.toggle('flex', canManagePasswords());
       }
 
       const excelBtn = document.getElementById('headerExcelBtn');
@@ -2592,8 +2872,14 @@
         }
       }
 
+      const sysToggle = document.getElementById('systemAdminToggleBtn');
+      if (sysToggle) {
+        sysToggle.classList.toggle('hidden', currentUserRole !== 'manager');
+        sysToggle.classList.toggle('flex', currentUserRole === 'manager');
+      }
+
       document.getElementById('quickAddWrapper').classList.toggle('hidden', !canUpdateMaintenanceOrParts());
-      document.getElementById('sidebarBackupCard').classList.toggle('hidden', currentUserRole !== 'manager');
+      document.getElementById('sidebarBackupCard').classList.toggle('hidden', currentUserRole !== 'manager' || !isSystemDrawerOpen);
       document.getElementById('sidebarCloudBtn').classList.toggle('hidden', !canManageCloud());
       updateChatBadgeCounts();
       updateStorageMeter();
@@ -2607,28 +2893,30 @@
       const pendingRmaCount = state.shipments.filter(s => s.rmaStatus === 'بانتظار إرجاعها من العميل').length;
       const pendingReportsCount = state.tempReports.filter(r => r.status === 'pending').length;
 
-      const badgeFor = (id) => {
-        if (id === 'pending_reports' && pendingReportsCount > 0) return `<span class="px-2 py-0.5 text-[11px] font-extrabold rounded-full bg-rose-100 text-[#B91C1C]">${pendingReportsCount}</span>`;
-        if (id === 'commissioning' && pendingCommCount > 0) return `<span class="px-2 py-0.5 text-[11px] font-extrabold rounded-full bg-indigo-100 text-indigo-800">${pendingCommCount}</span>`;
-        if (id === 'tickets' && openTicketsCount > 0) return `<span class="px-2 py-0.5 text-[11px] font-extrabold rounded-full bg-rose-100 text-[#B91C1C]">${openTicketsCount}</span>`;
-        if (id === 'shipments' && pendingRmaCount > 0) return `<span class="px-2 py-0.5 text-[11px] font-extrabold rounded-full bg-amber-100 text-[#B45309]">${pendingRmaCount}</span>`;
-        return '';
+      const badgeFor = (id, active) => {
+        let val = 0;
+        if (id === 'pending_reports') val = pendingReportsCount;
+        else if (id === 'commissioning') val = pendingCommCount;
+        else if (id === 'tickets') val = openTicketsCount;
+        else if (id === 'shipments') val = pendingRmaCount;
+        if (!val) return '';
+        return `<span class="px-2 py-0.5 text-[10.5px] font-mono font-bold rounded-md tabular-nums ${active ? 'bg-[#C81E1E] text-white' : 'bg-slate-800 text-slate-300 border border-slate-700/80'}">${val}</span>`;
       };
 
       document.getElementById('desktopNav').innerHTML = navItems.map(item => {
         const active = activeRoute === item.id || (activeRoute === 'machine_dossier' && item.id === 'customers');
         return `
           <button type="button" onclick="navigate('${item.id}')"
-            class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-bold transition ${
+            class="w-full flex items-center justify-between px-3.5 h-11 rounded-xl text-[13px] font-bold transition ${
               active
-                ? 'bg-[#1E293B] text-white border-r-4 border-[#DC2626] shadow-sm'
-                : 'text-slate-300 hover:bg-slate-800/70 hover:text-white'
+                ? 'bg-[#111D33] text-white border-r-[3px] border-[#C81E1E]'
+                : 'text-slate-400 hover:bg-white/[0.04] hover:text-slate-100'
             }">
-            <span class="flex items-center gap-2.5">
-              <i data-lucide="${item.icon}" class="w-4 h-4 ${active ? 'text-red-400' : 'text-slate-400'}"></i>
+            <span class="flex items-center gap-3">
+              <i data-lucide="${item.icon}" class="w-[18px] h-[18px] ${active ? 'text-[#EF4444]' : 'text-slate-400'}"></i>
               <span>${item.label}</span>
             </span>
-            ${badgeFor(item.id)}
+            ${badgeFor(item.id, active)}
           </button>
         `;
       }).join('');
@@ -2637,10 +2925,11 @@
         const active = activeRoute === item.id || (activeRoute === 'machine_dossier' && item.id === 'customers');
         return `
           <button type="button" onclick="navigate('${item.id}')"
-            class="flex-1 flex flex-col items-center justify-center gap-0.5 py-1.5 px-1 rounded-xl text-[11px] font-bold transition min-h-[48px] ${
-              active ? 'text-[#DC2626] bg-red-50/80' : 'text-slate-500'
+            class="flex-1 flex flex-col items-center justify-center gap-1 py-1.5 px-1 text-[10.5px] font-bold transition min-h-[50px] relative ${
+              active ? 'text-[#C81E1E]' : 'text-slate-500'
             }">
-            <i data-lucide="${item.icon}" class="w-4 h-4"></i>
+            ${active ? '<span class="absolute top-0 inset-x-3 h-[2.5px] rounded-b bg-[#C81E1E]"></span>' : ''}
+            <i data-lucide="${item.icon}" class="w-[18px] h-[18px]"></i>
             <span>${item.shortLabel}</span>
           </button>
         `;
@@ -2648,7 +2937,7 @@
     }
 
     // =========================================================================
-    // 8. ANALYTICS, EXCEL MONTHLY REMINDER & VIEWS
+    // 8. ANALYTICS, EXCEL MONTHLY REMINDER & EXECUTIVE VIEWS
     // =========================================================================
     function getLastMonthInfo() {
       const now = new Date();
@@ -2714,12 +3003,12 @@
           };
         })
         .sort((a, b) => b.count - a.count)
-        .slice(0, 4);
+        .slice(0, 5);
 
       const topConsumedParts = Object.entries(partUsageCounts)
         .map(([name, qty]) => ({ name, qty }))
         .sort((a, b) => b.qty - a.qty)
-        .slice(0, 4);
+        .slice(0, 6);
 
       const expiringWarrantyMachines = state.machines
         .map(m => ({ machine: m, warranty: getMachineWarrantyInfo(m), customer: getCustomer(m.customerId) }))
@@ -2742,197 +3031,310 @@
       const { topFaultyMachines, topConsumedParts, expiringWarrantyMachines, teamProductivity } = computeAnalytics();
       const excelReminder = shouldShowMonthlyExcelReminder();
 
+      const reliabilityRows = topFaultyMachines.length
+        ? topFaultyMachines.map(fm => {
+            const mach = getMachine(fm.machineId);
+            const lastT = state.tickets.find(t => t.machineId === fm.machineId);
+            const rec = getRecurringFaultAlert(fm.machineId);
+            return {
+              id: fm.machineId,
+              code: fm.serial || '-',
+              model: fm.model,
+              customer: fm.customerName || '-',
+              lastDate: lastT?.date || mach?.deliveryDate || '-',
+              engineer: lastT?.technician || mach?.commissioningEngineer || '-',
+              pillText: rec ? 'عطل متكرر' : `${fm.count} بلاغ`,
+              pillClass: rec ? 'bg-rose-50 text-[#B91C1C] border-rose-200' : 'bg-amber-50 text-[#B45309] border-amber-200'
+            };
+          })
+        : state.machines.slice(0, 5).map(m => {
+            const cust = getCustomer(m.customerId);
+            const w = getMachineWarrantyInfo(m);
+            return {
+              id: m.id,
+              code: m.serialNumber,
+              model: m.model,
+              customer: cust ? cust.name : '-',
+              lastDate: m.commissioningDate || m.deliveryDate || '-',
+              engineer: m.commissioningEngineer || '-',
+              pillText: w.shortLabel,
+              pillClass: w.badgeClass
+            };
+          });
+
+      const recentTickets = state.tickets.slice(0, 5);
+      const allMembers = state.teamMembers || [];
+      const filteredMembers = hideShortTestMembers
+        ? allMembers.filter(m => (m.name || '').trim().length >= 3 && !/^[0-9]+$/.test((m.name || '').trim()))
+        : allMembers;
+      const hiddenTestCount = allMembers.length - filteredMembers.length;
+
       return `
         ${excelReminder ? `
-          <div class="bg-emerald-50 border-2 border-emerald-400 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-sm">
+          <div class="card-surface p-4 border-r-4 !border-r-emerald-600 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
-              <div class="text-sm font-extrabold text-[#15803D]">تنبيه بداية الشهر: تصدير تقرير Excel للشهر الماضي (${escapeHtml(excelReminder.ym)})</div>
-              <div class="text-xs text-slate-700 mt-0.5">تتوفر سجلات صيانة وقطع للشهر الماضي لم تُصدّر بعد؛ يُنصح بتصدير نسخة Excel وأرشفة البيانات.</div>
+              <div class="text-xs sm:text-sm font-extrabold text-[#0F172A]">تذكير الأرشفة الشهرية — تقرير Excel لشهر (${escapeHtml(excelReminder.ym)})</div>
+              <div class="text-xs text-slate-500 mt-0.5">تتوفر سجلات صيانة وقطع للشهر الماضي جاهزة للتصدير المعتمد.</div>
             </div>
             <div class="flex items-center gap-2 shrink-0">
-              <button type="button" onclick="openMonthlyReportModal('${excelReminder.ym}')" class="px-4 py-2 rounded-xl bg-[#15803D] hover:bg-emerald-800 text-white text-xs font-extrabold">
-                تصدير Excel الآن
+              <button type="button" onclick="openMonthlyReportModal('${excelReminder.ym}')" class="px-3.5 py-2 rounded-lg bg-[#0F172A] hover:bg-slate-800 text-white text-xs font-bold">
+                تصدير Excel المعتمد
               </button>
-              <button type="button" onclick="dismissMonthlyExcelReminder('${excelReminder.ym}')" class="px-3 py-2 rounded-xl bg-white border border-slate-300 text-slate-600 text-xs font-bold">
+              <button type="button" onclick="dismissMonthlyExcelReminder('${excelReminder.ym}')" class="px-3 py-2 rounded-lg btn-outline-exec text-xs font-semibold">
                 تجاهل
               </button>
             </div>
           </div>
         ` : ''}
 
-        ${renderMachineCodeLookupBar()}
-
+        <!-- Executive Page Header -->
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <h1 class="text-xl sm:text-2xl font-extrabold text-[#0F172A]">لوحة المتابعة والتحليلات — شركة دلتا</h1>
-            <p class="text-xs sm:text-sm text-slate-500">نظرة فورية على الماكينات، الكفالات، بلاغات الصيانة، والقطع المرتجعة</p>
+            <h1 class="text-xl sm:text-2xl font-extrabold text-[#0F172A]">لوحة المتابعة التنفيذية</h1>
+            <p class="text-xs sm:text-sm text-slate-500">مؤشرات الاعتمادية، حالة كفالات الماكينات، والتقارير الهندسية المعتمدة</p>
           </div>
           ${canExportExcel() ? `
-            <button type="button" onclick="openMonthlyReportModal()" class="px-3.5 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold shadow-sm transition min-h-[40px]">
-              تصدير تقارير Excel الشهرية
+            <button type="button" onclick="openMonthlyReportModal()" class="px-3.5 py-2 rounded-lg btn-outline-exec text-xs font-bold inline-flex items-center gap-2 self-start sm:self-auto min-h-[38px]">
+              <i data-lucide="file-spreadsheet" class="w-4 h-4 text-slate-600"></i>
+              <span>تصدير Excel المعتمد</span>
             </button>
           ` : ''}
         </div>
 
-        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-          <button type="button" onclick="navigate('customers')" class="card-surface rounded-2xl p-4 text-right hover:border-blue-300 transition">
-            <div class="text-xs font-bold text-slate-500">ماكينات ضمن الكفالة</div>
-            <div class="text-2xl sm:text-3xl font-extrabold text-[#15803D] mt-1">${activeMachinesCount}</div>
-            <div class="text-[11px] text-slate-400 mt-1">من أصل ${state.machines.length} ماكينة مسجلة</div>
+        <!-- 4 Porcelain KPI Cards -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
+          <button type="button" onclick="navigate('customers')" class="card-surface p-4 sm:p-5 text-right flex flex-col justify-between gap-3">
+            <div class="flex items-start justify-between gap-2">
+              <span class="icon-box-40"><i data-lucide="shield-check" class="w-5 h-5 text-slate-700"></i></span>
+              <span class="px-2 py-0.5 rounded-md text-[10.5px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200/80">نشطة</span>
+            </div>
+            <div>
+              <div class="text-2xl sm:text-3xl font-extrabold text-[#0F172A] tabular-nums">${activeMachinesCount}</div>
+              <div class="text-xs font-extrabold text-slate-800 mt-1">ماكينات ضمن الكفالة</div>
+              <div class="text-[11px] text-slate-500 mt-0.5">من أصل ${state.machines.length} ماكينة مسجلة</div>
+            </div>
           </button>
 
-          <button type="button" onclick="navigate('commissioning')" class="card-surface rounded-2xl p-4 text-right hover:border-indigo-300 transition">
-            <div class="text-xs font-bold text-slate-500">بانتظار التشغيل</div>
-            <div class="text-2xl sm:text-3xl font-extrabold text-indigo-700 mt-1">${pendingCommCount}</div>
-            <div class="text-[11px] text-slate-400 mt-1">تفعيل بدء كفالة 365 يوماً</div>
+          <button type="button" onclick="navigate('commissioning')" class="card-surface p-4 sm:p-5 text-right flex flex-col justify-between gap-3">
+            <div class="flex items-start justify-between gap-2">
+              <span class="icon-box-40"><i data-lucide="clock" class="w-5 h-5 text-slate-700"></i></span>
+              <span class="px-2 py-0.5 rounded-md text-[10.5px] font-bold bg-slate-100 text-slate-700 border border-slate-200">تدشين</span>
+            </div>
+            <div>
+              <div class="text-2xl sm:text-3xl font-extrabold text-[#0F172A] tabular-nums">${pendingCommCount}</div>
+              <div class="text-xs font-extrabold text-slate-800 mt-1">بانتظار التشغيل والاعتماد</div>
+              <div class="text-[11px] text-slate-500 mt-0.5">تفعيل بدء كفالة 365 يوماً</div>
+            </div>
           </button>
 
-          <button type="button" onclick="navigate('tickets')" class="card-surface rounded-2xl p-4 text-right hover:border-rose-300 transition">
-            <div class="text-xs font-bold text-slate-500">تذاكر صيانة نشطة</div>
-            <div class="text-2xl sm:text-3xl font-extrabold text-[#B91C1C] mt-1">${openTicketsCount}</div>
-            <div class="text-[11px] text-slate-400 mt-1">مفتوحة أو قيد المتابعة</div>
+          <button type="button" onclick="navigate('tickets')" class="card-surface p-4 sm:p-5 text-right flex flex-col justify-between gap-3">
+            <div class="flex items-start justify-between gap-2">
+              <span class="icon-box-40"><i data-lucide="alert-triangle" class="w-5 h-5 text-slate-700"></i></span>
+              <span class="px-2 py-0.5 rounded-md text-[10.5px] font-bold ${openTicketsCount > 0 ? 'bg-rose-50 text-[#B91C1C] border-rose-200' : 'bg-slate-100 text-slate-600 border-slate-200'} border">${openTicketsCount > 0 ? 'قيد المعالجة' : 'مستقرة'}</span>
+            </div>
+            <div>
+              <div class="text-2xl sm:text-3xl font-extrabold text-[#0F172A] tabular-nums">${openTicketsCount}</div>
+              <div class="text-xs font-extrabold text-slate-800 mt-1">بلاغات هندسية نشطة</div>
+              <div class="text-[11px] text-slate-500 mt-0.5">مفتوحة أو قيد المتابعة الميدانية</div>
+            </div>
           </button>
 
-          <button type="button" onclick="shipmentRmaFilter='بانتظار إرجاعها من العميل'; navigate('shipments');" class="card-surface rounded-2xl p-4 text-right hover:border-amber-300 transition">
-            <div class="text-xs font-bold text-slate-500">مرتجعات بانتظار الاستلام</div>
-            <div class="text-2xl sm:text-3xl font-extrabold text-[#B45309] mt-1">${pendingRmaCount}</div>
-            <div class="text-[11px] text-slate-400 mt-1">جاهزة للشحن: ${readyToShipCount}</div>
+          <button type="button" onclick="shipmentRmaFilter='بانتظار إرجاعها من العميل'; navigate('shipments');" class="card-surface p-4 sm:p-5 text-right flex flex-col justify-between gap-3">
+            <div class="flex items-start justify-between gap-2">
+              <span class="icon-box-40"><i data-lucide="package" class="w-5 h-5 text-slate-700"></i></span>
+              <span class="px-2 py-0.5 rounded-md text-[10.5px] font-bold ${pendingRmaCount > 0 ? 'bg-amber-50 text-[#B45309] border-amber-200' : 'bg-slate-100 text-slate-600 border-slate-200'} border">RMA</span>
+            </div>
+            <div>
+              <div class="text-2xl sm:text-3xl font-extrabold text-[#0F172A] tabular-nums">${pendingRmaCount}</div>
+              <div class="text-xs font-extrabold text-slate-800 mt-1">مرتجعات قطع معلقة</div>
+              <div class="text-[11px] text-slate-500 mt-0.5">جاهزة للشحن: ${readyToShipCount}</div>
+            </div>
           </button>
         </div>
 
+        ${renderMachineCodeLookupBar()}
+
         ${expiringWarrantyMachines.length > 0 ? `
-          <div class="bg-[#FEF3C7] border border-amber-300 rounded-2xl p-4 space-y-2">
-            <div class="text-sm font-extrabold text-[#B45309]">تنبيه اقتراب انتهاء الكفالة (أقل من 30 يوماً)</div>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
+          <div class="card-surface p-4 border-r-4 !border-r-amber-500 space-y-2.5">
+            <div class="flex items-center gap-2 text-xs sm:text-sm font-extrabold text-[#92400E]">
+              <i data-lucide="clock" class="w-4 h-4"></i>
+              <span>ماكينات تقترب من نهاية الكفالة السنوية (أقل من 30 يوماً)</span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
               ${expiringWarrantyMachines.map(item => `
-                <div class="bg-white/90 border border-amber-200 rounded-xl p-3 flex items-center justify-between gap-2">
-                  <div>
-                    <div class="text-xs font-extrabold text-[#0F172A]">${escapeHtml(item.machine.model)} <span class="font-mono text-slate-500">(${escapeHtml(item.machine.serialNumber)})</span></div>
-                    <div class="text-[11px] text-slate-600">${item.customer ? escapeHtml(item.customer.name) : ''} • متبقي <strong>${item.warranty.remainingDays}</strong> يوم</div>
+                <div class="p-3 rounded-xl bg-[#F8FAFC] border border-slate-200 flex items-center justify-between gap-2">
+                  <div class="min-w-0">
+                    <div class="flex items-center gap-2">
+                      <span class="code-badge">${escapeHtml(item.machine.serialNumber)}</span>
+                      <span class="text-xs font-extrabold text-[#0F172A] truncate">${escapeHtml(item.machine.model)}</span>
+                    </div>
+                    <div class="text-[11px] text-slate-500 mt-1">${item.customer ? escapeHtml(item.customer.name) : ''} • متبقي <strong>${item.warranty.remainingDays}</strong> يوم</div>
                   </div>
-                  <button type="button" onclick="openMachineDossier('${item.machine.id}')" class="px-2.5 py-1 rounded-lg bg-amber-100 hover:bg-amber-200 text-[#92400E] text-xs font-bold shrink-0">ملف المكنة</button>
+                  <button type="button" onclick="openMachineDossier('${item.machine.id}')" class="px-3 py-1.5 rounded-lg btn-outline-exec text-xs font-bold shrink-0">عرض الملف</button>
                 </div>
               `).join('')}
             </div>
           </div>
         ` : ''}
 
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-          <div class="card-surface rounded-2xl p-5 space-y-3">
-            <div class="flex items-center justify-between">
-              <h2 class="text-base font-extrabold text-[#0F172A]">الآلات الأكثر عطلاً</h2>
-              <span class="text-xs text-slate-400 font-semibold">حسب بلاغات الصيانة</span>
-            </div>
-            ${topFaultyMachines.length === 0 ? `<p class="text-xs text-slate-400 py-4 text-center">لا توجد بلاغات صيانة بعد.</p>` : `
-              <div class="space-y-2.5">
-                ${topFaultyMachines.map((m, idx) => `
-                  <button type="button" onclick="openMachineDossier('${m.machineId}')" class="w-full text-right p-3 rounded-xl bg-slate-50 hover:bg-blue-50 border border-slate-200/80 hover:border-blue-300 transition flex items-center justify-between gap-3">
-                    <div class="min-w-0">
-                      <div class="text-xs sm:text-sm font-bold text-[#0F172A] truncate">${idx + 1}. ${escapeHtml(m.model)}</div>
-                      <div class="text-[11px] text-slate-500 font-mono">رمز المكنة: ${escapeHtml(m.serial)} • ${escapeHtml(m.customerName)}</div>
-                    </div>
-                    <span class="px-2.5 py-1 rounded-lg bg-[#FEE2E2] text-[#B91C1C] text-xs font-extrabold shrink-0">${m.count} بلاغ</span>
-                  </button>
-                `).join('')}
+        <!-- Two Balanced Executive Analytical Tables -->
+        <div class="grid grid-cols-1 xl:grid-cols-12 gap-4">
+          <div class="xl:col-span-7 card-surface overflow-hidden flex flex-col">
+            <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between gap-2">
+              <div>
+                <h2 class="text-sm sm:text-base font-extrabold text-[#0F172A]">متابعة الاعتمادية والأعطال المتكررة</h2>
+                <p class="text-[11px] text-slate-500">تتبع حالة الماكينات وسجل البلاغات الفني المباشر</p>
               </div>
-            `}
+              <button type="button" onclick="navigate('customers')" class="px-3 py-1.5 rounded-lg btn-outline-exec text-xs font-bold">كل الماكينات</button>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-right text-xs border-collapse">
+                <thead>
+                  <tr class="bg-[#F8FAFC] border-b border-slate-200/80 text-slate-500 font-bold">
+                    <th class="py-2.5 px-4">رمز المكنة والمنشأة</th>
+                    <th class="py-2.5 px-3">الحالة</th>
+                    <th class="py-2.5 px-3">آخر تحديث</th>
+                    <th class="py-2.5 px-3">المهندس المشرف</th>
+                    <th class="py-2.5 px-4 text-left">الإجراء</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                  ${reliabilityRows.length === 0 ? `
+                    <tr><td colspan="5" class="py-8 text-center text-slate-400">لا توجد ماكينات مسجلة حالياً.</td></tr>
+                  ` : reliabilityRows.map(r => `
+                    <tr class="hover:bg-slate-50/80 transition">
+                      <td class="py-3 px-4">
+                        <div class="flex items-center gap-2.5">
+                          <span class="code-badge">${escapeHtml(r.code)}</span>
+                          <div class="min-w-0">
+                            <div class="font-extrabold text-[#0F172A] truncate max-w-[180px]">${escapeHtml(r.customer)}</div>
+                            <div class="text-[11px] text-slate-500 truncate max-w-[180px]">${escapeHtml(r.model)}</div>
+                          </div>
+                        </div>
+                      </td>
+                      <td class="py-3 px-3"><span class="px-2 py-0.5 rounded-md text-[11px] font-bold border ${r.pillClass}">${escapeHtml(r.pillText)}</span></td>
+                      <td class="py-3 px-3 font-mono text-slate-500 tabular-nums">${escapeHtml(r.lastDate)}</td>
+                      <td class="py-3 px-3 font-semibold text-slate-700">${escapeHtml(r.engineer)}</td>
+                      <td class="py-3 px-4 text-left">
+                        <button type="button" onclick="openMachineDossier('${r.id}')" class="px-2.5 py-1 rounded-lg btn-outline-exec text-[11px] font-bold">عرض الملف</button>
+                      </td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
           </div>
 
-          <div class="card-surface rounded-2xl p-5 space-y-3">
-            <div class="flex items-center justify-between">
-              <h2 class="text-base font-extrabold text-[#0F172A]">القطع الأكثر استهلاكاً</h2>
-              <span class="text-xs text-slate-400 font-semibold">صيانة + شحن + تسليم باليد</span>
+          <div class="xl:col-span-5 card-surface overflow-hidden flex flex-col">
+            <div class="px-5 py-3.5 border-b border-slate-100 flex items-center justify-between gap-2">
+              <div>
+                <h2 class="text-sm sm:text-base font-extrabold text-[#0F172A]">التقارير الهندسية والقطع</h2>
+                <p class="text-[11px] text-slate-500">توثيق التدخلات الميدانية ومعدلات الصرف</p>
+              </div>
+              <div class="inline-flex p-0.5 rounded-lg bg-slate-100 border border-slate-200 text-[11px] font-bold">
+                <button type="button" onclick="dashboardLeftTab='tickets'; render();" class="px-2.5 py-1 rounded-md transition ${dashboardLeftTab === 'tickets' ? 'bg-white text-[#0F172A] shadow-sm' : 'text-slate-500'}">أحدث التقارير</button>
+                <button type="button" onclick="dashboardLeftTab='parts'; render();" class="px-2.5 py-1 rounded-md transition ${dashboardLeftTab === 'parts' ? 'bg-white text-[#0F172A] shadow-sm' : 'text-slate-500'}">استهلاك القطع</button>
+              </div>
             </div>
-            ${topConsumedParts.length === 0 ? `<p class="text-xs text-slate-400 py-4 text-center">لا توجد قطع مستهلكة مسجلة بعد.</p>` : `
-              <div class="space-y-2.5">
-                ${topConsumedParts.map((p, idx) => `
-                  <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/80 flex items-center justify-between gap-3">
-                    <div class="text-xs sm:text-sm font-bold text-[#0F172A] truncate">${idx + 1}. ${escapeHtml(p.name)}</div>
-                    <span class="px-2.5 py-1 rounded-lg bg-[#EFF6FF] text-[#1D4ED8] text-xs font-extrabold shrink-0">×${p.qty}</span>
+
+            ${dashboardLeftTab === 'parts' ? `
+              <div class="divide-y divide-slate-100 flex-1">
+                ${topConsumedParts.length === 0 ? `<div class="py-8 text-center text-xs text-slate-400">لا توجد قطع مستهلكة مسجلة بعد.</div>` : topConsumedParts.map((p, idx) => `
+                  <div class="px-5 py-3 flex items-center justify-between gap-3 hover:bg-slate-50/70">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                      <span class="w-6 h-6 rounded-md bg-slate-100 border border-slate-200 font-mono text-[11px] font-bold text-slate-600 flex items-center justify-center shrink-0">${idx + 1}</span>
+                      <span class="text-xs font-bold text-[#0F172A] truncate">${escapeHtml(p.name)}</span>
+                    </div>
+                    <span class="px-2.5 py-0.5 rounded-md bg-slate-900 text-white font-mono text-xs font-bold tabular-nums shrink-0">×${p.qty}</span>
                   </div>
                 `).join('')}
+              </div>
+            ` : `
+              <div class="divide-y divide-slate-100 flex-1">
+                ${recentTickets.length === 0 ? `<div class="py-8 text-center text-xs text-slate-400">لا توجد تقارير صيانة مسجلة بعد.</div>` : recentTickets.map(t => {
+                  const mach = getMachine(t.machineId);
+                  return `
+                    <div class="px-5 py-3 hover:bg-slate-50/70 flex items-center justify-between gap-3">
+                      <div class="min-w-0">
+                        <div class="flex items-center gap-1.5">
+                          <span class="text-xs font-extrabold text-[#0F172A] truncate">${escapeHtml(t.technician || '-')}</span>
+                          ${mach ? `<button type="button" onclick="openMachineDossier('${mach.id}')" class="code-badge !text-[10px] !px-1.5 !py-0 hover:bg-slate-700">${escapeHtml(mach.serialNumber)}</button>` : ''}
+                        </div>
+                        <div class="text-[11.5px] text-slate-600 truncate mt-0.5">${escapeHtml(t.callReason)}</div>
+                      </div>
+                      <div class="text-left shrink-0">
+                        <div class="font-mono text-[11px] text-slate-500 tabular-nums">${escapeHtml(t.date || '')}</div>
+                        <div class="mt-0.5">${getTicketStatusBadge(t.status)}</div>
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
               </div>
             `}
           </div>
         </div>
 
         ${currentUserRole === 'manager' ? `
-          <div class="card-surface rounded-2xl p-5 space-y-3 border-emerald-200">
-            <div class="flex items-center justify-between">
+          <div class="card-surface overflow-hidden">
+            <div class="px-5 py-4 border-b border-slate-100 flex flex-wrap items-center justify-between gap-2">
               <div>
-                <h2 class="text-base font-extrabold text-[#0F172A]">إنتاجية فريق الصيانة خلال الشهر الحالي</h2>
-                <p class="text-xs text-slate-500">عدد التذاكر المنجزة والمسجلة باسم كل مهندس وفني</p>
-              </div>
-              <span class="text-xs font-mono font-bold text-slate-400">${new Date().toISOString().slice(0, 7)}</span>
-            </div>
-            ${teamProductivity.length === 0 ? `<p class="text-xs text-slate-400 py-2 text-center">لا توجد تذاكر مسجلة في الشهر الحالي بعد.</p>` : `
-              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-                ${teamProductivity.map(tp => `
-                  <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between">
-                    <span class="text-xs font-extrabold text-[#0F172A]">${escapeHtml(tp.name)}</span>
-                    <span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-[#15803D] text-xs font-extrabold">${tp.count} تذكرة</span>
-                  </div>
-                `).join('')}
-              </div>
-            `}
-          </div>
-
-          <div class="card-surface rounded-2xl p-5 space-y-4 border-blue-200">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <div>
-                <h2 class="text-base font-extrabold text-[#0F172A]">سجل أعضاء الفريق المسجلين (خاص بالمدير العام)</h2>
-                <p class="text-xs text-slate-500">يُحدّث تلقائياً عند تسجيل دخول أي فني صيانة أو مشرف فني من أي جهاز</p>
+                <h2 class="text-sm sm:text-base font-extrabold text-[#0F172A]">سجل الكادر الهندسي وإنتاجية الشهر (${new Date().toISOString().slice(0, 7)})</h2>
+                <p class="text-[11px] text-slate-500">توثيق نشاط المهندسين والمشرفين المسجلين على المنظومة</p>
               </div>
               <div class="flex flex-wrap items-center gap-2">
-                <span class="px-3 py-1 rounded-xl bg-blue-50 text-[#1D4ED8] border border-blue-200 text-xs font-extrabold">
-                  الإجمالي: ${(state.teamMembers || []).length} عضو
-                </span>
-                <span class="px-3 py-1 rounded-xl bg-emerald-50 text-[#15803D] border border-emerald-200 text-xs font-extrabold">
-                  مشرفون: ${(state.teamMembers || []).filter(m => m.role === 'supervisor').length}
-                </span>
-                <span class="px-3 py-1 rounded-xl bg-indigo-50 text-indigo-800 border border-indigo-200 text-xs font-extrabold">
-                  فنيون: ${(state.teamMembers || []).filter(m => m.role === 'technician').length}
-                </span>
+                ${hiddenTestCount > 0 || !hideShortTestMembers ? `
+                  <button type="button" onclick="hideShortTestMembers = !hideShortTestMembers; render();"
+                    class="px-3 py-1 rounded-lg btn-outline-exec text-[11px] font-bold">
+                    ${hideShortTestMembers ? `إظهار الإدخالات التجريبية المخفية (${hiddenTestCount})` : 'إخفاء الأسماء التجريبية القصيرة'}
+                  </button>
+                ` : ''}
+                <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-bold tabular-nums">الكادر المعتمد: ${filteredMembers.length}</span>
               </div>
             </div>
 
-            ${!(state.teamMembers && state.teamMembers.length) ? `
-              <p class="text-xs text-slate-400 py-4 text-center">لم يقم أي فني أو مشرف بتسجيل الدخول بعد.</p>
+            ${teamProductivity.length > 0 ? `
+              <div class="px-5 py-3 bg-[#F8FAFC] border-b border-slate-100 flex flex-wrap items-center gap-2">
+                <span class="text-[11px] font-bold text-slate-500 ml-1">إنجاز الشهر الحالي:</span>
+                ${teamProductivity.map(tp => `
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-xs font-bold text-[#0F172A]">
+                    <span>${escapeHtml(tp.name)}</span>
+                    <span class="px-1.5 py-0.2 rounded bg-emerald-50 text-emerald-700 font-mono text-[11px] tabular-nums">${tp.count}</span>
+                  </span>
+                `).join('')}
+              </div>
+            ` : ''}
+
+            ${!filteredMembers.length ? `
+              <p class="text-xs text-slate-400 py-6 text-center">لا توجد حسابات كادر هندسي مطابقة للعرض الحالي.</p>
             ` : `
               <div class="overflow-x-auto">
                 <table class="w-full text-right text-xs border-collapse">
                   <thead>
-                    <tr class="border-b border-slate-200 text-slate-500 font-extrabold">
-                      <th class="py-2.5 px-3">#</th>
-                      <th class="py-2.5 px-3">اسم العضو</th>
-                      <th class="py-2.5 px-3">الصفة الوظيفية</th>
-                      <th class="py-2.5 px-3">أول تسجيل دخول</th>
+                    <tr class="border-b border-slate-200/80 text-slate-500 font-bold bg-white">
+                      <th class="py-2.5 px-4">#</th>
+                      <th class="py-2.5 px-3">المهندس / العضو</th>
+                      <th class="py-2.5 px-3">المستوى الهندسي</th>
+                      <th class="py-2.5 px-3">أول دخول</th>
                       <th class="py-2.5 px-3">آخر نشاط</th>
-                      <th class="py-2.5 px-3 text-center">مرات الدخول</th>
-                      <th class="py-2.5 px-3">إجراء</th>
+                      <th class="py-2.5 px-3 text-center">الجلسات</th>
+                      <th class="py-2.5 px-4 text-left">إجراء</th>
                     </tr>
                   </thead>
                   <tbody class="divide-y divide-slate-100">
-                    ${state.teamMembers.map((m, idx) => `
-                      <tr class="hover:bg-slate-50">
-                        <td class="py-2.5 px-3 font-mono text-slate-400">${idx + 1}</td>
+                    ${filteredMembers.map((m, idx) => `
+                      <tr class="hover:bg-slate-50/80">
+                        <td class="py-2.5 px-4 font-mono text-slate-400 tabular-nums">${idx + 1}</td>
                         <td class="py-2.5 px-3 font-extrabold text-[#0F172A]">${escapeHtml(m.name)}</td>
                         <td class="py-2.5 px-3">
-                          <span class="px-2.5 py-0.5 rounded-lg text-[11px] font-bold border ${
-                            m.role === 'supervisor'
-                              ? 'bg-emerald-50 text-[#15803D] border-emerald-200'
-                              : 'bg-indigo-50 text-indigo-800 border-indigo-200'
-                          }">
-                            ${m.role === 'supervisor' ? 'مشرف فني' : 'فني صيانة'}
+                          <span class="px-2.5 py-0.5 rounded-md text-[11px] font-bold border ${m.role === 'supervisor' ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : 'bg-slate-100 text-slate-700 border-slate-200'}">
+                            ${m.role === 'supervisor' ? 'مشرف هندسي' : 'مهندس صيانة ميدانية'}
                           </span>
                         </td>
-                        <td class="py-2.5 px-3 font-mono text-slate-500">${escapeHtml(m.firstLoginAt || '-')}</td>
-                        <td class="py-2.5 px-3 font-mono text-slate-700 font-bold">${escapeHtml(m.lastLoginAt || '-')}</td>
-                        <td class="py-2.5 px-3 font-mono font-bold text-center">${m.loginCount || 1}</td>
-                        <td class="py-2.5 px-3">
-                          <button type="button" onclick="removeTeamMemberRecord('${m.id}')" class="text-[#B91C1C] hover:underline font-bold">
-                            حذف
-                          </button>
+                        <td class="py-2.5 px-3 font-mono text-slate-500 tabular-nums">${escapeHtml(m.firstLoginAt || '-')}</td>
+                        <td class="py-2.5 px-3 font-mono text-slate-700 font-semibold tabular-nums">${escapeHtml(m.lastLoginAt || '-')}</td>
+                        <td class="py-2.5 px-3 font-mono font-bold text-center tabular-nums">${m.loginCount || 1}</td>
+                        <td class="py-2.5 px-4 text-left">
+                          <button type="button" onclick="removeTeamMemberRecord('${m.id}')" class="text-[#B91C1C] hover:underline font-bold">حذف</button>
                         </td>
                       </tr>
                     `).join('')}
@@ -2960,40 +3362,58 @@
       });
 
       if (!filtered.length) {
-        return `<div class="md:col-span-2 card-surface rounded-2xl p-8 text-center text-sm text-slate-500 font-semibold">لا يوجد عميل مطابق لعبارة البحث.</div>`;
+        return `<div class="md:col-span-2 card-surface p-8 text-center text-sm text-slate-500 font-semibold">لا توجد منشأة مطابقة لعبارة البحث.</div>`;
       }
 
       return filtered.map(c => {
         const machines = getCustomerMachines(c.id);
+        const primaryMach = machines[0] || null;
+        const primaryWarranty = primaryMach ? getMachineWarrantyInfo(primaryMach) : null;
         const hasRecurring = machines.some(m => !!getRecurringFaultAlert(m.id));
+
         return `
-          <div class="card-surface rounded-2xl p-5 flex flex-col justify-between gap-4 hover:border-blue-300 transition">
-            <div class="space-y-2">
+          <div class="card-surface p-5 flex flex-col justify-between gap-4 ${hasRecurring ? 'border-r-[3px] !border-r-[#C81E1E]' : ''}">
+            <div class="space-y-2.5">
               <div class="flex items-start justify-between gap-2">
-                <div>
-                  <h2 class="text-base font-extrabold text-[#0F172A]">${escapeHtml(c.name)}</h2>
-                  <div class="text-xs text-slate-500">${escapeHtml(c.city || '')} • ${escapeHtml(c.phone || '')}</div>
+                <div class="flex items-center gap-2 min-w-0">
+                  ${primaryMach ? `<button type="button" onclick="openMachineDossier('${primaryMach.id}')" class="code-badge hover:bg-slate-700 transition" title="فتح ملف المكنة">${escapeHtml(primaryMach.serialNumber)}</button>` : ''}
+                  <h2 class="text-base font-extrabold text-[#0F172A] truncate">${escapeHtml(c.name)}</h2>
                 </div>
-                <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-bold shrink-0">${machines.length} ماكينة</span>
+                ${primaryWarranty ? `<span class="px-2.5 py-0.5 rounded-md text-[11px] font-bold border shrink-0 ${primaryWarranty.badgeClass}">${escapeHtml(primaryWarranty.shortLabel)}</span>` : `<span class="px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-600 text-[11px] font-bold shrink-0">${machines.length} ماكينة</span>`}
               </div>
-              <div class="text-xs text-slate-600">المسؤول: <strong>${escapeHtml(c.contactPerson || '-')}</strong></div>
-              ${machines.length ? `
-                <div class="flex flex-wrap gap-1.5 pt-1">
-                  ${machines.map(m => `
-                    <button type="button" onclick="openMachineDossier('${m.id}')" title="فتح ملف المكنة منذ التسليم"
-                      class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-slate-900 hover:bg-[#1D4ED8] text-white font-mono text-[11px] font-extrabold transition">
-                      <span>${escapeHtml(m.serialNumber)}</span>
-                      <span class="font-sans font-normal text-slate-300 text-[10px]">(${escapeHtml(m.model)})</span>
-                    </button>
-                  `).join('')}
+
+              <div class="text-xs text-slate-500 flex flex-wrap items-center gap-x-3 gap-y-1">
+                <span>الموقع: <strong class="text-slate-700">${escapeHtml(c.city || '-')}</strong></span>
+                <span>• المسؤول: <strong class="text-slate-700">${escapeHtml(c.contactPerson || '-')}</strong></span>
+                ${c.phone ? `<span class="font-mono tabular-nums">• ${escapeHtml(c.phone)}</span>` : ''}
+              </div>
+
+              ${hasRecurring ? `
+                <div class="inline-flex items-center gap-1.5 text-[11px] font-bold text-[#B91C1C] bg-rose-50/80 border border-rose-200/80 rounded-lg px-2.5 py-1">
+                  <span>تنبيه هندسي: عطل متكرر مسجل خلال 30 يوماً (مراجعة المسبب الجذري)</span>
                 </div>
               ` : ''}
-              ${hasRecurring ? `<div class="text-[11px] font-bold text-[#B91C1C] bg-[#FEE2E2] border border-rose-200 rounded-lg px-2.5 py-1">تنبيه: عطل متكرر على هذه الماكينة خلال 30 يوماً، يرجى مراجعة السبب الجذري</div>` : ''}
+
+              ${machines.length ? `
+                <div class="pt-1">
+                  <div class="text-[11px] font-bold text-slate-400 mb-1.5">الماكينات المسجلة (${machines.length}):</div>
+                  <div class="flex flex-wrap gap-1.5">
+                    ${machines.map(m => `
+                      <button type="button" onclick="openMachineDossier('${m.id}')"
+                        class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#F8FAFC] hover:bg-slate-100 border border-slate-200 text-xs font-semibold text-[#0F172A] transition">
+                        <span class="font-mono font-bold text-[11px] text-slate-900">${escapeHtml(m.serialNumber)}</span>
+                        <span class="text-slate-500 text-[11px] truncate max-w-[160px]">${escapeHtml(m.model)}</span>
+                      </button>
+                    `).join('')}
+                  </div>
+                </div>
+              ` : ''}
             </div>
+
             <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
               <span class="text-[11px] text-slate-400 truncate">آخر تحديث: ${escapeHtml(c.audit?.updatedBy || '-')}</span>
               <button type="button" onclick="navigate('customers', {customerId: '${c.id}', customerTab: 'machines'})"
-                class="px-3.5 py-2 rounded-xl bg-[#EFF6FF] hover:bg-blue-100 text-[#1D4ED8] text-xs font-bold shrink-0">
+                class="px-3.5 py-1.5 rounded-lg btn-outline-exec text-xs font-bold shrink-0">
                 فتح الملف
               </button>
             </div>
@@ -3019,25 +3439,27 @@
       }
 
       return `
-        ${renderMachineCodeLookupBar()}
-
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <h1 class="text-xl sm:text-2xl font-extrabold text-[#0F172A]">العملاء والماكينات</h1>
-            <p class="text-xs sm:text-sm text-slate-500">إدارة ملفات العملاء، الأرقام التسلسلية، تواريخ التشغيل، وحالة الكفالة (365 يوماً)</p>
+            <p class="text-xs sm:text-sm text-slate-500">${state.customers.length} منشأة مسجلة • ${state.machines.length} ماكينة ضمن سجل الاعتمادية والكفالة (365 يوماً)</p>
           </div>
           ${canEditCustomers() ? `
-            <button type="button" onclick="openNewCustomerModal()" class="px-4 py-2.5 rounded-xl bg-[#1D4ED8] hover:bg-blue-800 text-white text-xs sm:text-sm font-bold shadow-sm transition min-h-[42px] self-start sm:self-auto">
-              + عميل وماكينة جديدة
+            <button type="button" onclick="openNewCustomerModal()" class="px-4 py-2.5 rounded-xl btn-crimson text-xs sm:text-sm font-bold shadow-sm transition min-h-[42px] self-start sm:self-auto inline-flex items-center gap-1.5">
+              <i data-lucide="plus" class="w-4 h-4"></i>
+              <span>إضافة منشأة وماكينة</span>
             </button>
           ` : ''}
         </div>
 
-        <div class="card-surface rounded-2xl p-3.5 flex items-center gap-2">
+        ${renderMachineCodeLookupBar()}
+
+        <div class="card-surface p-3 flex items-center gap-2">
+          <i data-lucide="search" class="w-4 h-4 text-slate-400 mr-1.5"></i>
           <input type="text" id="customerSearchField" value="${escapeHtml(customerSearchQuery)}" oninput="handleCustomerSearchInput(this.value)"
-            placeholder="اكتب اسم العميل، المسؤول، الهاتف، المدينة، أو الرقم التسلسلي..."
-            class="flex-1 px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-[#1D4ED8]" />
-          <button type="button" onclick="customerSearchQuery=''; document.getElementById('customerSearchField').value=''; handleCustomerSearchInput('');" class="px-3 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs font-bold">
+            placeholder="ابحث باسم المنشأة، رمز المكنة، المسؤول، الهاتف، أو المدينة..."
+            class="flex-1 px-2 py-1.5 bg-transparent text-xs sm:text-sm font-semibold focus:outline-none" />
+          <button type="button" onclick="customerSearchQuery=''; document.getElementById('customerSearchField').value=''; handleCustomerSearchInput('');" class="px-3 py-1.5 rounded-lg btn-outline-exec text-xs font-bold">
             مسح
           </button>
         </div>
@@ -3056,44 +3478,46 @@
       return `
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div class="flex items-center gap-2 text-xs sm:text-sm font-bold">
-            <button type="button" onclick="navigate('customers', {customerId: null})" class="px-3 py-1.5 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-slate-700">
-              ← العملاء
+            <button type="button" onclick="navigate('customers', {customerId: null})" class="px-3 py-1.5 rounded-lg btn-outline-exec inline-flex items-center gap-1.5">
+              <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+              <span>العملاء والماكينات</span>
             </button>
             <span class="text-slate-400">/</span>
             <span class="text-[#0F172A] font-extrabold">${escapeHtml(cust.name)}</span>
           </div>
 
           <div class="flex flex-wrap items-center gap-2">
-            ${canEditCustomers() ? `
-              <button type="button" onclick="openEditCustomerModal('${cust.id}')" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold">
-                تعديل بيانات العميل
-              </button>
-              <button type="button" onclick="openAddMachineModal('${cust.id}')" class="px-3 py-2 rounded-xl bg-[#1D4ED8] hover:bg-blue-800 text-white text-xs font-bold">
-                + إضافة ماكينة
+            ${canUpdateMaintenanceOrParts() ? `
+              <button type="button" onclick="openNewTicketModal('${cust.id}')" class="px-3.5 py-2 rounded-lg btn-crimson text-xs font-bold inline-flex items-center gap-1.5">
+                <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                <span>تسجيل صيانة</span>
               </button>
             ` : ''}
-            ${canUpdateMaintenanceOrParts() ? `
-              <button type="button" onclick="openNewTicketModal('${cust.id}')" class="px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold">
-                + تذكرة صيانة
+            ${canEditCustomers() ? `
+              <button type="button" onclick="openAddMachineModal('${cust.id}')" class="px-3 py-2 rounded-lg btn-outline-exec text-xs font-bold">
+                + إضافة ماكينة
+              </button>
+              <button type="button" onclick="openEditCustomerModal('${cust.id}')" class="px-3 py-2 rounded-lg btn-outline-exec text-xs font-bold">
+                تعديل المنشأة
               </button>
             ` : ''}
             ${canDeleteRecords() ? `
-              <button type="button" onclick="confirmDeleteCustomer('${cust.id}')" class="px-3 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-[#B91C1C] border border-rose-200 text-xs font-bold">
-                حذف العميل
+              <button type="button" onclick="confirmDeleteCustomer('${cust.id}')" class="px-3 py-2 rounded-lg bg-rose-50 hover:bg-rose-100 text-[#B91C1C] border border-rose-200 text-xs font-bold">
+                حذف المنشأة
               </button>
             ` : ''}
           </div>
         </div>
 
-        <div class="card-surface rounded-2xl p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-3">
-          <div class="space-y-1">
+        <div class="card-surface p-5 flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div class="space-y-1.5">
             <h1 class="text-lg sm:text-xl font-extrabold text-[#0F172A]">${escapeHtml(cust.name)}</h1>
-            <div class="flex flex-wrap items-center gap-2 text-xs text-slate-600 pt-0.5">
-              <span>المسؤول: <strong>${escapeHtml(cust.contactPerson || '-')}</strong></span>
-              <span>• الموقع: ${escapeHtml(cust.city || '-')}</span>
+            <div class="flex flex-wrap items-center gap-2.5 text-xs text-slate-600">
+              <span>المسؤول: <strong class="text-[#0F172A]">${escapeHtml(cust.contactPerson || '-')}</strong></span>
+              <span>• الموقع: <strong class="text-[#0F172A]">${escapeHtml(cust.city || '-')}</strong></span>
               ${cust.phone ? `
-                <span>• الهاتف: <span class="font-mono font-bold text-[#0F172A]">${escapeHtml(cust.phone)}</span></span>
-                <a href="tel:${escapeHtml(cust.phone.replace(/\s+/g, ''))}" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-[#0F172A] font-bold transition">
+                <span>• الهاتف: <span class="font-mono font-bold text-[#0F172A] tabular-nums">${escapeHtml(cust.phone)}</span></span>
+                <a href="tel:${escapeHtml(cust.phone.replace(/\s+/g, ''))}" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg btn-outline-exec font-bold">
                   <i data-lucide="phone" class="w-3 h-3"></i> اتصال
                 </a>
                 <a href="https://wa.me/${escapeHtml(cust.phone.replace(/[^0-9]/g, '').replace(/^0/, '963'))}" target="_blank" rel="noopener" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-[#15803D] border border-emerald-200 font-bold transition">
@@ -3106,18 +3530,18 @@
           </div>
         </div>
 
-        <div class="flex items-center gap-2 bg-white p-1.5 rounded-2xl border border-slate-200 overflow-x-auto">
+        <div class="inline-flex items-center gap-1.5 bg-white p-1.5 rounded-xl border border-[#E2E8F0] overflow-x-auto max-w-full">
           <button type="button" onclick="customerDetailTab='machines'; render();"
-            class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap ${customerDetailTab === 'machines' ? 'bg-[#1D4ED8] text-white' : 'text-slate-600 hover:bg-slate-50'}">
+            class="px-4 py-2 rounded-lg text-xs font-bold whitespace-nowrap transition ${customerDetailTab === 'machines' ? 'bg-[#0F172A] text-white' : 'text-slate-600 hover:bg-slate-50'}">
             الماكينات والكفالة (${machines.length})
           </button>
           <button type="button" onclick="customerDetailTab='tickets'; render();"
-            class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap ${customerDetailTab === 'tickets' ? 'bg-[#1D4ED8] text-white' : 'text-slate-600 hover:bg-slate-50'}">
+            class="px-4 py-2 rounded-lg text-xs font-bold whitespace-nowrap transition ${customerDetailTab === 'tickets' ? 'bg-[#0F172A] text-white' : 'text-slate-600 hover:bg-slate-50'}">
             سجل الصيانة (${tickets.length})
           </button>
           <button type="button" onclick="customerDetailTab='shipments'; render();"
-            class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap ${customerDetailTab === 'shipments' ? 'bg-[#1D4ED8] text-white' : 'text-slate-600 hover:bg-slate-50'}">
-            الشحنات والتسليم باليد (${shipments.length})
+            class="px-4 py-2 rounded-lg text-xs font-bold whitespace-nowrap transition ${customerDetailTab === 'shipments' ? 'bg-[#0F172A] text-white' : 'text-slate-600 hover:bg-slate-50'}">
+            الشحنات والقطع (${shipments.length})
           </button>
         </div>
 
@@ -3129,55 +3553,55 @@
               const rec = getRecurringFaultAlert(m.id);
               const mTicketsCount = state.tickets.filter(t => t.machineId === m.id).length;
               return `
-                <div class="card-surface rounded-2xl p-5 flex flex-col justify-between gap-3">
-                  <div class="space-y-2">
+                <div class="card-surface p-5 flex flex-col justify-between gap-3 ${rec ? 'border-r-[3px] !border-r-[#C81E1E]' : ''}">
+                  <div class="space-y-2.5">
                     ${rec ? `
-                      <div class="p-2.5 rounded-xl bg-amber-50 border border-amber-300 text-[#B45309] text-xs font-bold">
-                        تنبيه: عطل متكرر على هذه الماكينة (${rec.count} بلاغات خلال 30 يوماً)${rec.repeatedPart ? ` — القطعة: ${escapeHtml(rec.repeatedPart)}` : ''}، يرجى مراجعة السبب الجذري.
+                      <div class="p-2.5 rounded-xl bg-rose-50/90 border border-rose-200 text-[#B91C1C] text-xs font-bold">
+                        تنبيه هندسي: عطل متكرر (${rec.count} بلاغات خلال 30 يوماً)${rec.repeatedPart ? ` — القطعة: ${escapeHtml(rec.repeatedPart)}` : ''}.
                       </div>
                     ` : ''}
                     <div class="flex flex-wrap items-start justify-between gap-2">
                       <div>
                         <div class="flex items-center gap-2">
-                          <span class="px-2.5 py-0.5 rounded-lg bg-[#041022] text-white font-mono text-xs font-extrabold">${escapeHtml(m.serialNumber)}</span>
+                          <span class="code-badge">${escapeHtml(m.serialNumber)}</span>
                           <h3 class="text-sm sm:text-base font-extrabold text-[#0F172A]">${escapeHtml(m.model)}</h3>
                         </div>
-                        <div class="flex flex-wrap items-center gap-1.5 mt-1.5">
-                          <span class="inline-flex items-center px-2 py-0.5 rounded-lg text-[11px] font-bold border ${op.badgeClass}">الحالة: ${escapeHtml(op.label)}</span>
-                          <span class="inline-flex items-center px-2 py-0.5 rounded-lg text-[11px] font-bold border ${w.badgeClass}">${escapeHtml(w.shortLabel)}</span>
+                        <div class="flex flex-wrap items-center gap-1.5 mt-2">
+                          <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-bold border ${op.badgeClass}">${escapeHtml(op.label)}</span>
+                          <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-bold border ${w.badgeClass}">${escapeHtml(w.shortLabel)}</span>
                         </div>
                       </div>
-                      <span class="text-[11px] font-bold px-2 py-1 rounded-lg bg-slate-100 text-slate-700">${mTicketsCount} صيانة</span>
+                      <span class="text-[11px] font-mono font-bold px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 tabular-nums">${mTicketsCount} صيانة</span>
                     </div>
-                    <div class="text-xs text-slate-600 space-y-0.5 pt-1">
-                      <div>تاريخ التسليم: <span class="font-mono font-bold">${escapeHtml(m.deliveryDate || '-')}</span> ${m.deliveryCondition ? `• <span>${escapeHtml(m.deliveryCondition)}</span>` : ''}</div>
-                      <div>تاريخ التشغيل: <span class="font-mono font-bold">${escapeHtml(m.commissioningDate || 'لم يُفعّل بعد')}</span></div>
+                    <div class="text-xs text-slate-600 space-y-1 pt-1">
+                      <div>تاريخ التسليم: <span class="font-mono font-bold text-[#0F172A] tabular-nums">${escapeHtml(m.deliveryDate || '-')}</span> ${m.deliveryCondition ? `• <span>${escapeHtml(m.deliveryCondition)}</span>` : ''}</div>
+                      <div>تاريخ التشغيل: <span class="font-mono font-bold text-[#0F172A] tabular-nums">${escapeHtml(m.commissioningDate || 'بانتظار التدشين')}</span></div>
                     </div>
                     ${m.notes ? `<p class="text-xs text-slate-500">${escapeHtml(m.notes)}</p>` : ''}
                     <div class="text-[11px] text-slate-400">آخر تحديث: ${escapeHtml(m.audit?.updatedBy || '-')}</div>
                   </div>
                   <div class="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
                     <div class="flex flex-wrap items-center gap-1.5">
-                      <button type="button" onclick="openMachineDossier('${m.id}')" class="px-3 py-1.5 rounded-xl bg-[#041022] hover:bg-slate-800 text-white text-xs font-extrabold">
+                      <button type="button" onclick="openMachineDossier('${m.id}')" class="px-3 py-1.5 rounded-lg bg-[#0F172A] hover:bg-slate-800 text-white text-xs font-bold">
                         ملف المكنة منذ التسليم
                       </button>
                       ${!m.commissioningDate && canUpdateMaintenanceOrParts() ? `
-                        <button type="button" onclick="openCommissionMachineModal('${m.id}')" class="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">
+                        <button type="button" onclick="openCommissionMachineModal('${m.id}')" class="px-3 py-1.5 rounded-lg btn-crimson text-xs font-bold">
                           تفعيل التشغيل
                         </button>
                       ` : (canUpdateMaintenanceOrParts() ? `
-                        <button type="button" onclick="openNewTicketModal('${cust.id}', '${m.id}')" class="px-2.5 py-1.5 rounded-xl bg-[#EFF6FF] hover:bg-blue-100 text-[#1D4ED8] text-xs font-bold">
+                        <button type="button" onclick="openNewTicketModal('${cust.id}', '${m.id}')" class="px-2.5 py-1.5 rounded-lg btn-outline-exec text-xs font-bold">
                           + صيانة
                         </button>
                       ` : '')}
                       ${canEditCustomers() ? `
-                        <button type="button" onclick="openEditMachineModal('${m.id}')" class="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">
+                        <button type="button" onclick="openEditMachineModal('${m.id}')" class="px-2.5 py-1.5 rounded-lg btn-outline-exec text-xs font-bold">
                           تعديل
                         </button>
                       ` : ''}
                     </div>
                     ${canDeleteRecords() ? `
-                      <button type="button" onclick="confirmDeleteMachine('${m.id}')" class="px-2 py-1.5 rounded-xl text-xs font-bold text-[#B91C1C] hover:bg-rose-50">
+                      <button type="button" onclick="confirmDeleteMachine('${m.id}')" class="px-2 py-1.5 rounded-lg text-xs font-bold text-[#B91C1C] hover:bg-rose-50">
                         حذف
                       </button>
                     ` : ''}
@@ -3197,34 +3621,36 @@
       const pending = state.machines.filter(m => !m.commissioningDate);
       return `
         <div>
-          <h1 class="text-xl sm:text-2xl font-extrabold text-[#0F172A]">ماكينات بانتظار التشغيل</h1>
-          <p class="text-xs sm:text-sm text-slate-500">عند إدخال تاريخ التشغيل الفعلي، تبدأ الكفالة تلقائياً لمدة 365 يوماً</p>
+          <h1 class="text-xl sm:text-2xl font-extrabold text-[#0F172A]">ماكينات بانتظار التشغيل والاعتماد</h1>
+          <p class="text-xs sm:text-sm text-slate-500">عند توثيق تاريخ التشغيل الفعلي، يبدأ سريان الكفالة الهندسية تلقائياً لمدة 365 يوماً</p>
         </div>
 
         ${pending.length === 0 ? `
-          <div class="card-surface rounded-2xl p-8 text-center text-sm text-slate-500 font-semibold">
-            جميع الماكينات المسجلة تم تشغيلها وتفعيل كفالتها.
+          <div class="card-surface p-8 text-center text-sm text-slate-500 font-semibold">
+            جميع الماكينات المسجلة تم تدشينها وتفعيل كفالتها الرسمية.
           </div>
         ` : `
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
             ${pending.map(m => {
               const cust = getCustomer(m.customerId);
               return `
-                <div class="card-surface rounded-2xl p-5 flex flex-col justify-between gap-4">
-                  <div class="space-y-1.5">
+                <div class="card-surface p-5 flex flex-col justify-between gap-4">
+                  <div class="space-y-2">
                     <div class="flex items-center justify-between gap-2">
-                      <span class="text-xs font-bold px-2.5 py-0.5 rounded-lg bg-indigo-50 text-indigo-800 border border-indigo-200">بانتظار التشغيل</span>
-                      <button type="button" onclick="openMachineDossier('${m.id}')" class="text-xs font-mono font-extrabold text-[#1D4ED8] hover:underline">[${escapeHtml(m.serialNumber)}] ملف المكنة</button>
+                      <span class="code-badge">${escapeHtml(m.serialNumber)}</span>
+                      <span class="text-xs font-bold px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-700 border border-slate-200">بانتظار التدشين</span>
                     </div>
                     <h2 class="text-base font-extrabold text-[#0F172A]">${escapeHtml(m.model)}</h2>
-                    <div class="text-xs text-slate-600">العميل: <strong>${cust ? escapeHtml(cust.name) : '-'}</strong> • تاريخ التسليم: <span class="font-mono">${escapeHtml(m.deliveryDate || '-')}</span></div>
+                    <div class="text-xs text-slate-600">المنشأة: <strong>${cust ? escapeHtml(cust.name) : '-'}</strong> • تاريخ التوريد: <span class="font-mono tabular-nums">${escapeHtml(m.deliveryDate || '-')}</span></div>
                     ${m.notes ? `<p class="text-xs text-slate-500">${escapeHtml(m.notes)}</p>` : ''}
                   </div>
-                  <div class="pt-3 border-t border-slate-100 flex items-center justify-between">
-                    <span class="text-[11px] text-slate-400">تحديث: ${escapeHtml(m.audit?.updatedBy || '-')}</span>
+                  <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+                    <button type="button" onclick="openMachineDossier('${m.id}')" class="px-3 py-1.5 rounded-lg btn-outline-exec text-xs font-bold">
+                      ملف المكنة
+                    </button>
                     ${canUpdateMaintenanceOrParts() ? `
-                      <button type="button" onclick="openCommissionMachineModal('${m.id}')" class="px-4 py-2 rounded-xl bg-[#1D4ED8] hover:bg-blue-800 text-white text-xs font-bold min-h-[38px]">
-                        تفعيل التشغيل الآن
+                      <button type="button" onclick="openCommissionMachineModal('${m.id}')" class="px-4 py-2 rounded-lg btn-crimson text-xs font-bold min-h-[38px]">
+                        تفعيل التشغيل والاعتماد
                       </button>
                     ` : ''}
                   </div>
@@ -3265,40 +3691,41 @@
       return `
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <h1 class="text-xl sm:text-2xl font-extrabold text-[#0F172A]">سجل الصيانة والتواصل</h1>
-            <p class="text-xs sm:text-sm text-slate-500">تذاكر الصيانة المرقمة، مدة التنفيذ، القطع المستبدلة والمرتجعة، وحفظ الحلول</p>
+            <h1 class="text-xl sm:text-2xl font-extrabold text-[#0F172A]">سجل الصيانة الهندسية</h1>
+            <p class="text-xs sm:text-sm text-slate-500">تذاكر الصيانة المعتمدة، مدد التدخل الميداني، القطع المستبدلة، وأرشفة الحلول</p>
           </div>
           ${canUpdateMaintenanceOrParts() ? `
-            <button type="button" onclick="openNewTicketModal()" class="px-4 py-2.5 rounded-xl bg-[#1D4ED8] hover:bg-blue-800 text-white text-xs sm:text-sm font-bold shadow-sm min-h-[42px] self-start sm:self-auto">
-              + تذكرة صيانة جديدة
+            <button type="button" onclick="openNewTicketModal()" class="px-4 py-2.5 rounded-xl btn-crimson text-xs sm:text-sm font-bold shadow-sm min-h-[42px] self-start sm:self-auto inline-flex items-center gap-1.5">
+              <i data-lucide="plus" class="w-4 h-4"></i>
+              <span>تسجيل صيانة هندسية</span>
             </button>
           ` : ''}
         </div>
 
-        <div class="card-surface rounded-2xl p-3.5 space-y-2.5">
+        <div class="card-surface p-3.5 space-y-2.5">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div class="flex items-center gap-1.5 overflow-x-auto">
               ${['ALL', ...TICKET_STATUSES].map(st => `
                 <button type="button" onclick="ticketStatusFilter='${st}'; render();"
-                  class="px-3.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap ${ticketStatusFilter === st ? 'bg-[#1D4ED8] text-white' : 'text-slate-600 hover:bg-slate-50'}">
-                  ${st === 'ALL' ? 'جميع التذاكر' : st}
+                  class="px-3.5 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap transition ${ticketStatusFilter === st ? 'bg-[#0F172A] text-white' : 'text-slate-600 hover:bg-slate-100'}">
+                  ${st === 'ALL' ? 'جميع السجلات' : st}
                 </button>
               `).join('')}
             </div>
 
             <button type="button" onclick="ticketMineOnly = !ticketMineOnly; render();"
-              class="px-3.5 py-1.5 rounded-xl text-xs font-extrabold border transition ${
-                ticketMineOnly ? 'bg-indigo-600 text-white border-indigo-600' : 'bg-indigo-50 text-indigo-800 border-indigo-200 hover:bg-indigo-100'
+              class="px-3.5 py-1.5 rounded-lg text-xs font-bold border transition ${
+                ticketMineOnly ? 'bg-[#0F172A] text-white border-[#0F172A]' : 'btn-outline-exec'
               }">
-              ${ticketMineOnly ? '✓ عرض تذاكري فقط' : 'تذاكري فقط'}
+              ${ticketMineOnly ? '✓ تقاريري فقط' : 'تقاريري فقط'}
             </button>
           </div>
 
           <div class="flex items-center gap-2">
             <input type="text" id="ticketSearchField" value="${escapeHtml(ticketSearchQuery)}" oninput="handleTicketSearchInput(this.value)"
-              placeholder="بحث برقم التذكرة، اسم العميل، الماكينة، العطل، أو المهندس..."
-              class="flex-1 px-3.5 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm focus:outline-none focus:border-[#1D4ED8]" />
-            <button type="button" onclick="ticketSearchQuery=''; document.getElementById('ticketSearchField').value=''; handleTicketSearchInput('');" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs font-bold">
+              placeholder="بحث برقم التذكرة، المنشأة، رمز المكنة، العطل، أو المهندس..."
+              class="flex-1 px-3.5 py-2 rounded-lg bg-[#F8FAFC] focus:bg-white border border-slate-200 focus:border-slate-400 text-xs sm:text-sm focus:outline-none" />
+            <button type="button" onclick="ticketSearchQuery=''; document.getElementById('ticketSearchField').value=''; handleTicketSearchInput('');" class="px-3 py-2 rounded-lg btn-outline-exec text-xs font-bold">
               مسح
             </button>
           </div>
@@ -3310,7 +3737,7 @@
 
     function renderTicketsList(list) {
       if (!list.length) {
-        return `<div class="card-surface rounded-2xl p-8 text-center text-sm text-slate-500 font-semibold">لا توجد تذاكر صيانة مطابقة.</div>`;
+        return `<div class="card-surface p-8 text-center text-sm text-slate-500 font-semibold">لا توجد سجلات صيانة مطابقة.</div>`;
       }
       return `
         <div class="space-y-3.5">
@@ -3318,27 +3745,27 @@
             const cust = getCustomer(t.customerId);
             const mach = getMachine(t.machineId);
             return `
-              <div class="card-surface rounded-2xl p-4 sm:p-5 space-y-3">
+              <div class="card-surface p-4 sm:p-5 space-y-3">
                 <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-3">
                   <div class="space-y-1.5 min-w-0 flex-1">
                     <div class="flex flex-wrap items-center gap-2">
-                      <span class="font-mono text-xs font-extrabold px-2.5 py-0.5 rounded-lg bg-slate-100 text-slate-800">${escapeHtml(t.id)}</span>
+                      <span class="font-mono text-xs font-bold px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-800 border border-slate-200 tabular-nums">${escapeHtml(t.id)}</span>
                       ${getTicketStatusBadge(t.status)}
-                      <span class="text-xs font-mono text-slate-500">${escapeHtml(t.date || '')}</span>
-                      <span class="text-xs font-bold text-slate-700">• المدة: ${escapeHtml(formatDuration(t.durationValue, t.durationUnit))}</span>
-                      <span class="text-xs font-bold text-[#1D4ED8]">• المنفّذ: ${escapeHtml(t.technician || '-')}</span>
+                      <span class="text-xs font-mono text-slate-500 tabular-nums">${escapeHtml(t.date || '')}</span>
+                      <span class="text-xs font-semibold text-slate-700">• المدة: ${escapeHtml(formatDuration(t.durationValue, t.durationUnit))}</span>
+                      <span class="text-xs font-bold text-[#0F172A]">• المهندس: ${escapeHtml(t.technician || '-')}</span>
                     </div>
                     <h3 class="text-sm sm:text-base font-extrabold text-[#0F172A]">${escapeHtml(t.callReason)}</h3>
-                    <div class="text-xs text-slate-500 flex flex-wrap items-center gap-1.5">
-                      <span>الشركة: <strong>${cust ? escapeHtml(cust.name) : '-'}</strong></span>
-                      ${mach ? `• المكنة: <button type="button" onclick="openMachineDossier('${mach.id}')" class="font-mono font-extrabold text-[#1D4ED8] hover:underline">[${escapeHtml(mach.serialNumber)}] ${escapeHtml(mach.model)}</button>` : ''}
+                    <div class="text-xs text-slate-500 flex flex-wrap items-center gap-2">
+                      <span>المنشأة: <strong class="text-slate-800">${cust ? escapeHtml(cust.name) : '-'}</strong></span>
+                      ${mach ? `• <button type="button" onclick="openMachineDossier('${mach.id}')" class="inline-flex items-center gap-1.5"><span class="code-badge !text-[10.5px] !px-2 !py-0">${escapeHtml(mach.serialNumber)}</span><span class="font-bold text-slate-700 hover:underline">${escapeHtml(mach.model)}</span></button>` : ''}
                       ${t.recipientName ? `• المستلم: <strong>${escapeHtml(t.recipientName)}</strong>` : ''}
-                      ${t.warrantyStatus ? `• <span class="font-bold">${escapeHtml(t.warrantyStatus)}</span>` : ''}
+                      ${t.warrantyStatus ? `• <span class="font-bold text-slate-700">${escapeHtml(t.warrantyStatus)}</span>` : ''}
                       ${t.withTransport ? `• المواصلات: <strong>${escapeHtml(t.withTransport)}</strong>` : ''}
                     </div>
                     ${t.solutionApplied ? `
-                      <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/80 text-xs text-slate-700 whitespace-pre-line">
-                        <span class="font-extrabold text-[#0F172A]">الحل / الإجراء: </span>${escapeHtml(t.solutionApplied)}
+                      <div class="p-3 rounded-xl bg-[#F8FAFC] border border-slate-200/80 text-xs text-slate-700 whitespace-pre-line leading-relaxed">
+                        <span class="font-extrabold text-[#0F172A]">الإجراء الهندسي المنفذ: </span>${escapeHtml(t.solutionApplied)}
                       </div>
                     ` : ''}
                     ${t.imageDataUrl ? `
@@ -3366,26 +3793,26 @@
 
                   <div class="flex flex-wrap items-center gap-2 shrink-0">
                     ${canUpdateMaintenanceOrParts() ? `
-                      <button type="button" onclick="printClientDocument('ticket', '${t.id}')" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold min-h-[38px]">
+                      <button type="button" onclick="printClientDocument('ticket', '${t.id}')" class="px-3 py-2 rounded-lg btn-outline-exec text-xs font-bold min-h-[38px]">
                         طباعة أمر عمل
                       </button>
                     ` : ''}
                     ${t.solutionApplied && canUpdateMaintenanceOrParts() && t.status !== 'مغلقة' ? `
-                      <button type="button" onclick="closeAndSaveTicketAsSolution('${t.id}')" class="px-3 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold min-h-[38px]">
+                      <button type="button" onclick="closeAndSaveTicketAsSolution('${t.id}')" class="px-3 py-2 rounded-lg btn-outline-exec text-xs font-bold min-h-[38px]">
                         إغلاق وحفظ كحل
                       </button>
                     ` : (t.solutionApplied && canUpdateMaintenanceOrParts() ? `
-                      <button type="button" onclick="saveTicketAsSolution('${t.id}')" class="px-3 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-[#92400E] border border-amber-300 text-xs font-bold min-h-[38px]">
-                        حفظ في نظام الحلول
+                      <button type="button" onclick="saveTicketAsSolution('${t.id}')" class="px-3 py-2 rounded-lg btn-outline-exec text-xs font-bold min-h-[38px]">
+                        حفظ في الحلول
                       </button>
                     ` : '')}
                     ${canUpdateMaintenanceOrParts() ? `
-                      <button type="button" onclick="openEditTicketModal('${t.id}')" class="px-3.5 py-2 rounded-xl bg-[#1D4ED8] hover:bg-blue-800 text-white text-xs font-bold min-h-[38px]">
+                      <button type="button" onclick="openEditTicketModal('${t.id}')" class="px-3.5 py-2 rounded-lg bg-[#0F172A] hover:bg-slate-800 text-white text-xs font-bold min-h-[38px]">
                         تعديل / تحديث
                       </button>
                     ` : ''}
                     ${canDeleteRecords() ? `
-                      <button type="button" onclick="confirmDeleteTicket('${t.id}')" class="px-3 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-[#B91C1C] border border-rose-200 text-xs font-bold min-h-[38px]">
+                      <button type="button" onclick="confirmDeleteTicket('${t.id}')" class="px-3 py-2 rounded-lg bg-rose-50 hover:bg-rose-100 text-[#B91C1C] border border-rose-200 text-xs font-bold min-h-[38px]">
                         حذف
                       </button>
                     ` : ''}
@@ -3429,27 +3856,28 @@
       return `
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <h1 class="text-xl sm:text-2xl font-extrabold text-[#0F172A]">الشحنات وتسليم القطع</h1>
-            <p class="text-xs sm:text-sm text-slate-500">تتبع الشحنات الخارجية والتسليم باليد وحالة القطعة القديمة المرتجعة (RMA)</p>
+            <h1 class="text-xl sm:text-2xl font-extrabold text-[#0F172A]">الشحنات وقطع الغيار والمرتجعات</h1>
+            <p class="text-xs sm:text-sm text-slate-500">تتبع الشحنات الخارجية والتسليم باليد وحالة استرداد القطع التالفة (RMA)</p>
           </div>
           ${canUpdateMaintenanceOrParts() ? `
             <div class="flex flex-wrap items-center gap-2">
-              <button type="button" onclick="openNewShipmentModal('شحن خارجي')" class="px-3.5 py-2.5 rounded-xl bg-[#1D4ED8] hover:bg-blue-800 text-white text-xs font-bold min-h-[40px]">
-                + شحنة خارجية
+              <button type="button" onclick="openNewShipmentModal('شحن خارجي')" class="px-3.5 py-2.5 rounded-xl btn-crimson text-xs font-bold min-h-[40px] inline-flex items-center gap-1.5">
+                <i data-lucide="plus" class="w-4 h-4"></i>
+                <span>شحنة خارجية</span>
               </button>
-              <button type="button" onclick="openNewShipmentModal('تسليم باليد')" class="px-3.5 py-2.5 rounded-xl bg-purple-700 hover:bg-purple-800 text-white text-xs font-bold min-h-[40px]">
+              <button type="button" onclick="openNewShipmentModal('تسليم باليد')" class="px-3.5 py-2.5 rounded-xl btn-outline-exec text-xs font-bold min-h-[40px]">
                 + تسليم باليد
               </button>
             </div>
           ` : ''}
         </div>
 
-        <div class="card-surface rounded-2xl p-3.5 space-y-2.5">
+        <div class="card-surface p-3.5 space-y-2.5">
           <div class="flex items-center gap-2">
             <input type="text" id="shipmentSearchField" value="${escapeHtml(shipmentSearchQuery)}" oninput="handleShipmentSearchInput(this.value)"
-              placeholder="بحث برقم الشحنة، اسم القطعة، العميل، أو رقم التتبع..."
-              class="flex-1 px-3.5 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm focus:outline-none focus:border-[#1D4ED8]" />
-            <button type="button" onclick="shipmentSearchQuery=''; document.getElementById('shipmentSearchField').value=''; handleShipmentSearchInput('');" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs font-bold">
+              placeholder="بحث برقم الشحنة، اسم القطعة، المنشأة، رمز المكنة، أو رقم التتبع..."
+              class="flex-1 px-3.5 py-2 rounded-lg bg-[#F8FAFC] focus:bg-white border border-slate-200 focus:border-slate-400 text-xs sm:text-sm focus:outline-none" />
+            <button type="button" onclick="shipmentSearchQuery=''; document.getElementById('shipmentSearchField').value=''; handleShipmentSearchInput('');" class="px-3 py-2 rounded-lg btn-outline-exec text-xs font-bold">
               مسح
             </button>
           </div>
@@ -3457,31 +3885,31 @@
           <div class="flex items-center gap-1.5 overflow-x-auto pb-1">
             ${['ALL', ...SHIPMENT_STATUSES].map(st => `
               <button type="button" onclick="shipmentStatusFilter='${st}'; render();"
-                class="px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap ${shipmentStatusFilter === st ? 'bg-[#0F172A] text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}">
+                class="px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap transition ${shipmentStatusFilter === st ? 'bg-[#0F172A] text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}">
                 ${st === 'ALL' ? 'جميع الحالات' : st}
               </button>
             `).join('')}
           </div>
 
           <div class="flex flex-wrap items-center gap-2">
-            <select onchange="shipmentClassFilter=this.value; render();" class="px-3 py-1.5 border border-slate-300 rounded-xl text-xs font-bold bg-white">
+            <select onchange="shipmentClassFilter=this.value; render();" class="px-3 py-1.5 border border-slate-300 rounded-lg text-xs font-bold bg-white">
               <option value="ALL" ${shipmentClassFilter === 'ALL' ? 'selected' : ''}>جميع التصنيفات</option>
               ${PART_CLASSIFICATIONS.map(cl => `<option value="${cl}" ${shipmentClassFilter === cl ? 'selected' : ''}>${cl}</option>`).join('')}
             </select>
 
-            <select onchange="shipmentDeliveryFilter=this.value; render();" class="px-3 py-1.5 border border-slate-300 rounded-xl text-xs font-bold bg-white">
+            <select onchange="shipmentDeliveryFilter=this.value; render();" class="px-3 py-1.5 border border-slate-300 rounded-lg text-xs font-bold bg-white">
               <option value="ALL" ${shipmentDeliveryFilter === 'ALL' ? 'selected' : ''}>شحن خارجي + تسليم باليد</option>
               ${DELIVERY_METHODS.map(dm => `<option value="${dm}" ${shipmentDeliveryFilter === dm ? 'selected' : ''}>${dm}</option>`).join('')}
             </select>
 
-            <select onchange="shipmentRmaFilter=this.value; render();" class="px-3 py-1.5 border border-slate-300 rounded-xl text-xs font-bold bg-white">
+            <select onchange="shipmentRmaFilter=this.value; render();" class="px-3 py-1.5 border border-slate-300 rounded-lg text-xs font-bold bg-white">
               <option value="ALL" ${shipmentRmaFilter === 'ALL' ? 'selected' : ''}>جميع حالات المرتجع (RMA)</option>
               ${RMA_STATUSES.map(rm => `<option value="${rm}" ${shipmentRmaFilter === rm ? 'selected' : ''}>${rm}</option>`).join('')}
             </select>
 
             ${(shipmentStatusFilter !== 'ALL' || shipmentClassFilter !== 'ALL' || shipmentDeliveryFilter !== 'ALL' || shipmentRmaFilter !== 'ALL' || shipmentSearchQuery) ? `
               <button type="button" onclick="shipmentSearchQuery=''; shipmentStatusFilter='ALL'; shipmentClassFilter='ALL'; shipmentDeliveryFilter='ALL'; shipmentRmaFilter='ALL'; render();"
-                class="px-3 py-1.5 rounded-xl bg-rose-50 text-[#B91C1C] text-xs font-bold">
+                class="px-3 py-1.5 rounded-lg bg-rose-50 text-[#B91C1C] text-xs font-bold">
                 إعادة ضبط الفلاتر
               </button>
             ` : ''}
@@ -3494,7 +3922,7 @@
 
     function renderShipmentsList(list) {
       if (!list.length) {
-        return `<div class="card-surface rounded-2xl p-8 text-center text-sm text-slate-500 font-semibold">لا توجد سجلات شحن أو تسليم مطابقة.</div>`;
+        return `<div class="card-surface p-8 text-center text-sm text-slate-500 font-semibold">لا توجد سجلات شحن أو تسليم مطابقة.</div>`;
       }
       return `
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -3503,22 +3931,26 @@
             const mach = getMachine(s.machineId);
             const isCompleted = s.status === 'وصلت للعميل' || s.status === 'تم التسليم باليد';
             return `
-              <div class="card-surface rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-3">
+              <div class="card-surface p-4 sm:p-5 flex flex-col justify-between gap-3">
                 <div class="space-y-2">
                   <div class="flex flex-wrap items-center justify-between gap-2">
-                    <span class="font-mono text-xs font-extrabold px-2.5 py-0.5 rounded-lg bg-slate-100 text-slate-800">${escapeHtml(s.id)}</span>
+                    <span class="font-mono text-xs font-bold px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-800 border border-slate-200 tabular-nums">${escapeHtml(s.id)}</span>
                     ${getShipmentStatusBadge(s.status)}
                   </div>
-                  <h3 class="text-sm sm:text-base font-extrabold text-[#0F172A]">${escapeHtml(s.partName)} <span class="text-[#1D4ED8]">(×${escapeHtml(s.qty)})</span></h3>
+                  <h3 class="text-sm sm:text-base font-extrabold text-[#0F172A]">${escapeHtml(s.partName)} <span class="font-mono text-slate-600 tabular-nums">(×${escapeHtml(s.qty)})</span></h3>
                   <div class="flex flex-wrap items-center gap-1.5">
                     ${getPartClassBadge(s.classification)}
                     ${getDeliveryBadge(s.deliveryMethod)}
                     ${getRmaBadge(s.rmaStatus)}
                   </div>
-                  <div class="text-xs text-slate-600 space-y-0.5 pt-1">
-                    <div>الشركة: <strong>${cust ? escapeHtml(cust.name) : '-'}</strong> ${mach ? `• المكنة: <button type="button" onclick="openMachineDossier('${mach.id}')" class="font-mono font-extrabold text-[#1D4ED8] hover:underline">[${escapeHtml(mach.serialNumber)}]</button>` : ''} ${s.recipientName ? `• المستلم: <strong>${escapeHtml(s.recipientName)}</strong>` : ''}</div>
+                  <div class="text-xs text-slate-600 space-y-1 pt-1">
+                    <div class="flex flex-wrap items-center gap-1.5">
+                      <span>المنشأة: <strong class="text-slate-800">${cust ? escapeHtml(cust.name) : '-'}</strong></span>
+                      ${mach ? `• <button type="button" onclick="openMachineDossier('${mach.id}')" class="code-badge !text-[10.5px] !px-2 !py-0 hover:bg-slate-700">${escapeHtml(mach.serialNumber)}</button>` : ''}
+                      ${s.recipientName ? `• المستلم: <strong>${escapeHtml(s.recipientName)}</strong>` : ''}
+                    </div>
                     ${s.faultReason ? `<div>سبب الطلب / العطل: <strong>${escapeHtml(s.faultReason)}</strong></div>` : ''}
-                    <div>المسؤول: <strong>${escapeHtml(s.technician || '-')}</strong> • التاريخ: <span class="font-mono">${escapeHtml(s.dispatchDate || '-')}</span></div>
+                    <div>المسؤول: <strong>${escapeHtml(s.technician || '-')}</strong> • التاريخ: <span class="font-mono tabular-nums">${escapeHtml(s.dispatchDate || '-')}</span></div>
                     <div>الجهة/الوسيلة: ${escapeHtml(s.carrier || '-')} ${s.trackingNumber ? `• مرجع: <span class="font-mono">${escapeHtml(s.trackingNumber)}</span>` : ''}</div>
                   </div>
                   ${s.notes ? `<p class="text-xs text-slate-500">${escapeHtml(s.notes)}</p>` : ''}
@@ -3528,15 +3960,15 @@
                 <div class="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
                   <div class="flex items-center gap-1.5">
                     ${canUpdateMaintenanceOrParts() ? `
-                      <button type="button" onclick="printClientDocument('shipment', '${s.id}')" class="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">
+                      <button type="button" onclick="printClientDocument('shipment', '${s.id}')" class="px-2.5 py-1.5 rounded-lg btn-outline-exec text-xs font-bold">
                         طباعة إيصال
                       </button>
-                      <button type="button" onclick="openEditShipmentModal('${s.id}')" class="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">
+                      <button type="button" onclick="openEditShipmentModal('${s.id}')" class="px-2.5 py-1.5 rounded-lg btn-outline-exec text-xs font-bold">
                         تعديل
                       </button>
                     ` : ''}
                     ${canDeleteRecords() ? `
-                      <button type="button" onclick="confirmDeleteShipment('${s.id}')" class="px-2.5 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-[#B91C1C] text-xs font-bold">
+                      <button type="button" onclick="confirmDeleteShipment('${s.id}')" class="px-2.5 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-[#B91C1C] text-xs font-bold">
                         حذف
                       </button>
                     ` : ''}
@@ -3544,12 +3976,12 @@
 
                   <div class="flex flex-wrap items-center gap-2">
                     ${s.rmaStatus === 'بانتظار إرجاعها من العميل' && canUpdateMaintenanceOrParts() ? `
-                      <button type="button" onclick="confirmRmaReceived('${s.id}')" class="px-3 py-1.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold min-h-[34px]">
+                      <button type="button" onclick="confirmRmaReceived('${s.id}')" class="px-3 py-1.5 rounded-lg btn-outline-exec text-xs font-bold min-h-[34px]">
                         تأكيد استلام التالفة
                       </button>
                     ` : ''}
                     ${!isCompleted && canUpdateMaintenanceOrParts() ? `
-                      <button type="button" onclick="advanceShipmentStatus('${s.id}')" class="px-3 py-1.5 rounded-xl bg-[#1D4ED8] hover:bg-blue-800 text-white text-xs font-bold min-h-[34px]">
+                      <button type="button" onclick="advanceShipmentStatus('${s.id}')" class="px-3 py-1.5 rounded-lg bg-[#0F172A] hover:bg-slate-800 text-white text-xs font-bold min-h-[34px]">
                         المرحلة التالية
                       </button>
                     ` : ''}
@@ -3582,258 +4014,272 @@
       const mStandaloneShipments = mShipments.filter(s => !isShipmentLinkedToTicket(s));
       const mPendingReports = state.tempReports.filter(r => r.machineId === m.id && r.status === 'pending');
 
-      // Calculate total parts replaced on this machine (tickets + standalone shipments)
       let totalPartsCount = 0;
-      let warrantyPartsCount = 0;
-      let paidPartsCount = 0;
-      mTickets.forEach(t => {
-        (t.partsUsed || []).forEach(p => {
-          const q = parsePartNumericQty(p.qty);
-          totalPartsCount += q;
-          if (p.classification === 'ضمن الكفالة') warrantyPartsCount += q;
-          else paidPartsCount += q;
-        });
-      });
-      mStandaloneShipments.forEach(s => {
-        const q = parsePartNumericQty(s.qty);
-        totalPartsCount += q;
-        if (s.classification === 'ضمن الكفالة') warrantyPartsCount += q;
-        else paidPartsCount += q;
-      });
-      const pendingRmaOnMachine = mShipments.filter(s => s.rmaStatus === 'بانتظار إرجاعها من العميل').length;
+      mTickets.forEach(t => (t.partsUsed || []).forEach(p => { totalPartsCount += parsePartNumericQty(p.qty); }));
+      mStandaloneShipments.forEach(s => { totalPartsCount += parsePartNumericQty(s.qty); });
 
-      // Build unified chronological timeline since delivery (newest to oldest, with delivery & commissioning anchored clearly)
-      const timelineEvents = [];
-
-      if (m.deliveryDate) {
-        timelineEvents.push({
-          date: m.deliveryDate,
-          sortOrder: 1,
-          type: 'delivery',
-          badge: 'تسليم المكنة',
-          badgeClass: 'bg-slate-900 text-white',
-          title: `تسليم المكنة للموقع (${m.deliveryCondition || 'سليمة ومكتملة عند التسليم'})`,
-          subtitle: `الشركة: ${cust ? cust.name : '-'} • رمز المكنة: ${m.serialNumber}`,
-          details: m.notes || 'تم تسجيل تسليم الماكينة في ملف العميل.'
-        });
-      }
-
-      if (m.commissioningDate) {
-        timelineEvents.push({
-          date: m.commissioningDate,
-          sortOrder: 2,
-          type: 'commissioning',
-          badge: 'تشغيل وبداية الكفالة',
-          badgeClass: 'bg-indigo-600 text-white',
-          title: 'التشغيل الميداني الفعلي وتفعيل الكفالة السنوية (365 يوماً)',
-          subtitle: m.commissioningEngineer ? `إشراف: ${m.commissioningEngineer}` : 'تم التشغيل وتفعيل الكفالة',
-          details: m.notes || ''
-        });
-      }
-
-      (m.statusHistory || []).forEach(sh => {
-        timelineEvents.push({
-          date: (sh.date || '').slice(0, 10),
-          sortOrder: 3,
-          type: 'status',
-          badge: 'تحديث حالة المكنة',
-          badgeClass: 'bg-sky-100 text-sky-900 border border-sky-300',
-          title: `الحالة التشغيلية: ${sh.status}`,
-          subtitle: `بواسطة: ${sh.by || '-'}`,
-          details: sh.note || ''
-        });
-      });
-
-      mTickets.forEach(t => {
-        const partsSummary = (t.partsUsed || []).map(p => `${p.name} (×${p.qty}) [${p.classification}]`).join(' ، ');
-        timelineEvents.push({
-          date: t.date || '',
-          sortOrder: 4,
-          type: 'ticket',
-          id: t.id,
-          badge: `صيانة (${t.status})`,
-          badgeClass: t.status === 'مغلقة' ? 'bg-emerald-100 text-[#15803D] border border-emerald-300' : 'bg-rose-100 text-[#B91C1C] border border-rose-300',
-          title: `سبب العطل: ${t.callReason}`,
-          subtitle: `المنفذ: ${t.technician || '-'} • المستلم: ${t.recipientName || '-'} • المدة: ${formatDuration(t.durationValue, t.durationUnit)} • ${t.warrantyStatus || ''} ${t.withTransport ? `• مواصلات: ${t.withTransport}` : ''}`,
-          details: `الصيانة المنفذة: ${t.solutionApplied || '-'}${partsSummary ? `\nالقطع المستبدلة: ${partsSummary}` : ''}`
-        });
-      });
-
-      mStandaloneShipments.forEach(s => {
-        timelineEvents.push({
-          date: s.dispatchDate || '',
-          sortOrder: 5,
-          type: 'shipment',
-          id: s.id,
-          badge: s.deliveryMethod === 'تسليم باليد' ? 'تسليم قطعة باليد' : 'شحن قطعة غيار',
-          badgeClass: 'bg-purple-100 text-purple-900 border border-purple-300',
-          title: `${s.partName} (العدد: ${s.qty}) — ${s.classification || ''}`,
-          subtitle: `المستلم: ${s.recipientName || '-'} • المسؤول: ${s.technician || '-'} • الحالة: ${s.status} • المرتجع: ${s.rmaStatus || 'لا تتطلب إرجاع'}`,
-          details: [s.faultReason ? `سبب الطلب/العطل: ${s.faultReason}` : '', s.notes || ''].filter(Boolean).join(' • ')
-        });
-      });
-
+      const logRows = [];
       mPendingReports.forEach(r => {
-        timelineEvents.push({
+        logRows.push({
           date: r.date || '',
-          sortOrder: 6,
+          order: 6,
           type: 'temp',
           id: r.id,
-          badge: 'تقرير فني قيد المراجعة',
-          badgeClass: 'bg-amber-100 text-[#B45309] border border-amber-300',
-          title: `بلاغ ميداني مؤقت: ${r.callReason}`,
-          subtitle: `الفني: ${r.technicianName || '-'} • المستلم: ${r.recipientName || '-'} • المدة: ${formatDuration(r.durationValue, r.durationUnit)}`,
-          details: r.solutionApplied || ''
+          eventLabel: 'تقرير هندسي قيد الاعتماد',
+          engineer: r.technicianName || '-',
+          pill: 'بانتظار المراجعة',
+          pillClass: 'bg-amber-50 text-[#B45309] border-amber-200',
+          parts: (r.parts || []).map(p => `${p.name} (×${p.qty})`).join(' + ') || '—',
+          notes: `${r.callReason} — ${r.solutionApplied || ''}`
         });
       });
 
-      // Sort chronologically from oldest (Delivery) to newest OR newest first?
-      // Let's provide chronological order from Delivery -> Latest (or clearly ordered by date ascending so "منذ التسليم" reads like a true machine biography, or descending? Wait: "يوضح حالة الماكينة منذ التسليم" reads naturally from Delivery at top or Latest with clear dates! Actually sorting oldest -> newest shows Delivery #1 -> Commissioning #2 -> Visit #3 -> Visit #4! Let's sort ascending from Delivery Day 1 down to the latest event, or let's check: in long lists, having Delivery Milestone cards at top AND timeline newest-first or oldest-first? Oldest-to-newest makes "منذ التسليم" 1 -> 2 -> 3 crystal clear, OR let's sort newest-first? Wait: if a machine has 30 maintenances, technicians want to see recent faults quickly while also seeing Delivery & Commissioning! Having the 4 Milestone Cards right at the top (Delivery + Commissioning + Warranty + Totals) AND sorting the Timeline newest-to-oldest (with Delivery & Commissioning always shown in the timeline too) gives instant access to BOTH!).
-      timelineEvents.sort((a, b) => (b.date || '').localeCompare(a.date || '') || (b.sortOrder - a.sortOrder));
+      mTickets.forEach(t => {
+        logRows.push({
+          date: t.date || '',
+          order: 5,
+          type: 'ticket',
+          id: t.id,
+          eventLabel: t.callReason || 'صيانة هندسية',
+          engineer: t.technician || '-',
+          pill: t.warrantyStatus || (t.status === 'مغلقة' ? 'مكتملة' : t.status),
+          pillClass: t.status === 'مغلقة' ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : 'bg-rose-50 text-[#B91C1C] border-rose-200',
+          parts: (t.partsUsed || []).map(p => `${p.name} (×${p.qty})`).join(' + ') || 'معايرة / فحص بدون قطع',
+          notes: t.solutionApplied || '—'
+        });
+      });
+
+      mStandaloneShipments.forEach(s => {
+        logRows.push({
+          date: s.dispatchDate || '',
+          order: 4,
+          type: 'shipment',
+          id: s.id,
+          eventLabel: s.deliveryMethod === 'تسليم باليد' ? 'تسليم قطعة غيار باليد' : 'شحن قطعة غيار',
+          engineer: s.technician || '-',
+          pill: s.classification || 'قطع غيار',
+          pillClass: s.classification === 'ضمن الكفالة' ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : 'bg-slate-100 text-slate-700 border-slate-200',
+          parts: `${s.partName} (×${s.qty})`,
+          notes: [s.faultReason, s.notes].filter(Boolean).join(' • ') || s.status
+        });
+      });
+
+      (m.statusHistory || []).forEach(sh => {
+        logRows.push({
+          date: (sh.date || '').slice(0, 10),
+          order: 3,
+          type: 'status',
+          id: '',
+          eventLabel: `تحديث حالة: ${sh.status}`,
+          engineer: sh.by || '-',
+          pill: 'تحديث حالة',
+          pillClass: 'bg-slate-100 text-slate-700 border-slate-200',
+          parts: '—',
+          notes: sh.note || 'تحديث الحالة التشغيلية للمكنة'
+        });
+      });
+
+      if (m.commissioningDate) {
+        logRows.push({
+          date: m.commissioningDate,
+          order: 2,
+          type: 'commissioning',
+          id: '',
+          eventLabel: 'تدشين وتشغيل أولي بالموقع',
+          engineer: m.commissioningEngineer || 'كادر دلتا الهندسي',
+          pill: 'تشغيل واعتماد',
+          pillClass: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+          parts: 'معايرة وضبط أولي',
+          notes: 'بدء التشغيل الفعلي وتفعيل الكفالة السنوية (365 يوماً)'
+        });
+      }
+
+      if (m.deliveryDate) {
+        logRows.push({
+          date: m.deliveryDate,
+          order: 1,
+          type: 'delivery',
+          id: '',
+          eventLabel: 'التسليم والتوريد للمنشأة',
+          engineer: 'قسم التسليم — دلتا',
+          pill: 'توريد رسمي',
+          pillClass: 'bg-slate-100 text-slate-700 border-slate-200',
+          parts: m.deliveryCondition || 'سليمة ومكتملة عند التسليم',
+          notes: m.notes || 'تأكيد استلام المكنة في موقع المنشأة'
+        });
+      }
+
+      logRows.sort((a, b) => (b.date || '').localeCompare(a.date || '') || (b.order - a.order));
 
       return `
-        ${renderMachineCodeLookupBar()}
-
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <div class="flex flex-wrap items-center gap-2 text-xs sm:text-sm font-bold">
-            <button type="button" onclick="navigate('customers', {customerId: '${cust ? cust.id : ''}', customerTab: 'machines'})" class="px-3 py-1.5 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-slate-700">
-              ← ${cust ? escapeHtml(cust.name) : 'العملاء والماكينات'}
-            </button>
-            <span class="text-slate-400">/</span>
-            <span class="font-mono px-2.5 py-0.5 rounded-lg bg-[#041022] text-white font-extrabold">${escapeHtml(m.serialNumber)}</span>
-            <span class="text-[#0F172A] font-extrabold">${escapeHtml(m.model)}</span>
-          </div>
-
-          <div class="flex flex-wrap items-center gap-2">
-            <button type="button" onclick="printMachineDossier('${m.id}')" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold flex items-center gap-1.5">
-              <i data-lucide="printer" class="w-3.5 h-3.5"></i>
-              <span>طباعة سجل المكنة</span>
-            </button>
-            ${currentUserRole === 'technician' ? `
-              <button type="button" onclick="openTempReportModal(null, {customerId: '${m.customerId}', machineId: '${m.id}'})" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold">
-                + تقرير صيانة مؤقت للمكنة
-              </button>
-            ` : ''}
-            ${canUpdateMaintenanceOrParts() ? `
-              <button type="button" onclick="openQuickMachineStatusModal('${m.id}')" class="px-3 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-[#92400E] border border-amber-300 text-xs font-extrabold">
-                تحديث حالة المكنة
-              </button>
-              <button type="button" onclick="openNewTicketModal('${m.customerId}', '${m.id}')" class="px-3.5 py-2 rounded-xl bg-[#DC2626] hover:bg-[#B91C1C] text-white text-xs font-extrabold">
-                + تسجيل صيانة للمكنة
-              </button>
-              <button type="button" onclick="openNewShipmentModal('شحن خارجي', '${m.customerId}', '${m.id}')" class="px-3 py-2 rounded-xl bg-[#1D4ED8] hover:bg-blue-800 text-white text-xs font-extrabold">
-                + صرف / شحن قطعة
-              </button>
-            ` : ''}
-            ${canEditCustomers() ? `
-              <button type="button" onclick="openEditMachineModal('${m.id}')" class="px-3 py-2 rounded-xl bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 text-xs font-bold">
-                تعديل البيانات
-              </button>
-            ` : ''}
-          </div>
+          <button type="button" onclick="navigate('customers', {customerId: '${cust ? cust.id : ''}', customerTab: 'machines'})"
+            class="px-3 py-1.5 rounded-lg btn-outline-exec text-xs font-bold inline-flex items-center gap-1.5">
+            <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+            <span>${cust ? escapeHtml(cust.name) : 'العملاء والماكينات'}</span>
+          </button>
+          <span class="text-xs text-slate-400 font-mono">ملف الاعتمادية الهندسي • ${escapeHtml(m.serialNumber)}</span>
         </div>
 
-        <!-- Machine Header Identity Card -->
-        <div class="card-surface rounded-2xl p-5 space-y-3 border-r-4 border-r-[#DC2626]">
+        <!-- Executive Machine Identity Header Card -->
+        <div class="card-surface p-5 space-y-4">
           ${rec ? `
-            <div class="p-3 rounded-xl bg-rose-50 border border-rose-200 text-[#B91C1C] text-xs font-extrabold">
-              تنبيه فني: سُجّل عطل متكرر على هذه المكنة (${rec.count} بلاغات خلال آخر 30 يوماً)${rec.repeatedPart ? ` — تكرار استبدال: ${escapeHtml(rec.repeatedPart)}` : ''}. يُرجى فحص المسبب الجذري.
+            <div class="p-3 rounded-xl bg-rose-50/90 border border-rose-200 text-[#B91C1C] text-xs font-bold flex items-center gap-2">
+              <i data-lucide="alert-triangle" class="w-4 h-4 shrink-0"></i>
+              <span>تنبيه هندسي: سُجّل عطل متكرر على هذه المكنة (${rec.count} بلاغات خلال آخر 30 يوماً)${rec.repeatedPart ? ` — تكرار استبدال: ${escapeHtml(rec.repeatedPart)}` : ''}.</span>
             </div>
           ` : ''}
 
-          <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
-            <div class="space-y-1.5">
+          <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-4">
+            <div class="space-y-2">
+              <div class="flex flex-wrap items-center gap-2.5">
+                <span class="code-badge !text-sm !px-3 !py-1">${escapeHtml(m.serialNumber)}</span>
+                <h1 class="text-lg sm:text-xl font-extrabold text-[#0F172A]">${escapeHtml(m.model)} ${cust ? `— ${escapeHtml(cust.name)}` : ''}</h1>
+              </div>
               <div class="flex flex-wrap items-center gap-2">
-                <span class="px-3 py-1 rounded-xl bg-[#041022] text-white font-mono text-sm font-extrabold">رقم المكنة: ${escapeHtml(m.serialNumber)}</span>
-                <span class="px-3 py-1 rounded-xl text-xs font-extrabold border ${op.badgeClass}">الحالة الحالية: ${escapeHtml(op.label)}</span>
-                <span class="px-3 py-1 rounded-xl text-xs font-extrabold border ${w.badgeClass}">${escapeHtml(w.label)}</span>
+                <span class="px-2.5 py-0.5 rounded-md text-xs font-bold border ${op.badgeClass}">${escapeHtml(op.label)}</span>
+                <span class="px-2.5 py-0.5 rounded-md text-xs font-bold border ${w.badgeClass}">${escapeHtml(w.label)}</span>
               </div>
-              <h1 class="text-lg sm:text-2xl font-extrabold text-[#0F172A] pt-1">${escapeHtml(m.model)}</h1>
-              <div class="flex flex-wrap items-center gap-2 text-xs text-slate-600">
-                <span>الشركة المالكة: <strong class="text-[#0F172A]">${cust ? escapeHtml(cust.name) : '-'}</strong></span>
-                <span>• المسؤول: <strong>${cust ? escapeHtml(cust.contactPerson || '-') : '-'}</strong></span>
-                <span>• الموقع: ${cust ? escapeHtml(cust.city || '-') : '-'}</span>
-                ${cust && cust.phone ? `
-                  <span>• الهاتف: <span class="font-mono font-bold">${escapeHtml(cust.phone)}</span></span>
-                  <a href="https://wa.me/${escapeHtml(cust.phone.replace(/[^0-9]/g, '').replace(/^0/, '963'))}" target="_blank" rel="noopener" class="px-2 py-0.5 rounded-lg bg-emerald-50 text-[#15803D] border border-emerald-200 font-bold">واتساب</a>
-                ` : ''}
-              </div>
-              ${m.notes ? `<p class="text-xs text-slate-600 bg-slate-50 px-3 py-2 rounded-xl border border-slate-200/70 mt-1"><strong>ملاحظات المكنة:</strong> ${escapeHtml(m.notes)}</p>` : ''}
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2 shrink-0">
+              ${currentUserRole === 'technician' ? `
+                <button type="button" onclick="openTempReportModal(null, {customerId: '${m.customerId}', machineId: '${m.id}'})" class="h-9 px-3.5 rounded-lg btn-crimson text-xs font-bold inline-flex items-center gap-1.5">
+                  <i data-lucide="plus" class="w-4 h-4"></i><span>تسجيل تقرير هندسي</span>
+                </button>
+              ` : ''}
+              ${canUpdateMaintenanceOrParts() ? `
+                <button type="button" onclick="openNewTicketModal('${m.customerId}', '${m.id}')" class="h-9 px-3.5 rounded-lg btn-crimson text-xs font-bold inline-flex items-center gap-1.5">
+                  <i data-lucide="plus" class="w-4 h-4"></i><span>تسجيل صيانة هندسية</span>
+                </button>
+                <button type="button" onclick="openNewShipmentModal('شحن خارجي', '${m.customerId}', '${m.id}')" class="h-9 px-3 rounded-lg btn-outline-exec text-xs font-bold inline-flex items-center gap-1.5">
+                  <i data-lucide="package" class="w-3.5 h-3.5"></i><span>صرف قطعة غيار</span>
+                </button>
+                <button type="button" onclick="openQuickMachineStatusModal('${m.id}')" class="h-9 px-3 rounded-lg btn-outline-exec text-xs font-bold">تحديث الحالة</button>
+              ` : ''}
+              <button type="button" onclick="printMachineDossier('${m.id}')" class="h-9 px-3 rounded-lg btn-outline-exec text-xs font-bold inline-flex items-center gap-1.5">
+                <i data-lucide="printer" class="w-3.5 h-3.5"></i><span>تصدير شهادة المكنة PDF</span>
+              </button>
+              ${canEditCustomers() ? `
+                <button type="button" onclick="openEditMachineModal('${m.id}')" class="h-9 px-2.5 rounded-lg btn-outline-exec text-xs font-bold" title="تعديل بيانات المكنة">
+                  <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+                </button>
+              ` : ''}
             </div>
           </div>
+
+          <div class="pt-3 border-t border-slate-100 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-slate-600">
+            <span class="inline-flex items-center gap-1.5"><i data-lucide="hash" class="w-3.5 h-3.5 text-slate-400"></i> الرقم/الرمز الهندسي: <strong class="font-mono text-[#0F172A]">${escapeHtml(m.serialNumber)}</strong></span>
+            <span class="inline-flex items-center gap-1.5"><i data-lucide="calendar" class="w-3.5 h-3.5 text-slate-400"></i> تاريخ التوريد: <strong class="font-mono text-[#0F172A] tabular-nums">${escapeHtml(m.deliveryDate || 'غير مسجل')}</strong></span>
+            <span class="inline-flex items-center gap-1.5"><i data-lucide="map-pin" class="w-3.5 h-3.5 text-slate-400"></i> الموقع: <strong class="text-[#0F172A]">${escapeHtml(cust?.city || '-')}</strong></span>
+            <span class="inline-flex items-center gap-1.5"><i data-lucide="user-check" class="w-3.5 h-3.5 text-slate-400"></i> المسؤول المعتمد: <strong class="text-[#0F172A]">${escapeHtml(cust?.contactPerson || '-')}</strong></span>
+            ${cust?.phone ? `<a href="https://wa.me/${escapeHtml(cust.phone.replace(/[^0-9]/g, '').replace(/^0/, '963'))}" target="_blank" rel="noopener" class="inline-flex items-center gap-1 text-emerald-700 font-bold hover:underline"><i data-lucide="message-circle" class="w-3.5 h-3.5"></i> ${escapeHtml(cust.phone)}</a>` : ''}
+          </div>
+          ${m.notes ? `<div class="text-xs text-slate-600 bg-[#F8FAFC] px-3.5 py-2.5 rounded-xl border border-slate-200/80"><strong>ملاحظات هندسية:</strong> ${escapeHtml(m.notes)}</div>` : ''}
         </div>
 
-        <!-- 4 Lifecycle Summary Cards Since Delivery -->
-        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
-          <div class="card-surface rounded-2xl p-4">
-            <div class="text-xs font-bold text-slate-500">1. التسليم للموقع</div>
-            <div class="text-base sm:text-lg font-extrabold font-mono text-[#0F172A] mt-1">${escapeHtml(m.deliveryDate || 'غير مسجل')}</div>
-            <div class="text-[11px] text-slate-500 mt-1">${escapeHtml(m.deliveryCondition || 'سليمة ومكتملة عند التسليم')}</div>
+        <!-- 4-Step Horizontal Engineering Lifecycle Stepper Since Delivery -->
+        <div class="card-surface p-5 space-y-3.5">
+          <div>
+            <h2 class="text-sm sm:text-base font-extrabold text-[#0F172A]">مسار حياة المكنة منذ التسليم</h2>
+            <p class="text-[11px] text-slate-500">تطور الحالة الفنية والاعتمادية منذ التوريد للمنشأة</p>
           </div>
 
-          <div class="card-surface rounded-2xl p-4">
-            <div class="text-xs font-bold text-slate-500">2. التشغيل والكفالة</div>
-            <div class="text-base sm:text-lg font-extrabold font-mono text-indigo-700 mt-1">${escapeHtml(m.commissioningDate || 'بانتظار التشغيل')}</div>
-            <div class="text-[11px] text-slate-500 mt-1">
-              ${!m.commissioningDate && canUpdateMaintenanceOrParts()
-                ? `<button type="button" onclick="openCommissionMachineModal('${m.id}')" class="text-indigo-700 font-extrabold underline">تفعيل التشغيل الآن</button>`
-                : escapeHtml(w.shortLabel)}
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <div class="p-3.5 rounded-xl bg-[#F8FAFC] border border-slate-200/90 flex items-start gap-3">
+              <span class="icon-box-40 !bg-white"><i data-lucide="truck" class="w-5 h-5 text-slate-700"></i></span>
+              <div class="min-w-0">
+                <div class="text-xs font-extrabold text-[#0F172A]">1. التسليم للمصنع</div>
+                <div class="font-mono text-xs font-bold text-slate-700 tabular-nums mt-0.5">${escapeHtml(m.deliveryDate || 'غير مسجل')}</div>
+                <div class="text-[11px] text-slate-500 truncate mt-0.5">${escapeHtml(m.deliveryCondition || 'تأكيد التوريد والفحص الأولي')}</div>
+              </div>
             </div>
-          </div>
 
-          <div class="card-surface rounded-2xl p-4">
-            <div class="text-xs font-bold text-slate-500">3. إجمالي الصيانات المسجلة</div>
-            <div class="text-2xl font-extrabold text-[#DC2626] mt-1">${mTickets.length}</div>
-            <div class="text-[11px] text-slate-500 mt-1">منها ${mTickets.filter(t => t.status !== 'مغلقة').length} مفتوحة/متابعة</div>
-          </div>
-
-          <div class="card-surface rounded-2xl p-4">
-            <div class="text-xs font-bold text-slate-500">4. القطع المستبدلة للمكنة</div>
-            <div class="text-2xl font-extrabold text-[#1D4ED8] mt-1">${Math.round(totalPartsCount * 100) / 100}</div>
-            <div class="text-[11px] text-slate-500 mt-1">كفالة: ${Math.round(warrantyPartsCount * 100) / 100} • خارج: ${Math.round(paidPartsCount * 100) / 100} ${pendingRmaOnMachine ? `• مرتجع معلق: ${pendingRmaOnMachine}` : ''}</div>
-          </div>
-        </div>
-
-        <!-- Unified Chronological Timeline Since Delivery -->
-        <div class="card-surface rounded-2xl p-5 space-y-4">
-          <div class="flex items-center justify-between border-b border-slate-100 pb-3">
-            <div>
-              <h2 class="text-base font-extrabold text-[#0F172A]">السجل الزمني الكامل لحالة المكنة منذ التسليم</h2>
-              <p class="text-xs text-slate-500">يوثّق مراحل التسليم والتشغيل وكافة الصيانات والقطع وتغييرات الحالة الخاصة بالمكنة (${escapeHtml(m.serialNumber)})</p>
-            </div>
-            <span class="px-2.5 py-1 rounded-xl bg-slate-100 text-slate-700 text-xs font-extrabold">${timelineEvents.length} محطة</span>
-          </div>
-
-          ${timelineEvents.length === 0 ? `
-            <p class="text-xs text-slate-400 py-6 text-center">لا توجد أحداث مسجلة على هذه المكنة بعد.</p>
-          ` : `
-            <div class="relative pr-5 border-r-2 border-slate-200 space-y-4">
-              ${timelineEvents.map(ev => `
-                <div class="relative p-3.5 rounded-2xl bg-slate-50 border border-slate-200/90 space-y-1.5">
-                  <span class="absolute -right-[27px] top-4 w-3.5 h-3.5 rounded-full bg-white border-4 ${
-                    ev.type === 'ticket' ? 'border-[#DC2626]' : (ev.type === 'delivery' ? 'border-[#041022]' : (ev.type === 'commissioning' ? 'border-indigo-600' : 'border-[#1D4ED8]'))
-                  }"></span>
-                  <div class="flex flex-wrap items-center justify-between gap-2">
-                    <div class="flex flex-wrap items-center gap-2">
-                      <span class="px-2.5 py-0.5 rounded-lg text-[11px] font-extrabold ${ev.badgeClass}">${escapeHtml(ev.badge)}</span>
-                      ${ev.id ? `<span class="font-mono text-xs font-bold text-slate-500">${escapeHtml(ev.id)}</span>` : ''}
-                    </div>
-                    <span class="font-mono text-xs font-extrabold text-slate-600">${escapeHtml(ev.date || '-')}</span>
-                  </div>
-                  <div class="text-xs sm:text-sm font-extrabold text-[#0F172A]">${escapeHtml(ev.title)}</div>
-                  <div class="text-[11px] text-slate-600">${escapeHtml(ev.subtitle)}</div>
-                  ${ev.details ? `<div class="text-xs text-slate-700 bg-white p-2.5 rounded-xl border border-slate-200/70 whitespace-pre-line">${escapeHtml(ev.details)}</div>` : ''}
-                  ${ev.type === 'ticket' && canUpdateMaintenanceOrParts() ? `
-                    <div class="pt-1 flex items-center gap-2">
-                      <button type="button" onclick="openEditTicketModal('${ev.id}')" class="text-[11px] font-extrabold text-[#1D4ED8] hover:underline">تعديل التذكرة</button>
-                      <span class="text-slate-300">•</span>
-                      <button type="button" onclick="printClientDocument('ticket', '${ev.id}')" class="text-[11px] font-bold text-slate-600 hover:underline">طباعة أمر العمل</button>
-                    </div>
-                  ` : ''}
+            <div class="p-3.5 rounded-xl bg-[#F8FAFC] border border-slate-200/90 flex items-start gap-3">
+              <span class="icon-box-40 !bg-white"><i data-lucide="wrench" class="w-5 h-5 text-slate-700"></i></span>
+              <div class="min-w-0">
+                <div class="text-xs font-extrabold text-[#0F172A]">2. التشغيل والاعتماد</div>
+                <div class="font-mono text-xs font-bold text-slate-700 tabular-nums mt-0.5">${escapeHtml(m.commissioningDate || 'بانتظار التدشين')}</div>
+                <div class="text-[11px] text-slate-500 truncate mt-0.5">
+                  ${!m.commissioningDate && canUpdateMaintenanceOrParts()
+                    ? `<button type="button" onclick="openCommissionMachineModal('${m.id}')" class="text-[#C81E1E] font-bold hover:underline">تفعيل التشغيل الآن</button>`
+                    : escapeHtml(m.commissioningEngineer ? `إشراف: ${m.commissioningEngineer}` : 'معايرة وبدء التشغيل')}
                 </div>
-              `).join('')}
+              </div>
             </div>
-          `}
+
+            <div class="p-3.5 rounded-xl bg-[#F8FAFC] border border-slate-200/90 flex items-start gap-3">
+              <span class="icon-box-40 !bg-white"><i data-lucide="shield-check" class="w-5 h-5 text-slate-700"></i></span>
+              <div class="min-w-0">
+                <div class="text-xs font-extrabold text-[#0F172A]">3. الكفالة السنوية</div>
+                <div class="text-xs font-bold text-slate-700 mt-0.5">${escapeHtml(w.shortLabel)}</div>
+                <div class="text-[11px] text-slate-500 truncate mt-0.5">${w.remainingDays !== null && w.remainingDays > 0 ? `سارية — متبقي ${w.remainingDays} يوماً` : 'تغطية 365 يوماً من التشغيل'}</div>
+              </div>
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-[#F8FAFC] border border-slate-200/90 flex items-start gap-3">
+              <span class="icon-box-40 !bg-white"><i data-lucide="activity" class="w-5 h-5 text-slate-700"></i></span>
+              <div class="min-w-0">
+                <div class="text-xs font-extrabold text-[#0F172A]">4. الاعتمادية التشغيلية</div>
+                <div class="text-xs font-bold text-slate-700 tabular-nums mt-0.5">${mTickets.length} تدخل صيانة • ${Math.round(totalPartsCount * 100) / 100} قطعة</div>
+                <div class="text-[11px] text-slate-500 truncate mt-0.5">${mTickets.filter(t => t.status !== 'مغلقة').length === 0 ? 'جاهزية مستقرة' : 'توجد متابعة مفتوحة'}</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Unified Chronological Engineering Log Table Since Delivery -->
+        <div class="card-surface overflow-hidden">
+          <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between gap-2">
+            <div>
+              <h2 class="text-sm sm:text-base font-extrabold text-[#0F172A]">السجل الهندسي الكامل منذ التسليم</h2>
+              <p class="text-[11px] text-slate-500">التوثيق الزمني الشامل للتوريد والتدشين والزيارات الميدانية وقطع الغيار للمكنة (${escapeHtml(m.serialNumber)})</p>
+            </div>
+            <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 font-mono text-xs font-bold tabular-nums">${logRows.length} سجل</span>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-right text-xs border-collapse">
+              <thead>
+                <tr class="bg-[#F8FAFC] border-b border-slate-200/80 text-slate-500 font-bold">
+                  <th class="py-2.5 px-4">التاريخ</th>
+                  <th class="py-2.5 px-3">نوع الفعالية / الإجراء</th>
+                  <th class="py-2.5 px-3">المهندس المسؤول</th>
+                  <th class="py-2.5 px-3">التصنيف / الحالة</th>
+                  <th class="py-2.5 px-3">قطع الغيار والتفاصيل</th>
+                  <th class="py-2.5 px-3">البيان والنتيجة</th>
+                  <th class="py-2.5 px-4 text-left">الإجراء</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100">
+                ${logRows.length === 0 ? `
+                  <tr><td colspan="7" class="py-8 text-center text-slate-400">لا توجد أحداث مسجلة على هذه المكنة بعد.</td></tr>
+                ` : logRows.map(ev => `
+                  <tr class="hover:bg-slate-50/80 transition align-top">
+                    <td class="py-3 px-4 font-mono font-bold text-slate-700 tabular-nums whitespace-nowrap">${escapeHtml(ev.date || '-')}</td>
+                    <td class="py-3 px-3 font-extrabold text-[#0F172A]">
+                      <div>${escapeHtml(ev.eventLabel)}</div>
+                      ${ev.id ? `<div class="font-mono text-[10.5px] text-slate-400 mt-0.5">${escapeHtml(ev.id)}</div>` : ''}
+                    </td>
+                    <td class="py-3 px-3 font-semibold text-slate-700 whitespace-nowrap">${escapeHtml(ev.engineer)}</td>
+                    <td class="py-3 px-3 whitespace-nowrap"><span class="px-2 py-0.5 rounded-md text-[11px] font-bold border ${ev.pillClass}">${escapeHtml(ev.pill)}</span></td>
+                    <td class="py-3 px-3 text-slate-700 max-w-[200px]">${escapeHtml(ev.parts)}</td>
+                    <td class="py-3 px-3 text-slate-600 max-w-[260px] leading-relaxed">${escapeHtml(ev.notes)}</td>
+                    <td class="py-3 px-4 text-left whitespace-nowrap">
+                      ${ev.type === 'ticket' && canUpdateMaintenanceOrParts() ? `
+                        <div class="inline-flex items-center gap-1.5">
+                          <button type="button" onclick="openEditTicketModal('${ev.id}')" class="px-2.5 py-1 rounded-lg btn-outline-exec text-[11px] font-bold">تعديل</button>
+                          <button type="button" onclick="printClientDocument('ticket', '${ev.id}')" class="px-2 py-1 rounded-lg btn-outline-exec text-[11px] font-bold" title="طباعة أمر عمل"><i data-lucide="printer" class="w-3 h-3"></i></button>
+                        </div>
+                      ` : (ev.type === 'shipment' && canUpdateMaintenanceOrParts() ? `
+                        <button type="button" onclick="openEditShipmentModal('${ev.id}')" class="px-2.5 py-1 rounded-lg btn-outline-exec text-[11px] font-bold">تعديل</button>
+                      ` : `<span class="text-slate-300 font-mono">—</span>`)}
+                    </td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
         </div>
       `;
     }
@@ -3853,12 +4299,12 @@
             </select>
           </div>
           <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">ملاحظة توثّق في السجل الزمني للمكنة (اختياري)</label>
-            <textarea name="statusNote" rows="2" placeholder="مثال: تم استكمال النواقص وتشغيل الخط بنجاح / بانتظار وصول شاشة تحكم..." class="w-full px-3 py-2 border border-slate-300 rounded-xl text-xs"></textarea>
+            <label class="block text-xs font-bold text-slate-700 mb-1">ملاحظة هندسية توثّق في السجل الزمني للمكنة (اختياري)</label>
+            <textarea name="statusNote" rows="2" placeholder="مثال: تم استكمال المعايرة وتشغيل الخط بنجاح / بانتظار وصول شاشة تحكم..." class="w-full px-3 py-2 border border-slate-300 rounded-xl text-xs"></textarea>
           </div>
           <div class="flex justify-end gap-2 pt-2">
             <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">إلغاء</button>
-            <button type="submit" class="px-5 py-2 rounded-xl bg-[#1D4ED8] hover:bg-blue-800 text-white text-xs font-bold">حفظ وتوثيق الحالة</button>
+            <button type="submit" class="px-5 py-2 rounded-xl btn-crimson text-xs font-bold">حفظ وتوثيق الحالة</button>
           </div>
         </form>
       `);
@@ -3959,12 +4405,12 @@
         <html lang="ar" dir="rtl">
         <head>
           <meta charset="UTF-8" />
-          <title>ملف المكنة ${escapeHtml(m.serialNumber)} - شركة دلتا</title>
+          <title>شهادة وسجل المكنة ${escapeHtml(m.serialNumber)} - شركة دلتا</title>
           <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
           <style>
             body { font-family: 'Cairo', sans-serif; color: #0f172a; padding: 24px; max-width: 920px; margin: auto; }
-            .header { display: flex; justify-content: space-between; align-items: center; border-bottom: 3px solid #041022; padding-bottom: 12px; margin-bottom: 16px; }
-            .doc-title { text-align: center; font-size: 17px; font-weight: 800; background: #f1f5f9; border: 1px solid #cbd5e1; padding: 8px; border-radius: 10px; margin-bottom: 16px; }
+            .header { display: flex; justify-content: space-between; align-items: center; border-bottom: 3px solid #050D1A; padding-bottom: 12px; margin-bottom: 16px; }
+            .doc-title { text-align: center; font-size: 17px; font-weight: 800; background: #f8fafc; border: 1px solid #cbd5e1; padding: 8px; border-radius: 10px; margin-bottom: 16px; }
             .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; font-size: 12.5px; }
             .box { border: 1px solid #cbd5e1; border-radius: 10px; padding: 10px 12px; line-height: 1.7; }
             table { width: 100%; border-collapse: collapse; font-size: 12px; margin-bottom: 16px; }
@@ -3975,14 +4421,14 @@
         </head>
         <body>
           <div class="no-print" style="margin-bottom:14px;text-align:left;">
-            <button onclick="window.print()" style="padding:8px 18px;background:#041022;color:#fff;border:none;border-radius:8px;font-family:Cairo;font-weight:bold;cursor:pointer;">طباعة / حفظ PDF</button>
+            <button onclick="window.print()" style="padding:8px 18px;background:#050D1A;color:#fff;border:none;border-radius:8px;font-family:Cairo;font-weight:bold;cursor:pointer;">طباعة / حفظ PDF</button>
           </div>
           <div class="header">
             <div style="display:flex;align-items:center;gap:12px;">
               <img src="${window.DELTA_LOGO_URI}" alt="Delta" style="width:66px;height:66px;border-radius:12px;object-fit:cover;border:1px solid #1e293b;" />
               <div>
-                <div style="font-size:20px;font-weight:800;color:#041022;">شركة دلتا للهندسة الميكانيكية</div>
-                <div style="font-size:12px;color:#475569;">السجل التاريخي لحالة الماكينة منذ التسليم</div>
+                <div style="font-size:20px;font-weight:800;color:#050D1A;">شركة دلتا للهندسة الميكانيكية</div>
+                <div style="font-size:12px;color:#475569;">السجل الهندسي المعتمد لحالة الماكينة منذ التسليم</div>
               </div>
             </div>
             <div style="text-align:left;font-size:12px;">
@@ -3991,11 +4437,11 @@
             </div>
           </div>
 
-          <div class="doc-title">بطاقة حياة المكنة (${escapeHtml(m.serialNumber)}) — ${escapeHtml(m.model)}</div>
+          <div class="doc-title">شهادة حياة المكنة (${escapeHtml(m.serialNumber)}) — ${escapeHtml(m.model)}</div>
 
           <div class="grid">
             <div class="box">
-              <div><strong>الشركة / العميل:</strong> ${escapeHtml(cust?.name || '-')}</div>
+              <div><strong>المنشأة / العميل:</strong> ${escapeHtml(cust?.name || '-')}</div>
               <div><strong>المسؤول:</strong> ${escapeHtml(cust?.contactPerson || '-')} • <strong>الهاتف:</strong> ${escapeHtml(cust?.phone || '-')}</div>
               <div><strong>الموقع:</strong> ${escapeHtml(cust?.city || '-')}</div>
             </div>
@@ -4006,7 +4452,7 @@
             </div>
           </div>
 
-          <h3 style="font-size:14px;margin:10px 0 8px;">سجل الصيانات المنفذة منذ التسليم (${mTickets.length})</h3>
+          <h3 style="font-size:14px;margin:10px 0 8px;">سجل الصيانات الهندسية المنفذة منذ التسليم (${mTickets.length})</h3>
           <table>
             <thead>
               <tr>
@@ -4017,7 +4463,7 @@
                 <th>القطع المستبدلة</th>
                 <th>المدة</th>
                 <th>المستلم</th>
-                <th>المنفذ</th>
+                <th>المهندس المنفذ</th>
                 <th>الكفالة</th>
               </tr>
             </thead>
@@ -4043,7 +4489,7 @@
       else if (activeRoute === 'tickets') container.innerHTML = renderTicketsView();
       else if (activeRoute === 'shipments') container.innerHTML = renderShipmentsView();
       else container.innerHTML = renderDashboard();
-      if (window.lucide) window.lucide.createIcons();
+      refreshLucideIcons();
     }
 
     // =========================================================================
@@ -4053,7 +4499,7 @@
       document.getElementById('modalTitle').textContent = title;
       document.getElementById('modalBody').innerHTML = htmlContent;
       document.getElementById('modalBackdrop').classList.remove('hidden');
-      if (window.lucide) window.lucide.createIcons();
+      refreshLucideIcons();
     }
 
     function closeModal() {
@@ -6005,8 +6451,8 @@
           short_name: 'Delta ERP',
           start_url: location.href,
           display: 'standalone',
-          background_color: '#041022',
-          theme_color: '#041022',
+          background_color: '#050D1A',
+          theme_color: '#050D1A',
           icons: [{ src: iconUrl, sizes: '512x512', type: 'image/jpeg' }]
         };
         const manifestLink = document.createElement('link');
@@ -6040,7 +6486,7 @@
               if (txt) txt.textContent = 'وضع العمل المحلي الفوري';
             }
           }
-          if (window.lucide) window.lucide.createIcons();
+          refreshLucideIcons();
         };
         window.addEventListener('online', () => {
           updateNetworkIndicator();
@@ -6424,7 +6870,7 @@
       }
     }, 30000);
 
-    if (window.lucide) window.lucide.createIcons();
+    refreshLucideIcons();
 
     // Boot
     loadState();
