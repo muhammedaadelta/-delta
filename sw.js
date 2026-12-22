@@ -1,12 +1,12 @@
 // Delta Technical Support ERP - Offline-First Service Worker (v4)
-const CACHE_NAME = 'delta-erp-offline-cache-v4';
+const CACHE_NAME = 'delta-erp-offline-cache-v5';
 const PRECACHE_ASSETS = [
   './',
   './index.html',
   'https://cdn.tailwindcss.com',
   'https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js',
   'https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js',
-  'https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap'
+  'https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap'
 ];
 
 self.addEventListener('install', (event) => {
