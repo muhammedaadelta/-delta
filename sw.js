@@ -1,5 +1,5 @@
 // Delta Technical Support ERP - Offline-First Service Worker (v4)
-const CACHE_NAME = 'delta-erp-offline-cache-v5';
+const CACHE_NAME = 'delta-erp-offline-cache-v6';
 const PRECACHE_ASSETS = [
   './',
   './index.html',
