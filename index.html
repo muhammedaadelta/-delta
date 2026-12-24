@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#050D1A" />
-  <title>منظومة دلتا الهندسية | إدارة الدعم الفني والصيانة</title>
+  <title>منظومة دلتا الفنية | إدارة الدعم الفني والصيانة</title>
   <link id="deltaFavicon" rel="icon" type="image/jpeg" href="" />
   <link id="deltaTouchIcon" rel="apple-touch-icon" href="" />
   <script>
@@ -149,8 +149,8 @@
       <img src="" data-delta-logo="1" alt="Delta Mechanical Engineering" class="w-40 h-40 sm:w-48 sm:h-48 mx-auto rounded-2xl object-cover border border-slate-700/50" />
     </div>
     <span class="px-3.5 py-1 rounded-full bg-white/[0.06] border border-white/10 text-slate-200 text-[11px] font-bold tracking-wide mb-3">DELTA MECHANICAL ENGINEERING • ERP</span>
-    <h1 class="text-xl sm:text-3xl font-extrabold tracking-tight mb-2 leading-snug text-white">منظومة دلتا الهندسية — إدارة الدعم الفني والصيانة</h1>
-    <p class="text-slate-400 text-xs sm:text-sm font-medium">سجل حياة الماكينات • التقارير الهندسية المعتمدة • الاعتمادية وقطع الغيار</p>
+    <h1 class="text-xl sm:text-3xl font-extrabold tracking-tight mb-2 leading-snug text-white">منظومة دلتا الفنية — إدارة الدعم الفني والصيانة</h1>
+    <p class="text-slate-400 text-xs sm:text-sm font-medium">سجل حياة الماكينات • التقارير الفنية المعتمدة • الاعتمادية وقطع الغيار</p>
   </div>
 
   <script>document.querySelectorAll('img[data-delta-logo]').forEach(el => { el.src = window.DELTA_LOGO_URI; });</script>
@@ -162,22 +162,22 @@
         <div class="mx-auto inline-flex p-2 rounded-2xl bg-[#050D1A] border border-slate-800 shadow-md">
           <img src="" data-delta-logo="1" alt="Delta Mechanical Engineering" class="w-24 h-24 rounded-xl object-cover" />
         </div>
-        <h2 class="text-xl font-extrabold text-[#0F172A] pt-1">بوابة الدخول الهندسية</h2>
+        <h2 class="text-xl font-extrabold text-[#0F172A] pt-1">بوابة الدخول الفنية</h2>
         <p class="text-xs text-slate-500 font-medium">منظومة الدعم الفني والاعتمادية • شركة دلتا للهندسة الميكانيكية</p>
       </div>
 
       <form onsubmit="handleLoginSubmit(event)" class="space-y-4">
         <div>
-          <label class="block text-xs font-bold text-slate-700 mb-1.5">المستوى الوظيفي والهندسي</label>
+          <label class="block text-xs font-bold text-slate-700 mb-1.5">المستوى الوظيفي والفني</label>
           <select id="loginRoleSelect" onchange="updateLoginFieldsVisibility()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-bold text-[#0F172A] focus:outline-none focus:border-slate-600">
-            <option value="technician">المستوى الأول: مهندس الصيانة الميدانية</option>
-            <option value="supervisor">المستوى الثاني: المشرف الهندسي</option>
+            <option value="technician">المستوى الأول: فني الصيانة الميدانية</option>
+            <option value="supervisor">المستوى الثاني: المشرف الفني</option>
             <option value="manager">المستوى الثالث: مدير الدعم الفني / المدير العام</option>
           </select>
         </div>
 
         <div id="loginUserNameWrapper">
-          <label class="block text-xs font-bold text-slate-700 mb-1.5">الاسم واللقب الهندسي (يُحفظ لتوثيق التقارير) *</label>
+          <label class="block text-xs font-bold text-slate-700 mb-1.5">الاسم الكامل (يُحفظ لتوثيق التقارير) *</label>
           <input type="text" id="loginUserNameInput" placeholder="مثال: م. سامر الحسن"
             class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold focus:outline-none focus:border-slate-600" />
         </div>
@@ -217,9 +217,8 @@
       <div class="p-4 pb-2">
         <div class="p-3.5 rounded-2xl bg-[#0B1628]/95 border border-slate-800/90 flex flex-col items-center text-center shadow-inner">
           <img src="" data-delta-logo="1" alt="Delta Mechanical Engineering" class="w-28 h-28 rounded-xl object-cover border border-slate-700/50 shadow-md" />
-          <div class="mt-2.5">
-            <div class="text-xs font-extrabold text-slate-100 tracking-wide">دلتا للهندسة الميكانيكية</div>
-            <div class="text-[10px] font-mono text-slate-400 tracking-wider mt-0.5">DELTA ENGINEERING ERP</div>
+          <div class="mt-2">
+            <div class="text-[10px] font-mono text-slate-400 tracking-wider">DELTA ENGINEERING ERP</div>
           </div>
         </div>
       </div>
@@ -302,7 +301,7 @@
               <span id="activeRoleBadge" class="text-[11.5px] font-bold text-slate-100 truncate">-</span>
             </div>
             <div class="flex items-center gap-0.5 shrink-0">
-              <button type="button" onclick="openChangeUserNameModal()" title="تعديل الاسم واللقب الهندسي" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition">
+              <button type="button" onclick="openChangeUserNameModal()" title="تعديل الاسم المسجل" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition">
                 <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
               </button>
               <button type="button" onclick="logoutSession()" title="تسجيل الخروج" class="p-1.5 rounded-lg text-slate-400 hover:text-red-400 hover:bg-slate-800 transition">
@@ -367,14 +366,14 @@
               <span class="hidden xl:inline">تثبيت</span>
             </button>
 
-            <button type="button" id="pendingNotesBtn" onclick="navigate('pending_reports')" title="تقارير المهندسين الميدانية"
+            <button type="button" id="pendingNotesBtn" onclick="navigate('pending_reports')" title="تقارير الفنيين الميدانية"
               class="hidden relative items-center justify-center gap-1.5 px-2.5 rounded-lg btn-outline-exec text-xs font-bold h-9 min-w-[36px]">
               <i data-lucide="bell" class="w-4 h-4 text-slate-700"></i>
-              <span class="hidden 2xl:inline">تقارير المهندسين</span>
+              <span class="hidden 2xl:inline">تقارير الفنيين</span>
               <span id="pendingNotesBadge" class="hidden px-1.5 py-0.2 text-[10px] font-mono font-bold rounded-full bg-[#C81E1E] text-white tabular-nums">0</span>
             </button>
 
-            <button type="button" id="teamChatBtn" onclick="openTeamChatModal()" title="محادثة الكادر الهندسي"
+            <button type="button" id="teamChatBtn" onclick="openTeamChatModal()" title="محادثة الفريق الفني"
               class="relative inline-flex items-center justify-center gap-1.5 px-2.5 rounded-lg btn-outline-exec text-xs font-bold h-9 min-w-[36px]">
               <i data-lucide="messages-square" class="w-4 h-4 text-slate-700"></i>
               <span class="hidden 2xl:inline">المحادثة</span>
@@ -382,7 +381,7 @@
               <span id="chatMentionBadge" class="hidden px-1.5 py-0.2 text-[10px] font-mono font-bold rounded-full bg-[#C81E1E] text-white animate-pulse">@</span>
             </button>
 
-            <button type="button" onclick="openSolutionsModal()" title="نظام الحلول الهندسية"
+            <button type="button" onclick="openSolutionsModal()" title="نظام الحلول الفنية"
               class="inline-flex items-center justify-center gap-1.5 px-2.5 rounded-lg btn-outline-exec text-xs font-bold h-9 min-w-[36px]">
               <i data-lucide="lightbulb" class="w-4 h-4 text-slate-700"></i>
               <span class="hidden xl:inline">نظام الحلول</span>
@@ -397,15 +396,15 @@
             <button type="button" id="techTempReportBtn" onclick="openTempReportModal()"
               class="inline-flex items-center gap-1.5 px-3.5 rounded-lg btn-crimson text-xs font-bold shadow-sm h-9">
               <i data-lucide="plus" class="w-4 h-4 shrink-0"></i>
-              <span>تقرير هندسي</span>
+              <span>إضافة تقرير جديد</span>
             </button>
 
             <div class="relative" id="quickAddWrapper">
               <button type="button" id="quickAddBtn" onclick="toggleQuickAddMenu(event)"
                 class="inline-flex items-center gap-1.5 px-3.5 rounded-lg btn-crimson text-xs font-bold shadow-sm h-9">
                 <i data-lucide="plus" class="w-4 h-4 shrink-0"></i>
-                <span class="hidden sm:inline">إجراء هندسي جديد</span>
-                <span class="sm:hidden">إضافة</span>
+                <span class="hidden sm:inline">إضافة تقرير جديد</span>
+                <span class="sm:hidden">إضافة تقرير</span>
               </button>
 
               <div id="quickAddMenu" class="hidden absolute left-0 mt-2 w-64 bg-white rounded-xl shadow-xl border border-slate-200 py-1.5 z-40 text-right">
@@ -414,7 +413,7 @@
                   <span class="text-[10px] font-mono text-slate-400">NEW</span>
                 </button>
                 <button type="button" onclick="closeQuickAddMenu(); openNewTicketModal();" class="w-full px-3.5 py-2.5 text-xs font-bold text-slate-700 hover:bg-slate-50 hover:text-[#0F172A] flex items-center justify-between">
-                  <span class="flex items-center gap-2.5"><i data-lucide="wrench" class="w-4 h-4 text-[#C81E1E]"></i> تسجيل صيانة هندسية</span>
+                  <span class="flex items-center gap-2.5"><i data-lucide="wrench" class="w-4 h-4 text-[#C81E1E]"></i> تسجيل صيانة فنية</span>
                   <span class="text-[10px] font-mono text-slate-400">MNT</span>
                 </button>
                 <button type="button" onclick="closeQuickAddMenu(); openNewShipmentModal('شحن خارجي');" class="w-full px-3.5 py-2.5 text-xs font-bold text-slate-700 hover:bg-slate-50 hover:text-[#0F172A] flex items-center justify-between">
@@ -499,7 +498,7 @@
 
     const ROLES = {
       technician: {
-        label: 'مهندس صيانة ميدانية',
+        label: 'فني صيانة ميدانية',
         canEditCustomers: false,
         canUpdateMaintenanceOrParts: false,
         canReviewPendingReports: false,
@@ -509,7 +508,7 @@
         canDeleteRecords: false
       },
       supervisor: {
-        label: 'مشرف هندسي',
+        label: 'مشرف فني',
         canEditCustomers: true,
         canUpdateMaintenanceOrParts: true,
         canReviewPendingReports: true,
@@ -1391,7 +1390,7 @@
           <div class="flex flex-wrap items-center gap-2.5">
             <span class="icon-box-40"><i data-lucide="cpu" class="w-5 h-5"></i></span>
             <div>
-              <div class="text-xs sm:text-sm font-extrabold text-[#0F172A]">فتح سريع لملف المكنة بالرمز الهندسي</div>
+              <div class="text-xs sm:text-sm font-extrabold text-[#0F172A]">فتح سريع لملف المكنة بالرمز الفني</div>
               <div class="text-[11px] text-slate-500">اختر رمزاً أو أدخل رقم المكنة لعرض مسار حياتها الكامل منذ التسليم</div>
             </div>
             ${quickSamples.length ? `
@@ -1500,18 +1499,18 @@
     function openIconAuditSpecModal() {
       const specs = [
         { icon: 'layout-grid', label: 'لوحة المتابعة' },
-        { icon: 'clipboard-check', label: 'تقارير المهندسين' },
+        { icon: 'clipboard-check', label: 'تقارير الفنيين' },
         { icon: 'building-2', label: 'العملاء والماكينات' },
         { icon: 'clock', label: 'بانتظار التشغيل' },
         { icon: 'wrench', label: 'سجل الصيانة' },
         { icon: 'package', label: 'الشحنات والقطع' },
         { icon: 'shield-check', label: 'ضمن الكفالة' },
-        { icon: 'alert-triangle', label: 'تنبيه هندسي' }
+        { icon: 'alert-triangle', label: 'تنبيه فني' }
       ];
-      openModal('معيار تدقيق الأيقونات الهندسية — Delta ERP Design System', `
+      openModal('معيار تدقيق الأيقونات الفنية — Delta ERP Design System', `
         <div class="space-y-4">
           <div class="p-3.5 rounded-xl bg-[#050D1A] text-white flex flex-wrap items-center justify-between gap-2 text-xs">
-            <span class="font-bold">المواصفات الهندسية المعتمدة لمدقق التصميم:</span>
+            <span class="font-bold">المواصفات الفنية المعتمدة لمدقق التصميم:</span>
             <span class="font-mono text-slate-300">24×24px Grid • 1.75px Monoline Stroke • 2px Radius</span>
           </div>
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
@@ -1529,7 +1528,7 @@
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
             <div class="p-3 rounded-xl bg-white border border-slate-200"><strong>الشبكة والسماكة:</strong> خطوط أحادية السماكة <span class="font-mono">1.75px</span> بنهايات دائرية دون خلط مع الأيقونات المصمتة.</div>
             <div class="p-3 rounded-xl bg-white border border-slate-200"><strong>الحاويات القياسية:</strong> مربع حواف ناعمة <span class="font-mono">40×40px</span> بخلفية <span class="font-mono">#F1F5F9</span> ومساحة نشطة <span class="font-mono">20×20px</span>.</div>
-            <div class="p-3 rounded-xl bg-white border border-slate-200"><strong>اللمس في الجوال:</strong> مساحة تفاعل لا تقل عن <span class="font-mono">48×48px</span> لكافة عناصر المهندس الميداني.</div>
+            <div class="p-3 rounded-xl bg-white border border-slate-200"><strong>اللمس في الجوال:</strong> مساحة تفاعل لا تقل عن <span class="font-mono">48×48px</span> لكافة عناصر الفني الميداني.</div>
           </div>
         </div>
       `);
@@ -2568,12 +2567,12 @@
         ${renderMachineCodeLookupBar()}
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <h1 class="text-xl sm:text-2xl font-extrabold text-[#0F172A]">تقارير المهندسين الميدانية</h1>
-            <p class="text-xs sm:text-sm text-slate-500">مراجعة التقارير الهندسية الميدانية، تدقيق بنودها، واعتمادها في سجل الصيانة الرسمي</p>
+            <h1 class="text-xl sm:text-2xl font-extrabold text-[#0F172A]">تقارير الفنيين الميدانية</h1>
+            <p class="text-xs sm:text-sm text-slate-500">مراجعة التقارير الفنية الميدانية، تدقيق بنودها، واعتمادها في سجل الصيانة الرسمي</p>
           </div>
           <button type="button" onclick="openTempReportModal()" class="px-4 py-2.5 rounded-xl btn-crimson text-xs sm:text-sm font-bold shadow-sm self-start inline-flex items-center gap-1.5 min-h-[42px]">
             <i data-lucide="plus" class="w-4 h-4"></i>
-            <span>تسجيل تقرير هندسي ميداني</span>
+            <span>إضافة تقرير جديد</span>
           </button>
         </div>
 
@@ -2784,14 +2783,14 @@
     function getNavItemsForRole() {
       if (currentUserRole === 'technician') {
         return [
-          { id: 'tech_reports', label: 'تقاريري الهندسية', shortLabel: 'تقاريري', icon: 'clipboard-list' },
+          { id: 'tech_reports', label: 'تقاريري الفنية', shortLabel: 'تقاريري', icon: 'clipboard-list' },
           { id: 'customers', label: 'العملاء والماكينات', shortLabel: 'الماكينات', icon: 'building-2' },
           { id: 'tickets', label: 'سجل الصيانة', shortLabel: 'الصيانة', icon: 'wrench' }
         ];
       }
       return [
         { id: 'dashboard', label: 'لوحة المتابعة', shortLabel: 'المتابعة', icon: 'layout-grid' },
-        { id: 'pending_reports', label: 'تقارير المهندسين', shortLabel: 'التقارير', icon: 'clipboard-check' },
+        { id: 'pending_reports', label: 'تقارير الفنيين', shortLabel: 'التقارير', icon: 'clipboard-check' },
         { id: 'customers', label: 'العملاء والماكينات', shortLabel: 'الماكينات', icon: 'building-2' },
         { id: 'commissioning', label: 'بانتظار التشغيل', shortLabel: 'التشغيل', icon: 'clock' },
         { id: 'tickets', label: 'سجل الصيانة', shortLabel: 'الصيانة', icon: 'wrench' },
@@ -2808,12 +2807,12 @@
 
       const routeTitles = {
         dashboard: 'لوحة المتابعة التنفيذية',
-        pending_reports: 'تقارير المهندسين الميدانية',
-        tech_reports: 'تقاريري الهندسية الميدانية',
+        pending_reports: 'تقارير الفنيين الميدانية',
+        tech_reports: 'تقاريري الفنية الميدانية',
         customers: selectedCustomerId ? (getCustomer(selectedCustomerId)?.name || 'ملف المنشأة') : 'العملاء والماكينات',
-        machine_dossier: selectedMachineId ? `ملف المكنة الهندسي — ${getMachine(selectedMachineId)?.serialNumber || ''}` : 'ملف المكنة الهندسي',
+        machine_dossier: selectedMachineId ? `ملف المكنة الفني — ${getMachine(selectedMachineId)?.serialNumber || ''}` : 'ملف المكنة الفني',
         commissioning: 'ماكينات بانتظار التشغيل والاعتماد',
-        tickets: 'سجل الصيانة الهندسية',
+        tickets: 'سجل الصيانة الفنية',
         shipments: 'الشحنات وقطع الغيار والمرتجعات'
       };
       const crumb = document.getElementById('topBreadcrumbTitle');
@@ -3091,7 +3090,7 @@
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <h1 class="text-xl sm:text-2xl font-extrabold text-[#0F172A]">لوحة المتابعة التنفيذية</h1>
-            <p class="text-xs sm:text-sm text-slate-500">مؤشرات الاعتمادية، حالة كفالات الماكينات، والتقارير الهندسية المعتمدة</p>
+            <p class="text-xs sm:text-sm text-slate-500">مؤشرات الاعتمادية، حالة كفالات الماكينات، والتقارير الفنية المعتمدة</p>
           </div>
           ${canExportExcel() ? `
             <button type="button" onclick="openMonthlyReportModal()" class="px-3.5 py-2 rounded-lg btn-outline-exec text-xs font-bold inline-flex items-center gap-2 self-start sm:self-auto min-h-[38px]">
@@ -3134,7 +3133,7 @@
             </div>
             <div>
               <div class="text-2xl sm:text-3xl font-extrabold text-[#0F172A] tabular-nums">${openTicketsCount}</div>
-              <div class="text-xs font-extrabold text-slate-800 mt-1">بلاغات هندسية نشطة</div>
+              <div class="text-xs font-extrabold text-slate-800 mt-1">بلاغات فنية نشطة</div>
               <div class="text-[11px] text-slate-500 mt-0.5">مفتوحة أو قيد المتابعة الميدانية</div>
             </div>
           </button>
@@ -3228,7 +3227,7 @@
           <div class="xl:col-span-5 card-surface overflow-hidden flex flex-col">
             <div class="px-5 py-3.5 border-b border-slate-100 flex items-center justify-between gap-2">
               <div>
-                <h2 class="text-sm sm:text-base font-extrabold text-[#0F172A]">التقارير الهندسية والقطع</h2>
+                <h2 class="text-sm sm:text-base font-extrabold text-[#0F172A]">التقارير الفنية والقطع</h2>
                 <p class="text-[11px] text-slate-500">توثيق التدخلات الميدانية ومعدلات الصرف</p>
               </div>
               <div class="inline-flex p-0.5 rounded-lg bg-slate-100 border border-slate-200 text-[11px] font-bold">
@@ -3278,8 +3277,8 @@
           <div class="card-surface overflow-hidden">
             <div class="px-5 py-4 border-b border-slate-100 flex flex-wrap items-center justify-between gap-2">
               <div>
-                <h2 class="text-sm sm:text-base font-extrabold text-[#0F172A]">سجل الكادر الهندسي وإنتاجية الشهر (${new Date().toISOString().slice(0, 7)})</h2>
-                <p class="text-[11px] text-slate-500">توثيق نشاط المهندسين والمشرفين المسجلين على المنظومة</p>
+                <h2 class="text-sm sm:text-base font-extrabold text-[#0F172A]">سجل الكادر الفني وإنتاجية الشهر (${new Date().toISOString().slice(0, 7)})</h2>
+                <p class="text-[11px] text-slate-500">توثيق نشاط الفنيين والمشرفين المسجلين على المنظومة</p>
               </div>
               <div class="flex flex-wrap items-center gap-2">
                 ${hiddenTestCount > 0 || !hideShortTestMembers ? `
@@ -3305,15 +3304,15 @@
             ` : ''}
 
             ${!filteredMembers.length ? `
-              <p class="text-xs text-slate-400 py-6 text-center">لا توجد حسابات كادر هندسي مطابقة للعرض الحالي.</p>
+              <p class="text-xs text-slate-400 py-6 text-center">لا توجد حسابات كادر فني مطابقة للعرض الحالي.</p>
             ` : `
               <div class="overflow-x-auto">
                 <table class="w-full text-right text-xs border-collapse">
                   <thead>
                     <tr class="border-b border-slate-200/80 text-slate-500 font-bold bg-white">
                       <th class="py-2.5 px-4">#</th>
-                      <th class="py-2.5 px-3">المهندس / العضو</th>
-                      <th class="py-2.5 px-3">المستوى الهندسي</th>
+                      <th class="py-2.5 px-3">الفني / العضو</th>
+                      <th class="py-2.5 px-3">المستوى الفني</th>
                       <th class="py-2.5 px-3">أول دخول</th>
                       <th class="py-2.5 px-3">آخر نشاط</th>
                       <th class="py-2.5 px-3 text-center">الجلسات</th>
@@ -3327,7 +3326,7 @@
                         <td class="py-2.5 px-3 font-extrabold text-[#0F172A]">${escapeHtml(m.name)}</td>
                         <td class="py-2.5 px-3">
                           <span class="px-2.5 py-0.5 rounded-md text-[11px] font-bold border ${m.role === 'supervisor' ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : 'bg-slate-100 text-slate-700 border-slate-200'}">
-                            ${m.role === 'supervisor' ? 'مشرف هندسي' : 'مهندس صيانة ميدانية'}
+                            ${m.role === 'supervisor' ? 'مشرف فني' : 'فني صيانة ميدانية'}
                           </span>
                         </td>
                         <td class="py-2.5 px-3 font-mono text-slate-500 tabular-nums">${escapeHtml(m.firstLoginAt || '-')}</td>
@@ -3390,7 +3389,7 @@
 
               ${hasRecurring ? `
                 <div class="inline-flex items-center gap-1.5 text-[11px] font-bold text-[#B91C1C] bg-rose-50/80 border border-rose-200/80 rounded-lg px-2.5 py-1">
-                  <span>تنبيه هندسي: عطل متكرر مسجل خلال 30 يوماً (مراجعة المسبب الجذري)</span>
+                  <span>تنبيه فني: عطل متكرر مسجل خلال 30 يوماً (مراجعة المسبب الجذري)</span>
                 </div>
               ` : ''}
 
@@ -3557,7 +3556,7 @@
                   <div class="space-y-2.5">
                     ${rec ? `
                       <div class="p-2.5 rounded-xl bg-rose-50/90 border border-rose-200 text-[#B91C1C] text-xs font-bold">
-                        تنبيه هندسي: عطل متكرر (${rec.count} بلاغات خلال 30 يوماً)${rec.repeatedPart ? ` — القطعة: ${escapeHtml(rec.repeatedPart)}` : ''}.
+                        تنبيه فني: عطل متكرر (${rec.count} بلاغات خلال 30 يوماً)${rec.repeatedPart ? ` — القطعة: ${escapeHtml(rec.repeatedPart)}` : ''}.
                       </div>
                     ` : ''}
                     <div class="flex flex-wrap items-start justify-between gap-2">
@@ -3622,7 +3621,7 @@
       return `
         <div>
           <h1 class="text-xl sm:text-2xl font-extrabold text-[#0F172A]">ماكينات بانتظار التشغيل والاعتماد</h1>
-          <p class="text-xs sm:text-sm text-slate-500">عند توثيق تاريخ التشغيل الفعلي، يبدأ سريان الكفالة الهندسية تلقائياً لمدة 365 يوماً</p>
+          <p class="text-xs sm:text-sm text-slate-500">عند توثيق تاريخ التشغيل الفعلي، يبدأ سريان الكفالة الفنية تلقائياً لمدة 365 يوماً</p>
         </div>
 
         ${pending.length === 0 ? `
@@ -3691,13 +3690,13 @@
       return `
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <h1 class="text-xl sm:text-2xl font-extrabold text-[#0F172A]">سجل الصيانة الهندسية</h1>
+            <h1 class="text-xl sm:text-2xl font-extrabold text-[#0F172A]">سجل الصيانة الفنية</h1>
             <p class="text-xs sm:text-sm text-slate-500">تذاكر الصيانة المعتمدة، مدد التدخل الميداني، القطع المستبدلة، وأرشفة الحلول</p>
           </div>
           ${canUpdateMaintenanceOrParts() ? `
             <button type="button" onclick="openNewTicketModal()" class="px-4 py-2.5 rounded-xl btn-crimson text-xs sm:text-sm font-bold shadow-sm min-h-[42px] self-start sm:self-auto inline-flex items-center gap-1.5">
               <i data-lucide="plus" class="w-4 h-4"></i>
-              <span>تسجيل صيانة هندسية</span>
+              <span>تسجيل صيانة فنية</span>
             </button>
           ` : ''}
         </div>
@@ -3765,7 +3764,7 @@
                     </div>
                     ${t.solutionApplied ? `
                       <div class="p-3 rounded-xl bg-[#F8FAFC] border border-slate-200/80 text-xs text-slate-700 whitespace-pre-line leading-relaxed">
-                        <span class="font-extrabold text-[#0F172A]">الإجراء الهندسي المنفذ: </span>${escapeHtml(t.solutionApplied)}
+                        <span class="font-extrabold text-[#0F172A]">الإجراء الفني المنفذ: </span>${escapeHtml(t.solutionApplied)}
                       </div>
                     ` : ''}
                     ${t.imageDataUrl ? `
@@ -4025,7 +4024,7 @@
           order: 6,
           type: 'temp',
           id: r.id,
-          eventLabel: 'تقرير هندسي قيد الاعتماد',
+          eventLabel: 'تقرير فني قيد الاعتماد',
           engineer: r.technicianName || '-',
           pill: 'بانتظار المراجعة',
           pillClass: 'bg-amber-50 text-[#B45309] border-amber-200',
@@ -4040,7 +4039,7 @@
           order: 5,
           type: 'ticket',
           id: t.id,
-          eventLabel: t.callReason || 'صيانة هندسية',
+          eventLabel: t.callReason || 'صيانة فنية',
           engineer: t.technician || '-',
           pill: t.warrantyStatus || (t.status === 'مغلقة' ? 'مكتملة' : t.status),
           pillClass: t.status === 'مغلقة' ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : 'bg-rose-50 text-[#B91C1C] border-rose-200',
@@ -4086,7 +4085,7 @@
           type: 'commissioning',
           id: '',
           eventLabel: 'تدشين وتشغيل أولي بالموقع',
-          engineer: m.commissioningEngineer || 'كادر دلتا الهندسي',
+          engineer: m.commissioningEngineer || 'كادر دلتا الفني',
           pill: 'تشغيل واعتماد',
           pillClass: 'bg-emerald-50 text-emerald-700 border-emerald-200',
           parts: 'معايرة وضبط أولي',
@@ -4118,7 +4117,7 @@
             <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
             <span>${cust ? escapeHtml(cust.name) : 'العملاء والماكينات'}</span>
           </button>
-          <span class="text-xs text-slate-400 font-mono">ملف الاعتمادية الهندسي • ${escapeHtml(m.serialNumber)}</span>
+          <span class="text-xs text-slate-400 font-mono">ملف الاعتمادية الفني • ${escapeHtml(m.serialNumber)}</span>
         </div>
 
         <!-- Executive Machine Identity Header Card -->
@@ -4126,7 +4125,7 @@
           ${rec ? `
             <div class="p-3 rounded-xl bg-rose-50/90 border border-rose-200 text-[#B91C1C] text-xs font-bold flex items-center gap-2">
               <i data-lucide="alert-triangle" class="w-4 h-4 shrink-0"></i>
-              <span>تنبيه هندسي: سُجّل عطل متكرر على هذه المكنة (${rec.count} بلاغات خلال آخر 30 يوماً)${rec.repeatedPart ? ` — تكرار استبدال: ${escapeHtml(rec.repeatedPart)}` : ''}.</span>
+              <span>تنبيه فني: سُجّل عطل متكرر على هذه المكنة (${rec.count} بلاغات خلال آخر 30 يوماً)${rec.repeatedPart ? ` — تكرار استبدال: ${escapeHtml(rec.repeatedPart)}` : ''}.</span>
             </div>
           ` : ''}
 
@@ -4145,12 +4144,12 @@
             <div class="flex flex-wrap items-center gap-2 shrink-0">
               ${currentUserRole === 'technician' ? `
                 <button type="button" onclick="openTempReportModal(null, {customerId: '${m.customerId}', machineId: '${m.id}'})" class="h-9 px-3.5 rounded-lg btn-crimson text-xs font-bold inline-flex items-center gap-1.5">
-                  <i data-lucide="plus" class="w-4 h-4"></i><span>تسجيل تقرير هندسي</span>
+                  <i data-lucide="plus" class="w-4 h-4"></i><span>إضافة تقرير جديد</span>
                 </button>
               ` : ''}
               ${canUpdateMaintenanceOrParts() ? `
                 <button type="button" onclick="openNewTicketModal('${m.customerId}', '${m.id}')" class="h-9 px-3.5 rounded-lg btn-crimson text-xs font-bold inline-flex items-center gap-1.5">
-                  <i data-lucide="plus" class="w-4 h-4"></i><span>تسجيل صيانة هندسية</span>
+                  <i data-lucide="plus" class="w-4 h-4"></i><span>تسجيل صيانة فنية</span>
                 </button>
                 <button type="button" onclick="openNewShipmentModal('شحن خارجي', '${m.customerId}', '${m.id}')" class="h-9 px-3 rounded-lg btn-outline-exec text-xs font-bold inline-flex items-center gap-1.5">
                   <i data-lucide="package" class="w-3.5 h-3.5"></i><span>صرف قطعة غيار</span>
@@ -4169,13 +4168,13 @@
           </div>
 
           <div class="pt-3 border-t border-slate-100 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-slate-600">
-            <span class="inline-flex items-center gap-1.5"><i data-lucide="hash" class="w-3.5 h-3.5 text-slate-400"></i> الرقم/الرمز الهندسي: <strong class="font-mono text-[#0F172A]">${escapeHtml(m.serialNumber)}</strong></span>
+            <span class="inline-flex items-center gap-1.5"><i data-lucide="hash" class="w-3.5 h-3.5 text-slate-400"></i> الرقم/الرمز الفني: <strong class="font-mono text-[#0F172A]">${escapeHtml(m.serialNumber)}</strong></span>
             <span class="inline-flex items-center gap-1.5"><i data-lucide="calendar" class="w-3.5 h-3.5 text-slate-400"></i> تاريخ التوريد: <strong class="font-mono text-[#0F172A] tabular-nums">${escapeHtml(m.deliveryDate || 'غير مسجل')}</strong></span>
             <span class="inline-flex items-center gap-1.5"><i data-lucide="map-pin" class="w-3.5 h-3.5 text-slate-400"></i> الموقع: <strong class="text-[#0F172A]">${escapeHtml(cust?.city || '-')}</strong></span>
             <span class="inline-flex items-center gap-1.5"><i data-lucide="user-check" class="w-3.5 h-3.5 text-slate-400"></i> المسؤول المعتمد: <strong class="text-[#0F172A]">${escapeHtml(cust?.contactPerson || '-')}</strong></span>
             ${cust?.phone ? `<a href="https://wa.me/${escapeHtml(cust.phone.replace(/[^0-9]/g, '').replace(/^0/, '963'))}" target="_blank" rel="noopener" class="inline-flex items-center gap-1 text-emerald-700 font-bold hover:underline"><i data-lucide="message-circle" class="w-3.5 h-3.5"></i> ${escapeHtml(cust.phone)}</a>` : ''}
           </div>
-          ${m.notes ? `<div class="text-xs text-slate-600 bg-[#F8FAFC] px-3.5 py-2.5 rounded-xl border border-slate-200/80"><strong>ملاحظات هندسية:</strong> ${escapeHtml(m.notes)}</div>` : ''}
+          ${m.notes ? `<div class="text-xs text-slate-600 bg-[#F8FAFC] px-3.5 py-2.5 rounded-xl border border-slate-200/80"><strong>ملاحظات فنية:</strong> ${escapeHtml(m.notes)}</div>` : ''}
         </div>
 
         <!-- 4-Step Horizontal Engineering Lifecycle Stepper Since Delivery -->
@@ -4232,7 +4231,7 @@
         <div class="card-surface overflow-hidden">
           <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between gap-2">
             <div>
-              <h2 class="text-sm sm:text-base font-extrabold text-[#0F172A]">السجل الهندسي الكامل منذ التسليم</h2>
+              <h2 class="text-sm sm:text-base font-extrabold text-[#0F172A]">السجل الفني الكامل منذ التسليم</h2>
               <p class="text-[11px] text-slate-500">التوثيق الزمني الشامل للتوريد والتدشين والزيارات الميدانية وقطع الغيار للمكنة (${escapeHtml(m.serialNumber)})</p>
             </div>
             <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 font-mono text-xs font-bold tabular-nums">${logRows.length} سجل</span>
@@ -4299,7 +4298,7 @@
             </select>
           </div>
           <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">ملاحظة هندسية توثّق في السجل الزمني للمكنة (اختياري)</label>
+            <label class="block text-xs font-bold text-slate-700 mb-1">ملاحظة فنية توثّق في السجل الزمني للمكنة (اختياري)</label>
             <textarea name="statusNote" rows="2" placeholder="مثال: تم استكمال المعايرة وتشغيل الخط بنجاح / بانتظار وصول شاشة تحكم..." class="w-full px-3 py-2 border border-slate-300 rounded-xl text-xs"></textarea>
           </div>
           <div class="flex justify-end gap-2 pt-2">
@@ -4428,7 +4427,7 @@
               <img src="${window.DELTA_LOGO_URI}" alt="Delta" style="width:66px;height:66px;border-radius:12px;object-fit:cover;border:1px solid #1e293b;" />
               <div>
                 <div style="font-size:20px;font-weight:800;color:#050D1A;">شركة دلتا للهندسة الميكانيكية</div>
-                <div style="font-size:12px;color:#475569;">السجل الهندسي المعتمد لحالة الماكينة منذ التسليم</div>
+                <div style="font-size:12px;color:#475569;">السجل الفني المعتمد لحالة الماكينة منذ التسليم</div>
               </div>
             </div>
             <div style="text-align:left;font-size:12px;">
@@ -4452,7 +4451,7 @@
             </div>
           </div>
 
-          <h3 style="font-size:14px;margin:10px 0 8px;">سجل الصيانات الهندسية المنفذة منذ التسليم (${mTickets.length})</h3>
+          <h3 style="font-size:14px;margin:10px 0 8px;">سجل الصيانات الفنية المنفذة منذ التسليم (${mTickets.length})</h3>
           <table>
             <thead>
               <tr>
